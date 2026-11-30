@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BAZAURA_DETAILS } from "@/data/experience";
-import { ALT, IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Bazaura.pk & Client Operations | Muhammad Umer Aziz",

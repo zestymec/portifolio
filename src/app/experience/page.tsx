@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EXPERIENCE_DATA } from "@/data/experience";
-import { PROFILE } from "@/data/profile";
-import { ALT, IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Experience | Muhammad Umer Aziz",

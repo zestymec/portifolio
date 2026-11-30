@@ -1,4 +1,4 @@
-import type { ContentItem, PhotoItem } from "@/types";
+import type { ContentItem, LanguageMilestone, PhotoItem } from "@/types";
 import { IMAGES } from "@/lib/images";
 
 export const BEYOND_BITS_TABS = [
@@ -35,7 +35,7 @@ export const CREATIVE_VECTORS = [
   },
 ];
 
-export const LANGUAGE_MILESTONES = [
+export const LANGUAGE_MILESTONES: LanguageMilestone[] = [
   {
     id: "urdu",
     language: "Urdu",
