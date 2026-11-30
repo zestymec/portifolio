@@ -2,6 +2,7 @@ export type ProjectCategory =
   | "all"
   | "mobile"
   | "web"
+  | "python"
   | "utilities"
   | "opensource";
 
@@ -74,7 +75,7 @@ export interface Project {
   repos?: { label: string; url: string; role?: string }[];
   imageUrl: PortfolioImage;
   featured?: boolean;
-  status?: "Live" | "In Development" | "Concept";
+  status?: string;
 }
 
 export interface FlagshipProject {
@@ -162,7 +163,6 @@ export interface LearningTrack {
   status: "active" | "completed" | "planned";
   period: string;
   topics: string[];
-  progress: number;
 }
 
 export interface MerArchitectureLayer {

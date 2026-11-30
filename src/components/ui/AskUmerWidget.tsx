@@ -18,52 +18,52 @@ const FAQ_DATABASE = [
   {
     keywords: ["working", "currently", "now", "doing", "active", "latest"],
     answer:
-      "Umer is currently a Frontend Developer (Contract) at Alkhidmat Foundation Pakistan, leading the 3-repo full-stack platform rebuild for Bazaura.pk (Next.js, React Native, Python/SQL), pursuing his BSCS at Virtual University, and actively practicing daily Python/ML.",
+      "Umer is an Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan and works on freelance client projects. He is rebuilding and operating Bazaura.pk's web, mobile, and shared backend architecture; the rebuild is in progress.",
   },
   {
     keywords: ["stack", "tech", "technologies", "languages", "skills", "tools", "frameworks"],
     answer:
-      "Umer's core mastered stack includes JavaScript (ES6+), TypeScript, React, Next.js, React Native, Node.js, Express, MongoDB, and Tailwind CSS. He is actively building in Python & SQL (Bazaura.pk backend), and uses Git/GitHub, VS Code, Figma, PostEx APIs, and n8n.",
+      "Umer works with JavaScript, TypeScript, React, Next.js, React Native, Tailwind CSS, Node.js, Express, MongoDB, Python, SQL, REST APIs, WordPress, and Git/GitHub. FastAPI, machine learning, and MLOps are learning tracks.",
   },
   {
     keywords: ["alkhidmat", "intern", "contract", "foundation", "charity", "philanthropy"],
     answer:
-      "At Alkhidmat Foundation, Umer earned a promotion from Web Dev Intern to paid Frontend Developer (Contract) in September 2026. He shipped the live Fundraiser Platform (15+ components + AI writing assistant), builds the cross-platform React Native mobile app & WebView app, and refactors legacy code under senior supervision. (alkhidmat.org is Next.js/React, not WordPress!)",
+      "At Alkhidmat Foundation, Umer was promoted from Web Development Intern to Associate Front-End Developer (Contract) in September 2026. He shipped a Next.js and Tailwind CSS fundraiser platform with 15+ components and an AI-assisted story enhancement workflow. He also contributes to production Android/iOS applications, a 29-screen React Native app in active development, and API-driven web pages. The existing alkhidmat.org site is Next.js; its new redesign is React.",
   },
   {
     keywords: ["bazaura", "ecommerce", "e-commerce", "store", "client", "freelance"],
     answer:
-      "Umer is a Freelance Full-Stack Developer for Bazaura.pk (one of several clients). He is architecting a unified 3-repository platform: Next.js web storefront, React Native mobile app (iOS/Android), and shared Python/SQL backend, while also coordinating day-to-day PostEx courier logistics and Meta Ads.",
+      "Umer is rebuilding and operating Bazaura.pk's full-stack e-commerce architecture and workflows. The in-progress work includes a Next.js/TypeScript storefront, a React Native mobile app, and a shared Python/SQL backend, alongside order and PostEx courier workflows.",
   },
   {
     keywords: ["hire", "available", "contract", "remote", "job", "opportunity", "open", "work with"],
     answer:
-      "Yes! Umer is open to high-impact software engineering roles, innovative freelance projects, and international remote opportunities. You can email him directly at m.umer394aziz@gmail.com or use the Connect drawer in the navigation bar.",
+      "Umer is available for remote roles and freelance projects from Lahore, Pakistan, including international opportunities. Contact him at m.umer394aziz@gmail.com or use the contact form.",
   },
   {
     keywords: ["education", "degree", "university", "college", "studies", "gcs", "vu"],
     answer:
-      "Umer is currently pursuing his BS in Computer Science at the Virtual University of Pakistan (2026 – Present). He previously completed his FSc Pre-Engineering at Government College of Science (GCS), Lahore (2024 – 2026), and Matriculation in Science with 88%.",
+      "Umer is pursuing a BS in Computer Science at Virtual University of Pakistan (Fall 2026–present). He completed FSc Pre-Engineering at Government College of Science, Lahore (2024–2026).",
   },
   {
     keywords: ["cv", "resume", "download", "pdf"],
     answer:
-      "You can download Umer's verified CV directly by clicking the 'Download CV' button on the Contact page or from the hero section on the homepage!",
+      "A resume PDF is available from the homepage and Contact section.",
   },
   {
     keywords: ["japanese", "languages", "duolingo", "streak", "polyglot", "english", "urdu"],
     answer:
-      "Umer speaks native Urdu and Punjabi, has professional working proficiency in English (Duolingo 129 + preparing for IELTS), holds an active 189+ day streak in Japanese on Duolingo, and has foundational knowledge of German and Arabic.",
+      "Umer's listed languages are English (Professional Working), Urdu and Punjabi (Native), Japanese (Learning), and German and Arabic (Elementary).",
   },
   {
     keywords: ["views", "video", "reel", "breakout", "instagram", "content"],
     answer:
-      "Umer produces cinematic visual edits blending street photography with motion design, including a breakout reel that surpassed 136K+ views!",
+      "Umer lists photography, cricket, football, and Japanese language learning among his interests.",
   },
   {
     keywords: ["contact", "email", "reach", "message", "linkedin", "github"],
     answer:
-      "You can reach Umer at m.umer394aziz@gmail.com, connect on LinkedIn at linkedin.com/in/zestymec, or check out his 72 repositories and 640+ contributions on GitHub at github.com/zestymec.",
+      "Contact Umer at m.umer394aziz@gmail.com, connect on LinkedIn at linkedin.com/in/zestymec, or visit github.com/zestymec and kaggle.com/zestymec.",
   },
 ];
 

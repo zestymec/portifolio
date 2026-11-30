@@ -11,11 +11,6 @@ export const metadata: Metadata = {
   title: "Alkhidmat Foundation Pakistan | Muhammad Umer Aziz",
   description:
     "Engineering contributions at Alkhidmat Foundation Pakistan — Next.js Fundraiser Platform, React Native Mobile App, and alkhidmat.org web architecture.",
-  openGraph: {
-    title: "Alkhidmat Foundation Pakistan | Muhammad Umer Aziz",
-    description:
-      "Engineering contributions at Alkhidmat Foundation Pakistan — Next.js Fundraiser Platform, React Native Mobile App, and alkhidmat.org web architecture.",
-  },
 };
 
 export default function AlkhidmatPage() {
@@ -32,7 +27,7 @@ export default function AlkhidmatPage() {
 
         <div className="mb-3 flex flex-wrap gap-2">
           <span className="rounded-full border border-[#C4F042]/40 bg-[#C4F042]/15 px-3 py-1 text-xs font-bold text-[#C4F042]">
-            Frontend Developer (Contract) · Sept 2026 – Present
+            Associate Front-End Developer (Contract) · Sept 2026 – Present
           </span>
           <span className="rounded-full border border-[#6366F1]/40 bg-[#6366F1]/15 px-3 py-1 text-xs font-bold text-[#6366F1]">
             Prior: Web Development Intern · Jan – Sept 2026

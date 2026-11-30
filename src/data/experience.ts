@@ -4,102 +4,61 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     id: "alkhidmat-contract",
     company: "Alkhidmat Foundation Pakistan",
-    role: "Frontend Developer (Contract)",
-    period: "September 2026 — Present",
-    location: "Lahore HQ — Media & Marketing Department",
+    role: "Associate Front-End Developer (Contract)",
+    period: "Associate: September 2026 — Present · Intern: January–September 2026",
+    location: "Head Office, Lahore",
     description:
-      "Converted from internship to a paid contract role after shipping production features. Engineering the Next.js Fundraiser Platform, developing cross-platform React Native mobile applications, refactoring legacy codebases, and supporting the main alkhidmat.org web architecture.",
+      "Promoted from Web Development Intern to a contract role. Work spans a shipped Next.js fundraiser, production Android/iOS app maintenance, the new Figma-led React Native app, and API-driven web pages on alkhidmat.org.",
     type: "work",
     href: "/experience/alkhidmat",
     highlights: [
       {
         id: "fundraiser-platform",
-        title: "Fundraiser Platform (Shipped)",
+        title: "Fundraiser platform — shipped",
         description:
-          "Engineered and shipped the live fundraiser platform using Next.js and Tailwind CSS, building 15+ production components (auth, campaigns, profiles) and an AI-powered writing assistant for campaign descriptions.",
-        tags: ["Next.js", "Tailwind CSS", "TypeScript", "AI Writing Assist"],
+          "Shipped a Next.js and Tailwind CSS fundraiser platform with 15+ components and an AI-assisted story enhancement workflow.",
+        tags: ["Next.js", "Tailwind CSS", "AI writing assist"],
       },
       {
         id: "mobile-engineering",
-        title: "React Native Mobile & WebView",
+        title: "Production mobile apps and new app build",
         description:
-          "Building the organization's cross-platform mobile app in React Native (iOS & Android) with Hermes engine optimization, plus maintaining the dedicated WebView wrapper app.",
-        tags: ["React Native", "Hermes", "WebView", "Mobile Arch"],
+          "Contributes to production Android/iOS apps and the 29-screen React Native app build from Figma. Work includes deep/universal links, notification routing, checkout/payment flows, pledge UI, TestFlight/Xcode device QA, and force-update logic.",
+        tags: ["React Native", "TypeScript", "iOS", "Android"],
       },
       {
-        id: "web-refactoring",
-        title: "alkhidmat.org Architecture & Refactoring",
+        id: "web-platforms",
+        title: "Campaign and procurement web work",
         description:
-          "Supporting the organization's main Next.js web application and upcoming React redesign. Refactoring legacy, undocumented code under senior supervision using modern Git workflows.",
-        tags: ["Next.js", "React", "Code Refactoring", "Git/GitHub"],
+          "Built responsive, API-driven Gaza Orphans and Gaza Winter Appeal campaign pages, plus dynamic Procurement/Tender portals. The main site is Next.js; the new redesign is React.",
+        tags: ["Next.js", "React", "REST APIs", "Responsive UI"],
       },
     ],
   },
   {
-    id: "alkhidmat-intern",
-    company: "Alkhidmat Foundation Pakistan",
-    role: "Web Development Intern",
-    period: "January 9, 2026 — September 8, 2026 (~8 months)",
-    location: "Lahore HQ — Media & Marketing Web Dept",
+    id: "freelance",
+    company: "Freelance & E-Commerce Operations",
+    role: "Full-Stack & WordPress Developer",
+    period: "2024 — Present",
+    location: "Lahore, Pakistan · Remote worldwide",
     description:
-      "Completed an 8-month intensive engineering internship. Designed donor UI systems, bridged mobile navigation patterns, and delivered donation tracking flows, earning a direct promotion to a paid contract role.",
-    type: "work",
-    href: "/experience/alkhidmat",
-    highlights: [
-      {
-        id: "intern-ui",
-        title: "Donor UI System Design",
-        description:
-          "Designed accessible, high-performance UI components and multi-lingual layout foundations for donor campaigns.",
-        tags: ["React", "UI/UX", "Tailwind CSS", "Accessibility"],
-      },
-      {
-        id: "intern-mobile",
-        title: "Cross-Platform Navigation",
-        description:
-          "Implemented stack and tab navigation architectures, resolving style conflicts across Android and iOS runtime environments.",
-        tags: ["React Native", "Navigation", "Hermes"],
-      },
-      {
-        id: "intern-promotion",
-        title: "Contract Promotion Milestone",
-        description:
-          "Earned promotion from intern to paid Frontend Developer (Contract) based on demonstrable velocity and reliable production shipping.",
-        tags: ["Career Milestone", "Production Shipping", "Promotion"],
-      },
-    ],
-  },
-  {
-    id: "freelance-bazaura",
-    company: "Freelance Full-Stack & Client Operations",
-    role: "Freelance Full-Stack Developer",
-    period: "Ongoing / Self-Employed",
-    location: "Remote — Concurrent with Alkhidmat & BSCS",
-    description:
-      "Engineering full-stack web and mobile platforms alongside digital operations for multiple clients: Bazaura.pk, WerInvestments, Bella, NoorVerse Academy, and Hijazi Collections. Spearheading the 3-repo Bazaura.pk platform rebuild and courier logistics.",
+      "Rebuilding and operating Bazaura.pk's full-stack e-commerce architecture and workflows, alongside WordPress/ACF client work for Hijazi Collections, WerInvestments, and NoorVerse Academy.",
     type: "brand",
     href: "/experience/bazaura",
     highlights: [
       {
-        id: "bazaura-3repos",
-        title: "Bazaura.pk 3-Repo Rebuild",
+        id: "bazaura-rebuild",
+        title: "Bazaura.pk — three-part rebuild",
         description:
-          "Architecting a full-stack e-commerce ecosystem: Next.js web frontend, React Native mobile app (iOS/Android), and shared Python + SQL backend.",
-        tags: ["Next.js", "React Native", "Python", "SQL"],
+          "Working on a Next.js/TypeScript storefront, a React Native mobile app, and a shared Python/SQL backend, alongside order and PostEx courier workflows.",
+        tags: ["Next.js", "TypeScript", "React Native", "Python", "SQL"],
       },
       {
         id: "wordpress-acf",
-        title: "WordPress (PHP/ACF) Customization",
+        title: "WordPress and ACF client websites",
         description:
-          "Customizing WordPress themes and Advanced Custom Fields (ACF) since 2024 for freelance client storefronts and content portals.",
-        tags: ["WordPress", "PHP/ACF", "Theming", "CMS"],
-      },
-      {
-        id: "operations-logistics",
-        title: "E-Commerce Operations & Logistics",
-        description:
-          "Managing end-to-end e-commerce logistics: order fulfillment, PostEx courier API coordination, Meta Ads management, and Canva design assets.",
-        tags: ["PostEx Logistics", "Meta Ads", "E-Commerce", "SMM"],
+          "Delivers WordPress and ACF website and e-commerce work for clients including Hijazi Collections, WerInvestments, and NoorVerse Academy.",
+        tags: ["WordPress", "PHP/ACF", "WooCommerce"],
       },
     ],
   },
@@ -108,91 +67,69 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
 export const ALKHIDMAT_DETAILS = {
   title: "Alkhidmat Foundation Pakistan",
   subtitle: "Media & Marketing Department — Lahore Head Office",
-  roleStatus: "Frontend Developer (Contract) · Sept 2026 – Present (Prior: Intern Jan – Sept 2026)",
+  roleStatus:
+    "Associate Front-End Developer (Contract) · September 2026–Present; previously Web Development Intern, January–September 2026",
   contributions: [
     {
-      area: "Next.js Fundraiser Platform (Shipped & Live)",
+      area: "Fundraiser platform — shipped",
       tasks: [
-        "Shipped and live production philanthropy platform built with Next.js and Tailwind CSS",
-        "Developed 15+ components covering auth flows, campaign pages, and fundraiser profiles",
-        "Integrated AI-powered writing-assist feature for campaign descriptions",
-        "Streamlined donation flows, campaign metrics, and Zakat calculation interfaces",
+        "Shipped a Next.js and Tailwind CSS fundraiser platform.",
+        "Built 15+ components across authentication, campaigns, and fundraiser profiles.",
+        "Added an AI-assisted workflow for improving fundraiser stories.",
       ],
     },
     {
-      area: "Mobile App & WebView Development",
+      area: "Production mobile applications and new React Native app",
       tasks: [
-        "Building the organization's cross-platform mobile app in React Native (iOS & Android)",
-        "Hermes engine profiling and bundle size optimization",
-        "Developed and maintained separate WebView wrapper app (Alkhidmat-Foundation-Web-View-App)",
-        "Integrated robust navigation architectures and cross-platform styling",
+        "Contributes to production Android and iOS app work, including deep/universal links, notification routing, checkout/payment flows, and pledge UI.",
+        "Performs TestFlight/Xcode device QA and works on API-driven force-update behavior.",
+        "Building a 29-screen React Native application from Figma designs; it remains active development.",
       ],
     },
     {
-      area: "alkhidmat.org Architecture & Refactoring",
+      area: "alkhidmat.org and campaign pages",
       tasks: [
-        "Main alkhidmat.org website runs on Next.js (not WordPress)",
-        "Actively contributing to the upcoming redesign being built in React",
-        "Refactoring undocumented legacy code under senior developer supervision",
-        "Full Git/GitHub workflow adherence with strict peer review and clean PR standards",
+        "Built responsive, API-driven Gaza Orphans and Gaza Winter Appeal campaign pages.",
+        "Developed dynamic Procurement/Tender portals on alkhidmat.org.",
+        "The existing main website is Next.js; its new redesign is React, not WordPress.",
       ],
     },
   ],
 };
 
 export const BAZAURA_DETAILS = {
-  title: "Bazaura.pk & Client Operations",
-  subtitle: "Full-Stack Rebuild & E-Commerce Operations Case Study",
+  title: "Bazaura.pk Full-Stack Commerce Rebuild",
+  subtitle: "In progress · Architecture and e-commerce workflows",
   metrics: [
-    { label: "Web Architecture", value: "Next.js Web App" },
-    { label: "Mobile Platform", value: "React Native (iOS/Android)" },
-    { label: "Backend Layer", value: "Python + SQL" },
-    { label: "Role", value: "Freelance Full-Stack Developer" },
+    { label: "Web storefront", value: "Next.js / TypeScript" },
+    { label: "Mobile app", value: "React Native" },
+    { label: "Shared backend", value: "Python / SQL" },
+    { label: "Workflows", value: "Orders and PostEx courier coordination" },
   ],
   pipelines: [
-    "Three-repo architecture: Next.js web (`bazaura.pk-next-js-web`), React Native mobile (`bazaura.pk-app`), and shared Python/SQL backend (`python-bazaura-app-backend`)",
-    "WordPress (PHP/ACF) theming and custom fields across multiple client sites since 2024 (Bazaura.pk, WerInvestments, Bella, NoorVerse Academy, Hijazi Collections)",
-    "Day-to-day e-commerce operations: order processing & PostEx courier logistics coordination",
-    "Meta Ads campaign structuring, ROAS tracking, and conversion-focused landing page design",
-    "Built full-stack email-sending app with Mailchimp integration",
-    "Custom AI chatbot built for internal workflow automation using an LLM API",
+    "Rebuilding the web storefront, mobile app, and shared backend as three connected parts.",
+    "Operating e-commerce workflows alongside the technical rebuild, including order processing and PostEx courier coordination.",
+    "All three parts are in progress; this role covers platform work and e-commerce operations.",
   ],
 };
 
 export const MERN_ARCHITECTURE: MerArchitectureLayer[] = [
   {
-    id: "presentation",
-    layer: "Presentation Layer",
-    stack: ["Next.js", "React 19", "Tailwind CSS", "Framer Motion"],
-    description:
-      "Dynamic storefront with server-side rendering, responsive catalog filtering, and accessible checkout flows.",
+    id: "web",
+    layer: "Web storefront",
+    stack: ["Next.js", "TypeScript"],
+    description: "The web storefront is part of the ongoing Bazaura.pk rebuild.",
   },
   {
-    id: "api",
-    layer: "API Gateway",
-    stack: ["Node.js / Express.js", "Python Backend", "JWT", "REST"],
-    description:
-      "RESTful endpoints with authentication middleware, rate limiting, and structured error handling.",
+    id: "mobile",
+    layer: "Mobile application",
+    stack: ["React Native"],
+    description: "The cross-platform Bazaura.pk mobile application is in progress.",
   },
   {
-    id: "business",
-    layer: "Business Logic",
-    stack: ["Node.js / Python", "Order Pipelines", "PostEx Logistics API"],
-    description:
-      "Order processing, courier integration, inventory management, and automated webhook handlers.",
-  },
-  {
-    id: "data",
-    layer: "Data Layer",
-    stack: ["MongoDB", "SQL", "Database Indexing"],
-    description:
-      "Structured relational and document schemas with indexing strategies and optimized queries.",
-  },
-  {
-    id: "infra",
-    layer: "Infrastructure & Tools",
-    stack: ["Git / GitHub", "Vercel / Netlify", "Hostinger / cPanel", "n8n"],
-    description:
-      "Automated continuous delivery, environment secrets isolation, and production health monitoring.",
+    id: "backend",
+    layer: "Shared backend",
+    stack: ["Python", "SQL"],
+    description: "A shared Python/SQL backend is being developed for the web and mobile applications.",
   },
 ];

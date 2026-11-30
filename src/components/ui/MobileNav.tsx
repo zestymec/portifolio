@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { NAV_LINKS } from "@/data/profile";
 import { SPRING_ORGANIC } from "@/lib/motion";
@@ -24,6 +25,35 @@ export function MobileNav({
 }: MobileNavProps) {
   const pathname = usePathname();
   useScrollLock(isOpen);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const panel = panelRef.current;
+    const focusable = panel?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])'
+    );
+    focusable?.[0]?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   return (
     <div className="lg:hidden">
@@ -36,6 +66,7 @@ export function MobileNav({
         )}
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
+        aria-controls="mobile-nav-panel"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -65,13 +96,22 @@ export function MobileNav({
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-nav-panel"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-[999] flex min-h-[100dvh] flex-col bg-[#0B0B1A] backdrop-blur-xl"
-            onClick={(e) => e.stopPropagation()}
+            onClick={onClose}
           >
+            <div
+              className="flex h-full flex-col"
+              onClick={(event) => event.stopPropagation()}
+            >
             <div className="flex items-center justify-between px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
               <span className="font-pixel text-[10px] text-[#C4F042]">menu.exe</span>
               <button
@@ -97,8 +137,8 @@ export function MobileNav({
                     onClick={onClose}
                     className={cn(
                       "block cursor-pointer rounded-xl px-4 py-3.5 text-base font-medium transition-colors hover:opacity-80 sm:text-lg",
-                      pathname === link.href ||
-                        (link.href !== "/" && pathname.startsWith(link.href))
+                      pathname === link.href.split("#")[0] &&
+                        link.href.split("#")[0] !== "/"
                         ? "bg-[#C4F042]/15 text-[#C4F042]"
                         : "text-muted hover:bg-white/5 hover:text-foreground"
                     )}
@@ -122,6 +162,7 @@ export function MobileNav({
                 Connect
               </motion.button>
             </nav>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

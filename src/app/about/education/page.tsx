@@ -10,12 +10,7 @@ import { ALT, IMAGES } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Academic Ledger | Muhammad Umer Aziz",
   description:
-    "Academic records — BS Computer Science at Virtual University of Pakistan, FSc Pre-Engineering at GCS Lahore, and Matriculation (88%).",
-  openGraph: {
-    title: "Academic Ledger | Muhammad Umer Aziz",
-    description:
-      "Academic records — BS Computer Science at Virtual University of Pakistan, FSc Pre-Engineering at GCS Lahore, and Matriculation (88%).",
-  },
+    "Education: BS Computer Science in progress at Virtual University of Pakistan and completed FSc Pre-Engineering at Government College of Science, Lahore.",
 };
 
 export default function EducationPage() {
@@ -33,7 +28,7 @@ export default function EducationPage() {
         <SectionHeading
           eyebrow="Academic Ledger"
           title="Education Records"
-          description="Formal education credentials spanning enrolled BS Computer Science at Virtual University of Pakistan, completed FSc Pre-Engineering at GCS Lahore, and Matriculation in Science (88%)."
+          description="BS Computer Science in progress at Virtual University of Pakistan and completed FSc Pre-Engineering at Government College of Science, Lahore."
         />
 
         <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-2xl md:mb-12">

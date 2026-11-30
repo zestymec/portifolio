@@ -16,6 +16,7 @@ import {
 import { Mail } from "lucide-react";
 import Image from "next/image";
 import confetti from "canvas-confetti";
+import { useEffect, useRef } from "react";
 import { useConnectDrawer } from "@/context/ConnectDrawerContext";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { PROFILE, SOCIAL_LINKS } from "@/data/profile";
@@ -92,7 +93,40 @@ function SocialIcon({ link }: { link: SocialLink }) {
 
 export function ConnectDrawer() {
   const { isOpen, closeDrawer } = useConnectDrawer();
+  const drawerRef = useRef<HTMLDivElement>(null);
   useScrollLock(isOpen);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const focusable = drawerRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])'
+    );
+    focusable?.[0]?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        closeDrawer();
+        return;
+      }
+      if (event.key !== "Tab" || !focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
+    };
+  }, [isOpen, closeDrawer]);
 
   return (
     <AnimatePresence>
@@ -108,6 +142,7 @@ export function ConnectDrawer() {
             aria-hidden="true"
           />
           <motion.div
+            ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label="Connect with Muhammad Umer Aziz"

@@ -13,7 +13,7 @@ export const CREATIVE_VECTORS = [
     id: "digital-media",
     title: "Content Production Engine",
     description:
-      "Highly active Instagram content producer matching street photography aesthetics with modern short-form editing layouts via CapCut and VN Editor.",
+      "Short-form video editing with CapCut and VN Editor.",
     tools: ["CapCut", "VN Editor", "Instagram", "Cinematic Editing"],
     icon: "video" as const,
   },
@@ -52,30 +52,24 @@ export const LANGUAGE_MILESTONES = [
     id: "english",
     language: "English",
     level: "Professional Working",
-    streak: 129,
-    proficiency: 129,
-    platform: "Duolingo (129) · Preparing for IELTS",
+    platform: "English",
   },
   {
     id: "japanese",
     language: "Japanese",
     level: "Learning",
-    streak: 189,
-    proficiency: 65,
-    platform: "Duolingo — 189+ Day Streak",
+    platform: "Currently learning",
   },
   {
     id: "german",
     language: "German",
     level: "Elementary",
-    proficiency: 30,
     platform: "Foundational",
   },
   {
     id: "arabic",
     language: "Arabic",
     level: "Elementary",
-    proficiency: 25,
     platform: "Foundational",
   },
 ];
@@ -122,26 +116,25 @@ export const PHOTO_GALLERY: PhotoItem[] = [
 export const CONTENT_ITEMS: ContentItem[] = [
   {
     id: "breakout-video",
-    title: "Cinematic Breakout",
+    title: "Short-form video editing",
     description:
-      "A cinematic short-form edit blending street photography aesthetics with CapCut motion graphics — achieving a massive viewership milestone.",
-    metric: "136K+ Views",
-    platform: "Instagram",
+      "Video editing work using creative tools including Premiere Pro and CapCut.",
+    platform: "Video editing",
     imageUrl: IMAGES.creative,
   },
   {
     id: "capcut-workflow",
-    title: "CapCut Workflow",
+    title: "CapCut editing",
     description:
-      "Multi-layer editing pipeline with color grading presets, beat-synced transitions, and typography overlays.",
+      "Video editing using CapCut.",
     platform: "CapCut",
     imageUrl: IMAGES.lifestyle,
   },
   {
     id: "vn-editor",
-    title: "VN Editor Sequences",
+    title: "VN Editor",
     description:
-      "Precision-cut sequences with keyframe animations and cinematic aspect ratio framing for Instagram Reels.",
+      "Video editing using VN Editor.",
     platform: "VN Editor",
     imageUrl: IMAGES.portrait,
   },
@@ -149,35 +142,24 @@ export const CONTENT_ITEMS: ContentItem[] = [
 
 export const GAMING_LOGS = [
   {
-    id: "coc",
-    game: "Clash of Clans",
-    focus: "Base Mechanics & War Strategy",
-    description:
-      "Tracking troop composition meta, war attack timing, and resource optimization for competitive clan warfare.",
-    icon: "coc" as const,
-  },
-  {
-    id: "pubg",
-    game: "PUBG",
-    focus: "Drop Zone Analytics & Positioning",
-    description:
-      "Analyzing map rotations, zone predictions, and squad coordination for high-rank competitive matches.",
-    icon: "pubg" as const,
-  },
-  {
-    id: "cod",
-    game: "Call of Duty",
-    focus: "Loadout Optimization & Map Control",
-    description:
-      "Fine-tuning weapon loadouts, movement mechanics, and objective-based map control strategies.",
-    icon: "cod" as const,
-  },
-  {
     id: "cricket",
-    game: "Outdoor Cricket",
-    focus: "Batting Technique & Field Placement",
-    description:
-      "Applying competitive gaming mindset to cricket — reading bowler patterns and optimizing field positioning.",
+    game: "Cricket",
+    focus: "Personal interest",
+    description: "Cricket is one of Umer's interests outside work.",
     icon: "cricket" as const,
+  },
+  {
+    id: "football",
+    game: "Football",
+    focus: "Personal interest",
+    description: "Football is one of Umer's interests outside work.",
+    icon: "cricket" as const,
+  },
+  {
+    id: "gaming",
+    game: "Gaming",
+    focus: "Personal interest",
+    description: "Gaming is a personal interest.",
+    icon: "coc" as const,
   },
 ];

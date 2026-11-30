@@ -139,10 +139,8 @@ export function CollaborationForm() {
 
 
   useEffect(() => {
-
     if (state.succeeded) {
-
-      toast.success("Message sent! I'll get back to you within 24 hours.", {
+      toast.success("Message sent successfully.", {
 
         duration: 5000,
 
@@ -179,6 +177,7 @@ export function CollaborationForm() {
           transition={SPRING_ORGANIC}
 
           className="flex flex-col items-center py-12 text-center"
+          role="status"
 
         >
 
@@ -196,7 +195,7 @@ export function CollaborationForm() {
 
           <p className="mt-2 max-w-sm text-sm text-muted">
 
-            Thanks for reaching out — check your inbox for my reply soon.
+            Thanks for reaching out. Your message has been submitted.
 
           </p>
 
@@ -241,7 +240,7 @@ export function CollaborationForm() {
         transition={SPRING_ORGANIC}
 
         onSubmit={handleSubmit}
-
+        aria-busy={state.submitting}
         className="space-y-5"
 
       >

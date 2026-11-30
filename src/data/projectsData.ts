@@ -1,390 +1,227 @@
 import type { FlagshipProject, Project } from "@/types";
 
 export const PROJECT_FILTERS = [
-  { id: "all" as const, label: "All Projects" },
-  { id: "web" as const, label: "Web Platforms" },
+  { id: "all" as const, label: "All" },
+  { id: "web" as const, label: "Web & Full-Stack" },
   { id: "mobile" as const, label: "Mobile Apps" },
-  { id: "utilities" as const, label: "Utilities" },
-  { id: "opensource" as const, label: "Open Source" },
+  { id: "python" as const, label: "Python & Data" },
 ];
 
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
-    slug: "bazaura-platform",
-    title: "Bazaura.pk Full-Stack Platform",
-    subtitle: "Three-Repo E-Commerce Architecture: Next.js, React Native & Python Backend",
+    slug: "akfp-fundraiser",
+    title: "Alkhidmat Fundraiser Platform",
+    subtitle: "Shipped · Next.js, Tailwind CSS, AI writing assist",
     summary:
-      "A complete multi-repository rebuild unifying web, mobile, and logistics backend into a scalable e-commerce infrastructure with PostEx courier automation.",
+      "A shipped fundraiser platform with 15+ components and an AI-assisted story enhancement workflow.",
     category: "web",
-    role: "Freelance Full-Stack Developer & Operations",
-    period: "Active Development",
+    role: "Associate Front-End Developer (Contract)",
+    period: "Shipped",
+    status: "Shipped & Live",
+    stack: ["Next.js", "Tailwind CSS", "AI writing assist"],
+    context: "Built as part of front-end work for Alkhidmat Foundation Pakistan.",
+    problem:
+      "Fundraiser stories are an important part of presenting campaigns to potential donors.",
+    solution:
+      "Shipped the Next.js and Tailwind CSS platform, including an AI-assisted workflow for improving fundraiser stories.",
+    keyFeatures: [
+      {
+        title: "Campaign components",
+        description: "Includes more than 15 components across authentication, campaigns, and fundraiser profiles.",
+      },
+      {
+        title: "Story enhancement",
+        description: "An AI-assisted workflow helps users enhance fundraiser story content.",
+      },
+      {
+        title: "Responsive interface",
+        description: "Built with Next.js and Tailwind CSS for the fundraiser experience.",
+      },
+    ],
+    shippedVsInProgress: {
+      shipped: ["Fundraiser platform", "15+ components", "AI-assisted story enhancement workflow"],
+      inProgress: [],
+    },
+  },
+  {
+    slug: "alkhidmat-mobile-app",
+    title: "Alkhidmat Mobile Application & WebView Ecosystem",
+    subtitle: "Production maintenance & active development · React Native, TypeScript, iOS, Android",
+    summary:
+      "Contributing to production Android/iOS applications and building a new 29-screen React Native app from Figma.",
+    category: "mobile",
+    role: "Associate Front-End Developer (Contract)",
+    period: "Production work & active development",
     status: "In Development",
-    stack: ["Next.js", "React Native", "Python", "SQL", "Tailwind CSS", "PostEx API"],
+    stack: ["React Native", "TypeScript", "iOS", "Android", "Xcode", "TestFlight"],
+    githubUrl: "https://github.com/zestymec/Alkhidmat-Foundation-Web-View-App",
+    context: "Mobile engineering work at Alkhidmat Foundation Pakistan includes the current applications and a new Figma-led app build.",
+    problem:
+      "The work spans production app updates and a separate multi-screen cross-platform application in development.",
+    solution:
+      "Contributes to production app flows and builds the 29-screen React Native application from Figma designs.",
+    keyFeatures: [
+      {
+        title: "Production application work",
+        description: "Includes deep/universal linking, notification routing, checkout/payment flows, and pledge UI.",
+      },
+      {
+        title: "Quality checks",
+        description: "Includes TestFlight and Xcode device QA for iOS app work.",
+      },
+      {
+        title: "New app build",
+        description: "A 29-screen React Native app is in active development from Figma designs.",
+      },
+    ],
+    shippedVsInProgress: {
+      shipped: ["Production Android/iOS app maintenance and feature work"],
+      inProgress: ["29-screen React Native app build from Figma"],
+    },
+  },
+  {
+    slug: "bazaura-platform",
+    title: "Bazaura.pk Full-Stack Commerce Rebuild",
+    subtitle: "In progress · Next.js, TypeScript, React Native, Python, SQL",
+    summary:
+      "Rebuilding and operating Bazaura.pk's full-stack e-commerce architecture and workflows across web, mobile, and a shared backend.",
+    category: "web",
+    role: "Freelance & E-Commerce Operations",
+    period: "In progress",
+    status: "In Development",
+    stack: ["Next.js", "TypeScript", "React Native", "Python", "SQL"],
     repos: [
       {
-        label: "Next.js Web Rebuild",
+        label: "Next.js web",
         url: "https://github.com/zestymec/bazaura.pk-next-js-web",
-        role: "Web Application",
       },
       {
-        label: "React Native Mobile App",
+        label: "React Native app",
         url: "https://github.com/zestymec/bazaura.pk-app",
-        role: "Mobile App (iOS & Android)",
       },
       {
-        label: "Python Shared Backend",
+        label: "Python backend",
         url: "https://github.com/zestymec/python-bazaura-app-backend",
-        role: "Shared Python/SQL API",
       },
     ],
-    liveUrl: "https://bazaura.pk",
     context:
-      "Bazaura.pk needed to break out of legacy constraints into a decoupled, modern multi-tier platform capable of powering both high-conversion browser storefronts and native mobile apps.",
+      "The rebuild connects a web storefront, a React Native mobile application, and a shared backend.",
     problem:
-      "Monolithic store bottlenecks, slow mobile checkout flows, and manual order reconciliation with couriers held back scaling velocity.",
+      "The work involves evolving e-commerce architecture while supporting day-to-day order and courier workflows.",
     solution:
-      "Engineered an interconnected 3-repository platform: a Next.js App Router web frontend, a cross-platform React Native client, and a centralized Python/SQL backend API that handles order pipelines and connects directly to PostEx courier endpoints.",
+      "Working across the three-part Next.js/TypeScript, React Native, and Python/SQL rebuild alongside order and PostEx courier workflows.",
     keyFeatures: [
       {
-        title: "Three-Tier Decoupled Architecture",
-        description:
-          "Independent repositories for web, mobile, and backend allow focused iteration while sharing single-source data contracts.",
+        title: "Web storefront",
+        description: "A Next.js and TypeScript storefront is part of the rebuild.",
       },
       {
-        title: "Courier & Order Pipeline",
-        description:
-          "Automated consignment tracking and booking with PostEx logistics API, removing hours of manual merchant coordination.",
+        title: "Mobile application",
+        description: "A React Native application is being developed alongside the web experience.",
       },
       {
-        title: "Operational Grounding",
-        description:
-          "Designed from first-hand day-to-day operations experience managing customer orders, marketing campaigns, and shipping realities.",
+        title: "Shared backend",
+        description: "A Python and SQL backend is being built to support the applications.",
       },
     ],
     shippedVsInProgress: {
-      shipped: [
-        "Next.js App Router storefront foundation and component library",
-        "Python backend data schemas, API routes, and authentication",
-        "React Native mobile app core navigation structure and shell",
-        "PostEx courier API integration for consignment routing",
-      ],
+      shipped: [],
       inProgress: [
-        "End-to-end payment gateway reconciliation",
-        "Real-time mobile push notifications for delivery statuses",
-        "Advanced search and multi-attribute product filtering",
+        "Next.js/TypeScript storefront",
+        "React Native mobile app",
+        "Shared Python/SQL backend",
+        "Order and PostEx courier workflows",
       ],
     },
-    metrics: [
-      { label: "Code Repositories", value: "3 Linked Repos" },
-      { label: "Client Platform", value: "Web, iOS, Android" },
-      { label: "Backend Core", value: "Python + SQL" },
-    ],
-    architecture: [
-      "Client Tier: Next.js (Web SSR) + React Native (Mobile iOS/Android)",
-      "API Tier: Python REST API with structured endpoint routing",
-      "Data Tier: SQL relational database with optimized transaction schemas",
-      "Logistics Tier: PostEx courier webhook & booking synchronization",
-    ],
-  },
-  {
-    slug: "akfp-fundraiser",
-    title: "AKFP Fundraiser Platform",
-    subtitle: "National Philanthropy & Campaign Platform with AI Writing Assist",
-    summary:
-      "Production-shipped campaign fundraising platform built for Alkhidmat Foundation Pakistan, featuring 15+ modular components and an integrated AI-powered writing assistant.",
-    category: "web",
-    role: "Frontend Developer (Contract)",
-    period: "Shipped & Live",
-    status: "Shipped & Live",
-    stack: ["Next.js", "React 19", "Tailwind CSS", "TypeScript", "AI Writing Assist"],
-    liveUrl: "https://alkhidmat.org",
-    context:
-      "Alkhidmat Foundation Pakistan required a high-conversion, accessible web platform to enable global donors to create and support humanitarian appeals.",
-    problem:
-      "Volunteer campaign creators often struggled to write clear, structured, and persuasive appeal descriptions, slowing review cycles and lowering donor engagement.",
-    solution:
-      "Engineered over 15 production UI components using Next.js and Tailwind CSS, coupled with an AI-powered writing-assist feature that guides fundraisers through creating authentic, structured campaign appeals.",
-    keyFeatures: [
-      {
-        title: "AI Writing Assistant",
-        description:
-          "Provides in-context structured drafting assistance for fundraisers, helping craft clear, compelling appeals that boost transparency.",
-      },
-      {
-        title: "15+ Production UI Components",
-        description:
-          "Modular component system covering donor authentication, campaign discovery, leaderboards, and verified creator profiles.",
-      },
-      {
-        title: "Performance & Accessibility",
-        description:
-          "Built on Tailwind CSS and React 19 for rapid loading, zero layout shift, and multi-lingual UI readiness.",
-      },
-    ],
-    shippedVsInProgress: {
-      shipped: [
-        "15+ core production components deployed to live users",
-        "AI-powered campaign description writing-assist flow",
-        "User authentication and fundraiser profile dashboards",
-        "Responsive donation flow elements and campaign cards",
-      ],
-      inProgress: [
-        "Multi-currency donation ledger analytics",
-        "Volunteer team collaboration tools",
-      ],
-    },
-    metrics: [
-      { label: "Components Shipped", value: "15+ Modules" },
-      { label: "Production Status", value: "Shipped & Live" },
-      { label: "Frontend Stack", value: "Next.js + Tailwind" },
-    ],
-    architecture: [
-      "App Router architecture with server-rendered campaign pages",
-      "Accessible component patterns built for high-stress relief situations",
-      "Integration with Alkhidmat Foundation core donation backend",
-    ],
-  },
-  {
-    slug: "akfp-mobile-app",
-    title: "AKFP Cross-Platform Mobile App",
-    subtitle: "Native iOS & Android Philanthropy Experience with Hermes Optimization",
-    summary:
-      "Production mobile application developed in React Native for Alkhidmat Foundation, bringing real-time campaign tracking and Zakat calculations directly to mobile devices.",
-    category: "mobile",
-    role: "Frontend Developer (Contract)",
-    period: "In Development",
-    status: "In Development",
-    stack: ["React Native", "TypeScript", "Hermes Engine", "iOS", "Android"],
-    context:
-      "Extending Alkhidmat Foundation's reach into mobile ecosystems with dedicated iOS and Android experiences tailored for quick giving and live impact updates.",
-    problem:
-      "Supporting diverse budget Android hardware across Pakistan while maintaining silky 60fps animations, fast cold starts, and minimal memory footprints.",
-    solution:
-      "Architected using React Native with Hermes bytecode compilation, fine-grained bundle optimization, and native stack navigation.",
-    keyFeatures: [
-      {
-        title: "Hermes Bytecode Engine",
-        description:
-          "Precompiled JavaScript bytecode provides instantaneous cold boot and compact memory consumption on budget devices.",
-      },
-      {
-        title: "Zakat & Donation Calculators",
-        description:
-          "Interactive calculation elements delivering transparent financial math for religious giving and humanitarian donations.",
-      },
-      {
-        title: "Native Navigation Architecture",
-        description:
-          "Seamless transition hierarchy between emergency campaigns, donor histories, and regional project updates.",
-      },
-    ],
-    shippedVsInProgress: {
-      shipped: [
-        "React Native CLI foundation configured for iOS and Android",
-        "Hermes profiling and bundle optimization pipelines",
-        "Core design tokens and donor navigation stacks",
-        "Zakat calculation logic and interactive input modules",
-      ],
-      inProgress: [
-        "Native payment SDK bridge integrations",
-        "Push notification handlers for urgent disaster relief drives",
-      ],
-    },
-    metrics: [
-      { label: "Target Platforms", value: "iOS & Android" },
-      { label: "Engine", value: "Hermes Optimized" },
-      { label: "Role", value: "Frontend Dev (Contract)" },
-    ],
-    architecture: [
-      "Native module bridge architecture",
-      "Hermes V8-alternative execution engine",
-      "Custom navigation hierarchy with state persistence",
-    ],
-  },
-  {
-    slug: "alkhidmat-web-view-app",
-    title: "Alkhidmat Foundation WebView App",
-    subtitle: "High-Performance Native WebView Container for Operational Distribution",
-    summary:
-      "A specialized React Native WebView application providing immediate mobile distribution for Alkhidmat Foundation's web services and donor tools.",
-    category: "mobile",
-    role: "Frontend Developer (Contract)",
-    period: "Shipped / Active",
-    status: "Shipped / Active",
-    stack: ["React Native", "WebView", "TypeScript", "iOS", "Android"],
-    githubUrl: "https://github.com/zestymec/Alkhidmat-Foundation-Web-View-App",
-    context:
-      "Providing a lightweight mobile distribution container ensuring rapid availability of the foundation's web applications on donor and field phones.",
-    problem:
-      "Ensuring bi-directional JavaScript bridges, secure session cookie handling, and seamless offline notification without WebView crashes.",
-    solution:
-      "Hardened React Native WebView shell with custom network state interception, splash screen synchronization, and error fallbacks.",
-    keyFeatures: [
-      {
-        title: "Bi-Directional Bridge",
-        description:
-          "Enables native device notifications and actions to communicate smoothly with web application contexts.",
-      },
-      {
-        title: "Network State Interception",
-        description:
-          "Displays elegant offline fallback screens and retry mechanisms when connectivity drops in field conditions.",
-      },
-      {
-        title: "Lightweight Binary",
-        description:
-          "Extremely compact download footprint enabling rapid installation even on slow 3G cellular connections.",
-      },
-    ],
-    shippedVsInProgress: {
-      shipped: [
-        "Open-source repository verified and maintained on GitHub",
-        "Custom JS bridge handler with safe messaging protocols",
-        "Offline status listener and reconnection prompts",
-        "Status bar color synchronization with web page themes",
-      ],
-      inProgress: [
-        "Biometric session persistence layer",
-      ],
-    },
-    metrics: [
-      { label: "Repository", value: "Verified on GitHub" },
-      { label: "Binary Footprint", value: "Lightweight APK/IPA" },
-      { label: "Status", value: "Shipped / Active" },
-    ],
-    architecture: [
-      "React Native WebView engine with strict CSP enforcement",
-      "Native device API binding",
-      "Zero-latency splash handoff",
-    ],
   },
 ];
 
 export const CONCEPT_PROJECTS = [
   {
     id: "memory-ai",
-    title: "Personal Memory AI Assistant ('Second Brain')",
+    title: "Personal memory assistant",
     status: "Concept" as const,
     description:
-      "An intelligent personal assistant designed to retain long-term conversational memory and store synthesized knowledge points in a persistent database, functioning as an external cognitive second brain.",
-    tags: ["Concept", "AI / LLM", "Python", "Vector & SQL"],
-    badge: "Concept Stage",
+      "A concept for a personal assistant that stores conversation notes and key points in a database. This is not a shipped product.",
+    tags: ["Concept", "AI / LLM", "Python", "Data"],
+    badge: "Concept",
   },
   {
     id: "task-manager",
-    title: "All-in-One Unified Task Manager",
+    title: "All-in-one task manager",
     status: "In Development" as const,
     description:
-      "A comprehensive workspace unifying actionable checklist task management with visual Excalidraw whiteboards and spreadsheet-style tracking in a single seamless UI. Early version active under the to-do-list-app repository.",
+      "An early task-manager build in the to-do-list-app repository; broader workspace ideas remain in development.",
     githubUrl: "https://github.com/zestymec/to-do-list-app",
-    tags: ["In Development", "React", "TypeScript", "Excalidraw"],
-    badge: "In Development",
+    tags: ["In development", "React", "TypeScript"],
+    badge: "Early build",
   },
 ];
 
 export const CURATED_PROJECTS: Project[] = [
   {
+    id: "akfp-fundraiser",
+    slug: "akfp-fundraiser",
+    title: "Alkhidmat Fundraiser Platform",
+    description:
+      "Shipped Next.js and Tailwind CSS platform with 15+ components and an AI-assisted story enhancement workflow.",
+    tags: ["Next.js", "Tailwind CSS", "AI writing assist"],
+    category: "web",
+    status: "Shipped",
+    imageUrl: "/og-image.svg",
+    featured: true,
+  },
+  {
+    id: "alkhidmat-mobile-app",
+    slug: "alkhidmat-mobile-app",
+    title: "Alkhidmat Mobile Application & WebView Ecosystem",
+    description:
+      "Production app contributions and a 29-screen React Native app in active development from Figma.",
+    tags: ["React Native", "TypeScript", "iOS", "Android"],
+    category: "mobile",
+    githubUrl: "https://github.com/zestymec/Alkhidmat-Foundation-Web-View-App",
+    status: "Production & active development",
+    imageUrl: "/og-image.svg",
+    featured: true,
+  },
+  {
     id: "bazaura-platform",
     slug: "bazaura-platform",
-    title: "Bazaura.pk Full-Stack Platform",
+    title: "Bazaura.pk Full-Stack Commerce Rebuild",
     description:
-      "Multi-repo e-commerce rebuild: Next.js web storefront, React Native mobile app (iOS/Android), and shared Python/SQL backend with PostEx courier automation.",
-    tags: ["Next.js", "React Native", "Python", "SQL", "Tailwind CSS"],
+      "An in-progress three-part rebuild across a Next.js/TypeScript storefront, React Native app, and shared Python/SQL backend.",
+    tags: ["Next.js", "TypeScript", "React Native", "Python", "SQL"],
     category: "web",
-    status: "In Development",
     repos: [
       { label: "Web", url: "https://github.com/zestymec/bazaura.pk-next-js-web" },
       { label: "App", url: "https://github.com/zestymec/bazaura.pk-app" },
       { label: "Backend", url: "https://github.com/zestymec/python-bazaura-app-backend" },
     ],
-    liveUrl: "https://bazaura.pk",
-    imageUrl: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=800&q=80&fit=crop",
+    status: "In progress",
+    imageUrl: "/og-image.svg",
     featured: true,
   },
   {
-    id: "akfp-fundraiser",
-    slug: "akfp-fundraiser",
-    title: "AKFP Fundraiser Platform",
+    id: "pandas-python-csv",
+    title: "Python Automation, Data & API Portfolio",
     description:
-      "Shipped & live philanthropy campaign platform built with Next.js & Tailwind CSS. 15+ production components and an AI-powered writing assistant.",
-    tags: ["Next.js", "React 19", "Tailwind CSS", "TypeScript", "AI Writing Assist"],
+      "Open-source Python learning projects using Pandas, APIs, JSON/CSV, SMTP automation, and Tkinter.",
+    tags: ["Python", "Pandas", "REST APIs", "JSON / CSV", "SMTP", "Tkinter"],
+    category: "python",
+    githubUrl: "https://github.com/zestymec/pandas-python-csv",
+    status: "Open source",
+    imageUrl: "/og-image.svg",
+    featured: true,
+  },
+  {
+    id: "wordpress-client-builds",
+    title: "Client WordPress & E-Commerce Builds",
+    description:
+      "WordPress and ACF client work for Hijazi Collections, WerInvestments, and NoorVerse Academy.",
+    tags: ["WordPress", "PHP / ACF", "E-commerce workflows"],
     category: "web",
-    status: "Live",
-    liveUrl: "https://alkhidmat.org",
-    imageUrl: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb9?w=800&q=80&fit=crop",
+    status: "Client work",
+    imageUrl: "/og-image.svg",
     featured: true,
-  },
-  {
-    id: "akfp-mobile-app",
-    slug: "akfp-mobile-app",
-    title: "AKFP Cross-Platform Mobile App",
-    description:
-      "Cross-platform mobile app in React Native for iOS & Android. Hermes bytecode engine optimization, Zakat calculation flow, and donor navigation.",
-    tags: ["React Native", "TypeScript", "Hermes", "iOS & Android"],
-    category: "mobile",
-    status: "In Development",
-    imageUrl: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80&fit=crop",
-    featured: true,
-  },
-  {
-    id: "alkhidmat-web-view-app",
-    slug: "alkhidmat-web-view-app",
-    title: "Alkhidmat Foundation WebView App",
-    description:
-      "Production React Native WebView wrapper app bridging web platform services to mobile users with offline fallbacks and safe JS bridge messaging.",
-    tags: ["React Native", "WebView", "TypeScript", "Open Source"],
-    category: "mobile",
-    status: "Live",
-    githubUrl: "https://github.com/zestymec/Alkhidmat-Foundation-Web-View-App",
-    imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80&fit=crop",
-    featured: true,
-  },
-  {
-    id: "to-do-list-app",
-    title: "All-in-One Task Manager (Early Build)",
-    description:
-      "In-development productivity workspace combining task management with interactive visual workflows.",
-    tags: ["React", "TypeScript", "Task Management", "Early Build"],
-    category: "utilities",
-    status: "In Development",
-    githubUrl: "https://github.com/zestymec/to-do-list-app",
-    imageUrl: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80&fit=crop",
-    featured: false,
-  },
-  {
-    id: "spotify-clone-rn",
-    title: "Spotify Clone (React Native)",
-    description:
-      "Mobile music streaming interface practice project built with React Native and native audio playback controls.",
-    tags: ["React Native", "Mobile UI", "Audio Controls"],
-    category: "mobile",
-    status: "Live",
-    githubUrl: "https://github.com/zestymec/Spotify-Clone-React-Native",
-    imageUrl: "https://images.unsplash.com/photo-1614680376593-902f749f7ffc?w=800&q=80&fit=crop",
-    featured: false,
-  },
-  {
-    id: "appwrite-auth-rn",
-    title: "Appwrite Authentication (React Native)",
-    description:
-      "Cross-platform user authentication module connecting React Native CLI with Appwrite Backend-as-a-Service.",
-    tags: ["React Native", "Appwrite", "Auth", "BaaS"],
-    category: "mobile",
-    status: "Live",
-    githubUrl: "https://github.com/zestymec/Appwrite-Authentication-React-Native",
-    imageUrl: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80&fit=crop",
-    featured: false,
-  },
-  {
-    id: "password-generator-rn",
-    title: "Password Generator (React Native)",
-    description:
-      "Lightweight password security utility app built with React Native with customizable entropy rules.",
-    tags: ["React Native", "Utility", "Practice"],
-    category: "utilities",
-    status: "Live",
-    githubUrl: "https://github.com/zestymec/Password-generator-react-native-app",
-    imageUrl: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&q=80&fit=crop",
-    featured: false,
   },
 ];

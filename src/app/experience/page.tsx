@@ -11,12 +11,7 @@ import { ALT, IMAGES } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Experience | Muhammad Umer Aziz",
   description:
-    "Professional software engineering experience — Frontend Developer (Contract) at Alkhidmat Foundation Pakistan and Freelance Full-Stack Developer.",
-  openGraph: {
-    title: "Experience | Muhammad Umer Aziz",
-    description:
-      "Professional software engineering experience — Frontend Developer (Contract) at Alkhidmat Foundation Pakistan and Freelance Full-Stack Developer.",
-  },
+    "Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan and freelance full-stack and WordPress work.",
 };
 
 export default function ExperiencePage() {
@@ -26,7 +21,7 @@ export default function ExperiencePage() {
         <SectionHeading
           eyebrow="Career Timeline"
           title="Professional Experience"
-          description="Proven engineering contributions spanning national philanthropy platforms, mobile development, legacy code refactoring, and freelance e-commerce ecosystems."
+          description="Production front-end and mobile work at Alkhidmat Foundation Pakistan, plus freelance e-commerce operations and client website development."
         />
 
         <div className="mt-10 space-y-6 sm:mt-12">

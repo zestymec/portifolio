@@ -53,7 +53,7 @@ function TimelineItem({
         <GlassCard hover={false} className="mb-8">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Badge variant={isBrand ? "accent" : "default"}>
-              {isBrand ? "E-Commerce Brand" : "Full-Time"}
+              {isBrand ? "Freelance" : "Contract"}
             </Badge>
             <span className="text-xs text-muted">{item.period}</span>
           </div>
@@ -95,12 +95,12 @@ function TimelineItem({
 
 export function ExperienceTimeline() {
   return (
-    <section className="relative py-24 px-4 md:px-6">
+    <section id="experience" className="relative py-24 px-4 md:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Career"
           title="Experience & Impact"
-          description="From philanthropy tech at Alkhidmat Foundation to building the Bazaura e-commerce brand — every role sharpened my engineering and creative edge."
+          description="Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan and freelance full-stack and WordPress work for growing businesses."
         />
 
         <div className="relative">

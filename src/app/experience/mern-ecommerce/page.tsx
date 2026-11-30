@@ -8,14 +8,9 @@ import { MERN_ARCHITECTURE } from "@/data/experience";
 import { ALT, IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "MERN Architecture & Full-Stack Systems | Muhammad Umer Aziz",
+  title: "Bazaura.pk Rebuild Architecture | Muhammad Umer Aziz",
   description:
-    "Production-grade MERN & full-stack e-commerce architecture — from presentation and API gateway to database indexing and infrastructure.",
-  openGraph: {
-    title: "MERN Architecture & Full-Stack Systems | Muhammad Umer Aziz",
-    description:
-      "Production-grade MERN & full-stack e-commerce architecture — from presentation and API gateway to database indexing and infrastructure.",
-  },
+    "An overview of the Bazaura.pk full-stack rebuild, which is in progress across web, mobile, and a shared backend.",
 };
 
 export default function MerEcommercePage() {
@@ -31,9 +26,9 @@ export default function MerEcommercePage() {
         </Link>
 
         <SectionHeading
-          eyebrow="Production Architecture"
-          title="Full-Stack E-Commerce Architecture"
-          description="Detailed breakdown of multi-layer system architecture — presentation components, API gateways, business logic, relational/NoSQL data schemas, and deployment pipelines."
+          eyebrow="In-progress rebuild"
+          title="Bazaura.pk Full-Stack Architecture"
+          description="The rebuild is underway across a Next.js/TypeScript storefront, a React Native app, and a shared Python/SQL backend."
         />
 
         <div className="mb-8">
@@ -41,7 +36,7 @@ export default function MerEcommercePage() {
             href="/projects/bazaura-platform"
             className="inline-flex items-center gap-2 rounded-full bg-[#C4F042] px-5 py-2.5 text-xs font-bold text-[#0B0B1A] transition-transform hover:scale-105"
           >
-            Explore Bazaura.pk 3-Repo Platform Case Study →
+            Explore Bazaura.pk rebuild details →
           </Link>
         </div>
 

@@ -11,11 +11,6 @@ export const metadata: Metadata = {
   title: "Bazaura.pk & Client Operations | Muhammad Umer Aziz",
   description:
     "Freelance Full-Stack Platform Engineering & Digital Operations for Bazaura.pk and other clients — Next.js, React Native, Python/SQL, and PostEx logistics.",
-  openGraph: {
-    title: "Bazaura.pk & Client Operations | Muhammad Umer Aziz",
-    description:
-      "Freelance Full-Stack Platform Engineering & Digital Operations for Bazaura.pk and other clients — Next.js, React Native, Python/SQL, and PostEx logistics.",
-  },
 };
 
 export default function BazauraPage() {
@@ -72,7 +67,7 @@ export default function BazauraPage() {
         </div>
 
         <GlassCard hover={false} className="mt-8">
-          <h3 className="text-lg font-bold text-foreground">Asset & Funnel Pipelines</h3>
+          <h3 className="text-lg font-bold text-foreground">Rebuild & operating workflows</h3>
           <ul className="mt-4 space-y-3">
             {BAZAURA_DETAILS.pipelines.map((pipeline) => (
               <li
