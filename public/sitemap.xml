@@ -13,7 +13,27 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://zestymec.netlify.app/experience/alkhidmat/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://zestymec.netlify.app/experience/bazaura/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://zestymec.netlify.app/projects/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://zestymec.netlify.app/projects/akfp-fundraiser/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://zestymec.netlify.app/projects/alkhidmat-mobile-app/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://zestymec.netlify.app/projects/bazaura-platform/</loc>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -27,5 +47,9 @@
   <url>
     <loc>https://zestymec.netlify.app/about/learning-tracks/</loc>
     <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://zestymec.netlify.app/beyond-bits/</loc>
+    <changefreq>yearly</changefreq>
   </url>
 </urlset>

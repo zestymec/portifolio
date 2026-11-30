@@ -23,21 +23,15 @@ export const IMAGES = {
 } as const satisfies Record<string, unknown>;
 
 export const ALT = {
-  avatar: "Muhammad Umer Aziz — profile avatar for @zestymec",
-  hero: "Muhammad Umer Aziz deep in thought while working at his desk — frontend engineer",
-  portrait:
-    "Muhammad Umer Aziz professional portrait looking into the camera — Gen-Z tech architect",
-  creative:
-    "Muhammad Umer Aziz creative shot with headphones — cinematic content creator vibe",
-  lifestyle:
-    "Muhammad Umer Aziz mirror selfie — authentic street-style lifestyle photography",
-  education:
-    "Muhammad Umer Aziz on college last day at GCS Lahore — academic milestone",
-  alkhidmat:
-    "Muhammad Umer Aziz coding at his workspace — Alkhidmat Foundation Frontend Developer building React Native & Next.js",
-  bazaura:
-    "Muhammad Umer Aziz creative brand portrait — Freelance Full-Stack Developer for Bazaura.pk",
-  mern: "Muhammad Umer Aziz architecting MERN stack projects at his development setup",
+  avatar: "Profile photo of Muhammad Umer Aziz",
+  hero: "Muhammad Umer Aziz seated at his desk",
+  portrait: "Portrait of Muhammad Umer Aziz",
+  creative: "Muhammad Umer Aziz wearing headphones",
+  lifestyle: "Mirror selfie of Muhammad Umer Aziz",
+  education: "Muhammad Umer Aziz at Government College of Science, Lahore",
+  alkhidmat: "Muhammad Umer Aziz at his workspace",
+  bazaura: "Portrait of Muhammad Umer Aziz",
+  mern: "Muhammad Umer Aziz at his development setup",
 } as const;
 
 export type PortfolioImage = StaticImageData;

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { fetchGitHubProjects } from "@/lib/github";
+import { CURATED_PROJECTS } from "@/data/projectsData";
 
 export async function GET() {
-  const projects = await fetchGitHubProjects();
-  return NextResponse.json(projects);
+  return NextResponse.json(CURATED_PROJECTS);
 }

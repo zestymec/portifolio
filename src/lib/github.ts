@@ -6,7 +6,7 @@ const GITHUB_API_URL =
 
 function inferCategory(
   repo: GitHubRepo
-): Exclude<ProjectCategory, "all"> {
+): Exclude<ProjectCategory, "all" | "python"> {
   const name = repo.name.toLowerCase();
   const topics = repo.topics.map((t) => t.toLowerCase());
   const lang = repo.language?.toLowerCase() ?? "";
