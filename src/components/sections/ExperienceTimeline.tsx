@@ -100,7 +100,7 @@ export function ExperienceTimeline() {
         <SectionHeading
           eyebrow="Career"
           title="Experience & Impact"
-          description="Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan and freelance full-stack and WordPress work for growing businesses."
+          description="Building web and mobile experiences at Alkhidmat Foundation Pakistan across its existing Next.js site, new React redesign, and React Native apps, alongside freelance full-stack and WordPress work."
         />
 
         <div className="relative">

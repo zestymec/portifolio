@@ -8,7 +8,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: "Associate: September 2026 — Present · Intern: January–September 2026",
     location: "Head Office, Lahore",
     description:
-      "Promoted from Web Development Intern to a contract role. Work spans a shipped Next.js fundraiser, production Android/iOS app maintenance, the new Figma-led React Native app, and API-driven web pages on alkhidmat.org.",
+      "Promoted from Web Development Intern to a contract role. Work spans a shipped Next.js fundraiser, production Android/iOS app maintenance, the new Figma-led React Native app, and multiple responsive pages across alkhidmat.org's existing Next.js site and new React redesign.",
     type: "work",
     href: "/experience/alkhidmat",
     highlights: [
@@ -28,9 +28,9 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       },
       {
         id: "web-platforms",
-        title: "Campaign and procurement web work",
+        title: "Website redesign and responsive page delivery",
         description:
-          "Built responsive, API-driven Gaza Orphans and Gaza Winter Appeal campaign pages, plus dynamic Procurement/Tender portals. The main site is Next.js; the new redesign is React.",
+          "Contributes to the new React redesign alongside the existing Next.js site. Built responsive Procurement/Get Involved and dynamic tender pages, plus API-backed Gaza Orphans and Gaza Winter Appeal pages with FAQ, gallery, responsive styling, and SEO updates.",
         tags: ["Next.js", "React", "REST APIs", "Responsive UI"],
       },
     ],
@@ -87,11 +87,11 @@ export const ALKHIDMAT_DETAILS = {
       ],
     },
     {
-      area: "alkhidmat.org and campaign pages",
+      area: "Website redesign and responsive page delivery",
       tasks: [
-        "Built responsive, API-driven Gaza Orphans and Gaza Winter Appeal campaign pages.",
-        "Developed dynamic Procurement/Tender portals on alkhidmat.org.",
-        "The existing main website is Next.js; its new redesign is React, not WordPress.",
+        "Contributes front-end work to the new React redesign while supporting the existing Next.js website.",
+        "Built responsive Procurement/Get Involved layouts with dynamic tender pages, document/download sections, and filters.",
+        "Built API-backed Gaza Orphans and Gaza Winter Appeal pages with FAQ/gallery sections, responsive styling, and SEO/slug updates.",
       ],
     },
   ],

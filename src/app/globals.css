@@ -23,7 +23,7 @@ html[data-theme="light"] {
   --foreground: #13202c;
   --surface: #ffffff;
   --muted: #536273;
-  --accent: #477d14;
+  --accent: #90e045;
   --accent-secondary: #087f82;
   --accent-tertiary: #435db8;
   --border: rgba(19, 32, 44, 0.14);
@@ -70,6 +70,7 @@ html[data-theme="light"] .theme-icon-light {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
   overflow-x: hidden;
 }
 
@@ -115,9 +116,29 @@ body {
 }
 
 .contact-form-glass {
-  background: rgba(20, 20, 42, 0.85);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-color: var(--border);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
+}
+
+.contact-form-glass input,
+.contact-form-glass textarea {
+  border-color: var(--border);
+  background-color: color-mix(in srgb, var(--background) 78%, transparent);
+  color: var(--foreground);
+}
+
+.contact-form-glass input::placeholder,
+.contact-form-glass textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.contact-form-glass input:focus,
+.contact-form-glass textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .connect-overlay {
@@ -215,11 +236,15 @@ body {
 }
 
 .profile-flip-back {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   transform: rotateY(180deg);
   background:
     radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 55%),
     var(--surface);
-  padding: clamp(1.25rem, 4vw, 2rem);
+  padding: clamp(1rem, 4vw, 2rem);
 }
 
 @media (min-width: 640px) {
@@ -241,10 +266,10 @@ body {
 
 /* Live pulse banner */
 .live-pulse {
-  background: rgba(20, 20, 42, 0.8);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   backdrop-filter: blur(12px);
-  border: 2px dashed rgba(196, 240, 66, 0.35);
-  box-shadow: 3px 3px 0 rgba(255, 117, 160, 0.2);
+  border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent-secondary) 22%, transparent);
 }
 
 .live-pulse-dot {
@@ -378,6 +403,10 @@ svg {
   position: relative;
   padding: clamp(4rem, 8vw, 7rem) 1rem;
   scroll-margin-top: 6rem;
+}
+
+section[id] {
+  scroll-margin-top: 7rem;
 }
 
 .section-alt {
