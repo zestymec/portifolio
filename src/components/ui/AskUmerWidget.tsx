@@ -28,7 +28,7 @@ const FAQ_DATABASE = [
   {
     keywords: ["alkhidmat", "intern", "contract", "foundation", "charity", "philanthropy"],
     answer:
-      "At Alkhidmat Foundation, Umer was promoted from Web Development Intern to Associate Front-End Developer (Contract) in September 2026. He shipped a Next.js and Tailwind CSS fundraiser platform with 15+ components and an AI-assisted story enhancement workflow. He also contributes to production Android/iOS applications, a 29-screen React Native app in active development, and API-driven web pages. The existing alkhidmat.org site is Next.js; its new redesign is React.",
+      "At Alkhidmat Foundation, Umer was promoted from Web Development Intern to Associate Front-End Developer (Contract) in September 2026. He delivered a production Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-story refinement workflow. He also contributes to production Android/iOS applications, a 29-screen React Native app in active development, and API-driven web pages. The existing alkhidmat.org site is Next.js; its new redesign is React.",
   },
   {
     keywords: ["bazaura", "ecommerce", "e-commerce", "store", "client", "freelance"],

@@ -13,7 +13,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     title: "Alkhidmat Fundraiser Platform",
     subtitle: "Shipped · Next.js, Tailwind CSS, AI writing assist",
     summary:
-      "A shipped fundraiser platform with 15+ components and an AI-assisted story enhancement workflow.",
+      "A production fundraising platform built with Next.js and Tailwind CSS, with an AI-assisted workflow for refining campaign stories.",
     category: "web",
     role: "Associate Front-End Developer (Contract)",
     period: "Shipped",
@@ -23,11 +23,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     problem:
       "Fundraiser stories are an important part of presenting campaigns to potential donors.",
     solution:
-      "Shipped the Next.js and Tailwind CSS platform, including an AI-assisted workflow for improving fundraiser stories.",
+      "Delivered the Next.js and Tailwind CSS platform with an AI-assisted workflow for refining fundraiser stories.",
     keyFeatures: [
       {
-        title: "Campaign components",
-        description: "Includes more than 15 components across authentication, campaigns, and fundraiser profiles.",
+        title: "Fundraiser workflows",
+        description: "Supports authentication, campaign, and fundraiser-profile experiences.",
       },
       {
         title: "Story enhancement",
@@ -39,7 +39,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       },
     ],
     shippedVsInProgress: {
-      shipped: ["Fundraiser platform", "15+ components", "AI-assisted story enhancement workflow"],
+      shipped: ["Fundraiser platform", "Campaign and fundraiser-profile workflows", "AI-assisted story enhancement workflow"],
       inProgress: [],
     },
   },
@@ -164,7 +164,7 @@ export const CURATED_PROJECTS: Project[] = [
     slug: "akfp-fundraiser",
     title: "Alkhidmat Fundraiser Platform",
     description:
-      "Shipped Next.js and Tailwind CSS platform with 15+ components and an AI-assisted story enhancement workflow.",
+      "Delivered a production fundraising platform with Next.js and Tailwind CSS, including AI-assisted campaign-story refinement.",
     tags: ["Next.js", "Tailwind CSS", "AI writing assist"],
     category: "web",
     status: "Shipped",

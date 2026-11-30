@@ -16,7 +16,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
         id: "fundraiser-platform",
         title: "Fundraiser platform — shipped",
         description:
-          "Shipped a Next.js and Tailwind CSS fundraiser platform with 15+ components and an AI-assisted story enhancement workflow.",
+          "Delivered a production fundraising platform with Next.js and Tailwind CSS, integrating an AI-assisted workflow for refining campaign stories.",
         tags: ["Next.js", "Tailwind CSS", "AI writing assist"],
       },
       {
@@ -74,7 +74,7 @@ export const ALKHIDMAT_DETAILS = {
       area: "Fundraiser platform — shipped",
       tasks: [
         "Shipped a Next.js and Tailwind CSS fundraiser platform.",
-        "Built 15+ components across authentication, campaigns, and fundraiser profiles.",
+        "Delivered authentication, campaign, and fundraiser-profile experiences.",
         "Added an AI-assisted workflow for improving fundraiser stories.",
       ],
     },
