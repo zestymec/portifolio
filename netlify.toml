@@ -1,0 +1,119 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Security headers for all pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com; font-src 'self' data:; connect-src 'self' https://formspree.io https://api.github.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'self';"
+
+# Long-cache headers for immutable Next.js static assets
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache headers for PDF resume and public media
+[[headers]]
+  for = "/Muhammad_Umer_Aziz_CV.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Cache headers for machine-readable endpoints
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# 301 Redirects from legacy paths and old section routes
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/work"
+  to = "/experience"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/projects"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/notes"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/notes/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/cv"
+  to = "/resume"
+  status = 301
+
+[[redirects]]
+  from = "/about/education"
+  to = "/education"
+  status = 301
+
+[[redirects]]
+  from = "/about/learning-tracks"
+  to = "/education"
+  status = 301
+
+[[redirects]]
+  from = "/beyond-bits"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/experience/alkhidmat"
+  to = "/experience"
+  status = 301
+
+[[redirects]]
+  from = "/experience/bazaura"
+  to = "/projects/bazaara-pk-commerce-rebuild"
+  status = 301
+
+[[redirects]]
+  from = "/experience/mern-ecommerce"
+  to = "/projects/bazaara-pk-commerce-rebuild"
+  status = 301
+
+[[redirects]]
+  from = "/projects/akfp-fundraiser"
+  to = "/projects/alkhidmat-gaza-orphan-care"
+  status = 301
+
+[[redirects]]
+  from = "/projects/akfp-mobile-app"
+  to = "/projects/alkhidmat-mobile-apps"
+  status = 301
+
+[[redirects]]
+  from = "/projects/alkhidmat-mobile-app"
+  to = "/projects/alkhidmat-mobile-apps"
+  status = 301
+
+[[redirects]]
+  from = "/projects/bazaara-platform"
+  to = "/projects/bazaara-pk-commerce-rebuild"
+  status = 301

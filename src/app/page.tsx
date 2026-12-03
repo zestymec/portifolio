@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, HelpCircle } from "lucide-react";
 import { ContactGateway } from "@/components/contact/ContactGateway";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LegacyHashRedirect } from "@/components/seo/LegacyHashRedirect";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 import { QuickFactsCard } from "@/components/ui/QuickFactsCard";
@@ -44,6 +45,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      <LegacyHashRedirect />
 
       <HeroSection />
 
