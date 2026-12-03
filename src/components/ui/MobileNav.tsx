@@ -29,7 +29,7 @@ export function MobileNav({
     if (!isOpen) return;
     const panel = panelRef.current;
     const focusable = panel?.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled])'
+      "a[href], button:not([disabled])"
     );
     focusable?.[0]?.focus();
 
@@ -121,42 +121,66 @@ export function MobileNav({
                 </button>
               </div>
 
-              <nav className="flex flex-1 flex-col justify-center gap-1 overflow-y-auto overscroll-contain px-5 pb-24 text-center">
-                {NAV_LINKS.map((link, index) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ ...SPRING_ORGANIC, delay: index * 0.04 }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={onClose}
-                      className={cn(
-                        "block cursor-pointer rounded-xl px-4 py-3.5 text-base font-medium transition-colors hover:opacity-80 sm:text-lg",
-                        pathname === link.href.split("#")[0] &&
-                          link.href.split("#")[0] !== "/"
-                          ? "bg-[#C4F042]/15 text-[#C4F042]"
-                          : "text-muted hover:bg-white/5 hover:text-foreground"
-                      )}
+              <nav
+                aria-label="Mobile links"
+                className="flex flex-1 flex-col justify-center gap-1 overflow-y-auto overscroll-contain px-5 pb-24 text-center"
+              >
+                {NAV_LINKS.map((link, index) => {
+                  const isActive =
+                    pathname === link.href || pathname.startsWith(`${link.href}/`);
+                  return (
+                    <motion.div
+                      key={link.href}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ ...SPRING_ORGANIC, delay: index * 0.03 }}
                     >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
+                      <Link
+                        href={link.href}
+                        onClick={onClose}
+                        aria-current={isActive ? "page" : undefined}
+                        className={cn(
+                          "block cursor-pointer rounded-xl px-4 py-3 text-base font-medium transition-colors hover:opacity-80 sm:text-lg",
+                          isActive
+                            ? "bg-[#C4F042]/15 text-[#C4F042]"
+                            : "text-muted hover:bg-white/5 hover:text-foreground"
+                        )}
+                      >
+                        {link.label}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+
+                <div className="mt-4 flex flex-col gap-2">
+                  <Link
+                    href="/education"
+                    onClick={onClose}
+                    className="rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white/5 hover:text-foreground"
+                  >
+                    Education &amp; Learning
+                  </Link>
+                  <Link
+                    href="/resume"
+                    onClick={onClose}
+                    className="rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white/5 hover:text-foreground"
+                  >
+                    Resume (HTML &amp; PDF)
+                  </Link>
+                </div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...SPRING_ORGANIC, delay: 0.25 }}
-                  className="mt-8"
+                  transition={{ ...SPRING_ORGANIC, delay: 0.2 }}
+                  className="mt-6"
                 >
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     onClick={onClose}
                     className="block w-full rounded-full bg-[#C4F042] px-4 py-3.5 text-center text-sm font-bold text-[#0B0B1A] shadow-glow transition-opacity hover:opacity-90"
                   >
-                    Contact
+                    Contact &amp; Hire
                   </Link>
                 </motion.div>
               </nav>

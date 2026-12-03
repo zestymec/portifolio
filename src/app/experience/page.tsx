@@ -1,106 +1,217 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { EXPERIENCE_DATA } from "@/data/experience";
+import { ArrowUpRight, Briefcase, ExternalLink } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { QuickFactsCard } from "@/components/ui/QuickFactsCard";
+import { EXPERIENCE_ROLE, PROFILE, PROJECTS } from "@/data/profile";
+import { buildPageGraph } from "@/lib/schema";
+import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Experience | Muhammad Umer Aziz",
-  description:
-    "Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan and freelance full-stack and WordPress work.",
-};
+const EXPERIENCE_TITLE = "Experience | Muhammad Umer Aziz at Alkhidmat";
+const EXPERIENCE_DESCRIPTION =
+  "Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan since September 2026. Explore live Next.js and React Native deliverables.";
+
+export const metadata: Metadata = createPageMetadata({
+  title: EXPERIENCE_TITLE,
+  description: EXPERIENCE_DESCRIPTION,
+  path: "/experience",
+  ogType: "experience",
+});
+
+const BREADCRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Experience", path: "/experience" },
+];
 
 export default function ExperiencePage() {
+  const jsonLd = buildPageGraph({
+    path: "/experience",
+    title: EXPERIENCE_TITLE,
+    description: EXPERIENCE_DESCRIPTION,
+    pageType: "WebPage",
+    breadcrumbs: BREADCRUMBS,
+    includeOccupationStartDate: true,
+  });
+
   return (
-    <section className="relative overflow-x-hidden px-4 pt-28 pb-20 sm:pt-32 sm:pb-24 md:px-6 md:pt-36 md:pb-32">
-      <div className="mx-auto w-full max-w-5xl min-w-0">
-        <SectionHeading
-          eyebrow="Career Timeline"
-          title="Professional Experience"
-          description="Production front-end and mobile work at Alkhidmat Foundation Pakistan, plus freelance e-commerce operations and client website development."
-        />
+    <section className="section-shell pt-28 md:pt-32">
+      <JsonLd data={jsonLd} />
 
-        <div className="mt-10 space-y-6 sm:mt-12">
-          {EXPERIENCE_DATA.map((item, index) => {
-            const isContract = item.id === "alkhidmat-contract";
-            const isIntern = item.id === "alkhidmat-intern";
+      <div className="section-container">
+        <Breadcrumbs items={BREADCRUMBS} />
 
-            return (
-              <GlassCard key={item.id} delay={index * 0.08} className="relative overflow-hidden">
-                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted">
-                        {item.company}
-                      </span>
-                      {isContract && (
-                        <span className="rounded-full border border-[#C4F042]/40 bg-[#C4F042]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#C4F042]">
-                          Current Contract Role
-                        </span>
-                      )}
-                      {isIntern && (
-                        <span className="rounded-full border border-[#6366F1]/40 bg-[#6366F1]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#6366F1]">
-                          Prior Step · Promoted to Contract
-                        </span>
-                      )}
-                    </div>
+        <p className="eyebrow">Work experience</p>
+        <h1 className="section-title">
+          Engineering Experience — {EXPERIENCE_ROLE.company}
+        </h1>
+        <p className="section-copy">
+          {PROFILE.name} ({PROFILE.signature}) works as an{" "}
+          {EXPERIENCE_ROLE.role} at {EXPERIENCE_ROLE.company} (
+          {EXPERIENCE_ROLE.period}) in {EXPERIENCE_ROLE.location}, shipping
+          production Next.js web platforms and React Native iOS/Android apps.
+        </p>
+        <p className="mt-3 text-xs text-muted">
+          Last updated:{" "}
+          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_DISPLAY}</time>
+        </p>
 
-                    <h3 className="text-xl font-bold text-foreground sm:text-2xl">
-                      {item.role}
-                    </h3>
-                    <p className="mt-1 text-xs font-medium text-muted sm:text-sm">
-                      <span className="text-[#C4F042]">{item.period}</span> · {item.location}
-                    </p>
+        <div className="mt-8">
+          <QuickFactsCard
+            title="Key facts"
+            facts={[
+              { label: "Organization", value: EXPERIENCE_ROLE.company },
+              { label: "Role", value: EXPERIENCE_ROLE.role },
+              { label: "Tenure", value: EXPERIENCE_ROLE.period },
+              { label: "Location", value: EXPERIENCE_ROLE.location },
+              {
+                label: "Core platforms",
+                value: "alkhidmat.org (Next.js) & React Native (iOS and Android)",
+              },
+              {
+                label: "Availability",
+                value: PROFILE.availability,
+              },
+            ]}
+          />
+        </div>
 
-                    <p className="mt-3.5 text-sm leading-relaxed text-muted/90 sm:text-base">
-                      {item.description}
-                    </p>
+        <article className="glass-card mt-10 rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent">
+                <Briefcase aria-hidden="true" size={20} />
+              </span>
+              <div>
+                <h2 className="text-2xl font-semibold text-foreground">
+                  {EXPERIENCE_ROLE.role}
+                </h2>
+                <p className="mt-1 text-sm font-medium text-accent">
+                  {EXPERIENCE_ROLE.company} · {EXPERIENCE_ROLE.period}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {EXPERIENCE_ROLE.location}
+                </p>
+              </div>
+            </div>
+            <a
+              href={EXPERIENCE_ROLE.companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-secondary !min-h-9 !px-4 !py-1.5 text-xs"
+            >
+              Visit alkhidmat.org
+              <ExternalLink aria-hidden="true" size={14} />
+            </a>
+          </div>
+
+          <h3 className="mt-6 text-lg font-semibold text-foreground">
+            What have I shipped at Alkhidmat Foundation Pakistan?
+          </h3>
+          <p className="mt-2 text-sm text-muted">
+            Every deliverable below was built for production web users or iOS and
+            Android mobile releases:
+          </p>
+
+          <ol className="mt-6 space-y-4">
+            {EXPERIENCE_ROLE.achievements.map((item, idx) => (
+              <li
+                key={item.id}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h4 className="text-base font-semibold text-foreground">
+                    {idx + 1}. {item.title}
+                  </h4>
+                  <div className="flex flex-wrap gap-3 text-xs font-semibold">
+                    {"liveUrl" in item && item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-accent hover:underline"
+                      >
+                        Live page
+                        <ExternalLink aria-hidden="true" size={13} />
+                      </a>
+                    )}
+                    {"projectSlug" in item && item.projectSlug && (
+                      <Link
+                        href={`/projects/${item.projectSlug}`}
+                        className="inline-flex items-center gap-1 text-accent hover:underline"
+                      >
+                        Case study
+                        <ArrowUpRight aria-hidden="true" size={13} />
+                      </Link>
+                    )}
                   </div>
-
-                  {item.href && (
-                    <Link
-                      href={item.href}
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-[#FF75A0] transition-colors hover:border-[#C4F042]/40 hover:bg-[#C4F042]/10 hover:text-[#C4F042]"
-                    >
-                      Case Deep Dive <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  )}
                 </div>
-
-                <div className="mt-6 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
-                  {item.highlights.map((highlight) => (
-                    <div
-                      key={highlight.id}
-                      className="flex flex-col justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-white/10"
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {item.detail}
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                  {item.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-muted"
                     >
-                      <div>
-                        <h4 className="text-sm font-bold text-foreground">
-                          {highlight.title}
-                        </h4>
-                        <p className="mt-2 text-xs leading-relaxed text-muted">
-                          {highlight.description}
-                        </p>
-                      </div>
-                      <div className="mt-3 flex flex-wrap gap-1 pt-2">
-                        {highlight.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md bg-[#C4F042]/10 px-2 py-0.5 text-[10px] font-medium text-[#C4F042]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                      {tag}
+                    </li>
                   ))}
-                </div>
-              </GlassCard>
-            );
-          })}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <section className="mt-12" aria-labelledby="independent-work-heading">
+          <h2 id="independent-work-heading" className="text-2xl font-semibold text-foreground">
+            Independent Full-Stack, WordPress, and Python Work
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            Alongside contract work, I build full-stack e-commerce platforms,
+            WordPress/WooCommerce client sites, and open-source Python tools.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {PROJECTS.filter(
+              (p) =>
+                p.slug === "bazaara-pk-commerce-rebuild" ||
+                p.slug === "client-wordpress-and-ecommerce-builds" ||
+                p.slug === "python-automation-and-api-portfolio"
+            ).map((project) => (
+              <article key={project.slug} className="glass-card rounded-2xl p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                  {project.status}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">
+                  <Link href={`/projects/${project.slug}`} className="hover:text-accent">
+                    {project.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm text-muted">{project.summary}</p>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
+                >
+                  View project details <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/resume" className="button-primary">
+            View Full Resume (HTML &amp; PDF)
+          </Link>
+          <Link href="/services" className="button-secondary">
+            Explore Services
+          </Link>
+          <Link href="/contact" className="button-secondary">
+            Contact for Opportunities
+          </Link>
         </div>
       </div>
     </section>
   );
 }
-

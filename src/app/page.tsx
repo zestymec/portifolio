@@ -1,179 +1,183 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, BookOpen, HelpCircle } from "lucide-react";
 import { ContactGateway } from "@/components/contact/ContactGateway";
-import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { ProjectsGridClient } from "@/components/sections/ProjectsGridClient";
-import { SkillsGrid } from "@/components/sections/SkillsGrid";
-import { EDUCATION_DATA } from "@/data/education";
-import { LEARNING_TRACKS } from "@/data/learning";
-import { PROFILE } from "@/data/profile";
+import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
+import { QuickFactsCard } from "@/components/ui/QuickFactsCard";
+import { NOTES } from "@/data/notes";
+import { PROFILE, SERVICES } from "@/data/profile";
+import { buildPageGraph } from "@/lib/schema";
+import { createPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Muhammad Umer Aziz (@zestymec) | Full-Stack Web & React Native Developer",
-  description: PROFILE.tagline,
-  alternates: {
-    canonical: "https://zestymec.netlify.app/",
-  },
-  openGraph: {
-    title: "Muhammad Umer Aziz (@zestymec) | Full-Stack Web & React Native Developer",
-    description: PROFILE.tagline,
-    type: "website",
-    url: "https://zestymec.netlify.app/",
-    siteName: "Muhammad Umer Aziz Portfolio",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Muhammad Umer Aziz — Full-Stack Web & Mobile App Developer",
-      },
-    ],
-  },
-};
+const HOME_TITLE = "Muhammad Umer Aziz | Full-Stack & Mobile Dev, Lahore";
+const HOME_DESCRIPTION =
+  "Muhammad Umer Aziz (@zestymec), Full-Stack Web & React Native Developer in Lahore, Pakistan. Explore projects, services, and hire for remote roles.";
 
-const SERVICES = [
-  {
-    title: "Full-Stack Web Applications",
-    description:
-      "Custom Next.js and React applications with clean UI, API integration, and SEO-aware architecture.",
-  },
-  {
-    title: "Cross-Platform Mobile Apps",
-    description:
-      "React Native iOS and Android applications, from Figma implementation through device QA and release workflows.",
-  },
-  {
-    title: "WordPress & E-Commerce",
-    description:
-      "WordPress/ACF website work, WooCommerce stores, and e-commerce workflow support.",
-  },
-  {
-    title: "Python Scripting & API Workflows",
-    description:
-      "Python data processing with Pandas/CSV, REST API integrations, and task automation.",
-  },
-];
-
-const LANGUAGES = [
-  "English — Professional Working",
-  "Urdu — Native",
-  "Punjabi — Native",
-  "Japanese — Learning",
-  "German — Elementary",
-  "Arabic — Elementary",
-];
+export const metadata: Metadata = createPageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  ogType: "home",
+  ogAlt: "Muhammad Umer Aziz (@zestymec) — Full-Stack Web & Mobile App Developer",
+  type: "profile",
+  keywords: [
+    "Muhammad Umer Aziz",
+    "zestymec",
+    "Full-Stack Developer Lahore",
+    "React Native Developer Pakistan",
+    "Next.js Developer",
+    "Alkhidmat Foundation Pakistan",
+  ],
+});
 
 export default function HomePage() {
+  const jsonLd = buildPageGraph({
+    path: "/",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    pageType: "ProfilePage",
+    includeOccupationStartDate: true,
+  });
+
   return (
     <>
+      <JsonLd data={jsonLd} />
+
       <HeroSection />
-      <ExperienceTimeline />
-      <ProjectsGridClient />
-      <SkillsGrid />
+
+      <section
+        aria-label="Quick facts about Muhammad Umer Aziz"
+        className="px-4 pb-16 sm:px-6"
+      >
+        <div className="section-container">
+          <QuickFactsCard title="Quick facts" />
+        </div>
+      </section>
+
+      <ProjectsGrid />
 
       <section
         id="services"
-        aria-labelledby="services-heading"
-        className="section-shell section-alt"
+        aria-labelledby="services-preview-heading"
+        className="section-shell"
       >
         <div className="section-container">
           <p className="eyebrow">Services</p>
-          <h2 id="services-heading" className="section-title">
-            How I can help
+          <h2 id="services-preview-heading" className="section-title">
+            How I help teams and businesses ship
           </h2>
           <p className="section-copy">
-            Available for remote roles and freelance work from Lahore, Pakistan,
-            including international freelance collaborations.
+            Available from {PROFILE.location} for remote engineering roles,
+            contract builds, and international freelance collaboration.
           </p>
+
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {SERVICES.map((service) => (
               <article
-                key={service.title}
-                className="glass-card rounded-2xl p-5"
+                key={service.slug}
+                className="glass-card flex flex-col rounded-2xl p-5"
               >
                 <h3 className="text-lg font-semibold text-foreground">
-                  {service.title}
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="transition-colors hover:text-accent"
+                  >
+                    {service.title}
+                  </Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {service.description}
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  {service.summary}
                 </p>
+                <div className="mt-4 pt-2">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+                  >
+                    Explore {service.shortTitle}
+                    <ArrowUpRight aria-hidden="true" size={15} />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
+
+          <Link
+            href="/services"
+            className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+          >
+            Compare all services and FAQs
+            <ArrowRight aria-hidden="true" size={15} />
+          </Link>
         </div>
       </section>
 
       <section
-        id="education"
-        aria-labelledby="education-heading"
-        className="section-shell"
+        id="notes"
+        aria-labelledby="notes-preview-heading"
+        className="section-shell section-alt"
       >
         <div className="section-container">
-          <p className="eyebrow">Education & continuous learning</p>
-          <h2 id="education-heading" className="section-title">
-            Building foundations alongside production work
+          <p className="eyebrow">Engineering notes</p>
+          <h2 id="notes-preview-heading" className="section-title">
+            Latest technical notes from production work
           </h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">
-                Education
-              </h3>
-              {EDUCATION_DATA.map((record) => (
-                <article
-                  key={record.id}
-                  className="glass-card rounded-2xl p-5"
-                >
-                  <h4 className="font-semibold text-foreground">
-                    {record.program}
-                  </h4>
-                  <p className="mt-1 text-sm text-accent">
-                    {record.institution}
-                  </p>
-                  <p className="mt-1 text-sm text-muted">{record.period}</p>
-                </article>
-              ))}
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">
-                Active learning
-              </h3>
-              <ul className="space-y-3">
-                {LEARNING_TRACKS.map((track) => (
-                  <li
-                    key={track.id}
-                    className="glass-card rounded-xl p-4"
+          <p className="section-copy">
+            Practical guides on React Native deep linking, Next.js procurement
+            portals, and mobile version management.
+          </p>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {NOTES.map((note) => (
+              <article
+                key={note.slug}
+                className="glass-card flex flex-col rounded-2xl p-5"
+              >
+                <div className="flex items-center gap-2 text-xs text-muted">
+                  <BookOpen aria-hidden="true" size={14} className="text-accent" />
+                  <time dateTime={note.dateModified}>{note.dateModified}</time>
+                  <span>·</span>
+                  <span>{note.readingTime}</span>
+                </div>
+                <h3 className="mt-3 text-lg font-semibold leading-snug text-foreground">
+                  <Link
+                    href={`/notes/${note.slug}`}
+                    className="transition-colors hover:text-accent"
                   >
-                    <p className="font-medium text-foreground">{track.title}</p>
-                    <p className="mt-1 text-sm text-muted">
-                      {track.platform} · {track.period}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold text-foreground">Languages</h3>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {LANGUAGES.map((language) => (
-                <li
-                  key={language}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-muted"
+                    {note.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  {note.summary}
+                </p>
+                <Link
+                  href={`/notes/${note.slug}`}
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
                 >
-                  {language}
-                </li>
-              ))}
-            </ul>
+                  Read technical note
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+              </article>
+            ))}
           </div>
 
-          <a
-            href={`mailto:${PROFILE.email}`}
-            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-          >
-            Discuss a role or project <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
+          <div className="mt-7 flex flex-wrap gap-6">
+            <Link
+              href="/notes"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+            >
+              Browse all technical notes
+              <ArrowRight aria-hidden="true" size={15} />
+            </Link>
+            <Link
+              href="/faq"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-accent hover:underline"
+            >
+              <HelpCircle aria-hidden="true" size={15} />
+              Read recruiter &amp; client FAQ
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -1,66 +1,100 @@
-"use client";
-
 import Link from "next/link";
-import { FaGithub, FaKaggle, FaLinkedin } from "react-icons/fa6";
-import { PROFILE } from "@/data/profile";
+import { FaGithub, FaInstagram, FaKaggle, FaLinkedin } from "react-icons/fa6";
+import { FOOTER_SITEMAP, PROFILE } from "@/data/profile";
 
-const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/zestymec", icon: FaGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/zestymec/", icon: FaLinkedin },
-  { label: "Kaggle", href: "https://www.kaggle.com/zestymec", icon: FaKaggle },
+const FOOTER_SOCIALS = [
+  { label: "GitHub profile of Muhammad Umer Aziz", name: "GitHub", href: PROFILE.links.github, icon: FaGithub },
+  { label: "LinkedIn profile of Muhammad Umer Aziz", name: "LinkedIn", href: PROFILE.links.linkedin, icon: FaLinkedin },
+  { label: "Kaggle profile of Muhammad Umer Aziz", name: "Kaggle", href: PROFILE.links.kaggle, icon: FaKaggle },
+  { label: "Instagram profile of Muhammad Umer Aziz", name: "Instagram", href: PROFILE.links.instagram, icon: FaInstagram },
 ];
 
 export function Footer() {
   return (
     <footer className="relative z-10 border-t border-border bg-surface/70">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3 md:px-6">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 md:px-6">
         <div>
-          <Link href="/" className="font-semibold text-foreground">
+          <Link href="/" className="text-base font-semibold text-foreground hover:text-accent">
             {PROFILE.name}
           </Link>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            Full-Stack Web &amp; Mobile App Developer based in{" "}
-            {PROFILE.location}.
+          <p className="mt-1 text-xs font-medium text-accent">
+            {PROFILE.signature} · {PROFILE.location}
+          </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+            Full-Stack Web &amp; Mobile App Developer building Next.js web platforms,
+            React Native iOS/Android apps, WordPress/WooCommerce stores, and Python/SQL APIs.
           </p>
         </div>
 
-        <nav aria-label="Footer navigation">
-          <h2 className="text-sm font-semibold text-foreground">Explore</h2>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
-            <li><Link href="/about" className="hover:text-accent">About</Link></li>
-            <li><Link href="/experience" className="hover:text-accent">Experience</Link></li>
-            <li><Link href="/projects" className="hover:text-accent">Projects</Link></li>
-            <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
+        <nav aria-label="Profile and background sitemap">
+          <h2 className="text-sm font-semibold text-foreground">Profile</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted">
+            {FOOTER_SITEMAP.profile.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="transition-colors hover:text-accent">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Work and services sitemap">
+          <h2 className="text-sm font-semibold text-foreground">Work &amp; Services</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted">
+            {FOOTER_SITEMAP.workAndServices.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="transition-colors hover:text-accent">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold text-foreground">Connect</h2>
-          <div className="mt-3 flex gap-3">
-            {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+          <h2 className="text-sm font-semibold text-foreground">Connect &amp; Feeds</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {FOOTER_SOCIALS.map(({ label, href, icon: Icon }) => (
               <a
-                key={label}
+                key={href}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="rounded-lg border border-border p-2 text-muted hover:text-accent"
+                className="rounded-lg border border-border p-2 text-muted transition-colors hover:border-accent/50 hover:text-accent"
               >
                 <Icon aria-hidden="true" size={18} />
               </a>
             ))}
+          </div>
+          <p className="mt-3 text-sm text-muted">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="rounded-lg border border-border px-3 py-2 text-sm text-muted hover:text-accent"
+              className="break-all hover:text-accent"
             >
-              Email
+              {PROFILE.email}
             </a>
-          </div>
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-muted">
+            {FOOTER_SITEMAP.machineReadable.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="hover:text-accent">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <p className="border-t border-border pt-5 text-xs text-muted md:col-span-3">
-          © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.signature}
-        </p>
+        <div className="flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:col-span-2 lg:col-span-4">
+          <p>
+            © {new Date().getFullYear()} {PROFILE.name} ({PROFILE.signature}). All rights reserved.
+          </p>
+          <p>
+            Available for remote roles &amp; freelance collaborations worldwide.
+          </p>
+        </div>
       </div>
     </footer>
   );

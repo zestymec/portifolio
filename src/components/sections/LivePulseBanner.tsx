@@ -7,7 +7,7 @@ import { LIVE_STATUS } from "@/data/profile";
 export function LivePulseBanner() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -10 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={SPRING_ORGANIC}
       className="live-pulse relative z-10 mx-auto w-full max-w-[90vw] overflow-hidden rounded-2xl px-3 py-2.5 sm:max-w-6xl sm:px-4 sm:py-3"
