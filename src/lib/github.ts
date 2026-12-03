@@ -1,5 +1,6 @@
 import type { GitHubRepo, Project, ProjectCategory } from "@/types";
 import { getProjectCoverImage } from "@/lib/images";
+import { CURATED_PROJECTS } from "@/data/projectsData";
 
 const GITHUB_API_URL =
   "https://api.github.com/users/zestymec/repos?per_page=100&sort=updated";
@@ -68,7 +69,30 @@ function formatRepoTitle(name: string): string {
     .join(" ");
 }
 
-import { CURATED_PROJECTS } from "@/data/projectsData";
+const curatedProjects: Project[] = CURATED_PROJECTS.map((project) => {
+  const repositories = (project.codeRepositories ?? []).map((url) => ({
+    label: url.split("/").filter(Boolean).pop() ?? "Repository",
+    url,
+  }));
+  const category = project.category === "python" ? "utilities" : project.category;
+
+  return {
+    id: project.slug,
+    slug: project.slug,
+    title: project.title,
+    description: project.summary,
+    tags: project.stack,
+    category,
+    liveUrl: project.links.find(
+      (link) => link.external && !link.url.toLowerCase().includes("github.com")
+    )?.url,
+    githubUrl: repositories.length === 1 ? repositories[0].url : undefined,
+    repos: repositories.length > 1 ? repositories : undefined,
+    imageUrl: getProjectCoverImage(project.title, category),
+    featured: project.featured,
+    status: project.status,
+  };
+});
 
 export async function fetchGitHubProjects(): Promise<Project[]> {
   try {
@@ -80,19 +104,19 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
     });
 
     if (!response.ok) {
-      return CURATED_PROJECTS;
+      return curatedProjects;
     }
 
     const repos: GitHubRepo[] = await response.json();
     if (!Array.isArray(repos)) {
-      return CURATED_PROJECTS;
+      return curatedProjects;
     }
 
     const knownUrls = new Set(
-      CURATED_PROJECTS.flatMap((p) => [
-        p.githubUrl?.toLowerCase(),
-        ...(p.repos?.map((r) => r.url.toLowerCase()) ?? []),
-      ]).filter(Boolean)
+      CURATED_PROJECTS.flatMap((project) => [
+        ...(project.codeRepositories ?? []),
+        ...project.links.filter((link) => link.external).map((link) => link.url),
+      ]).map((url) => url.toLowerCase())
     );
 
     const extraProjects: Project[] = repos
@@ -117,8 +141,8 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
         };
       });
 
-    return [...CURATED_PROJECTS, ...extraProjects];
+    return [...curatedProjects, ...extraProjects];
   } catch {
-    return CURATED_PROJECTS;
+    return curatedProjects;
   }
 }

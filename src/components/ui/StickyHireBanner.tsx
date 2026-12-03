@@ -13,7 +13,7 @@ export function StickyHireBanner() {
   const handleSaveProfile = useCallback(async () => {
     const profileUrl =
       typeof window !== "undefined" ? window.location.origin : "";
-    const text = `${PROFILE.name} — ${PROFILE.title}\n${profileUrl}/contact`;
+    const text = `${PROFILE.name} — ${PROFILE.role}\n${profileUrl}/contact`;
 
     try {
       await navigator.clipboard.writeText(text);
