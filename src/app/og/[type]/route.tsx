@@ -15,26 +15,26 @@ interface OgPayload {
 const STATIC_OG_MAP: Record<string, OgPayload> = {
   home: {
     eyebrow: "MUHAMMAD UMER AZIZ (@zestymec)",
-    title: "Full-Stack Web & Mobile App Developer",
+    title: "Full-Stack Developer",
     subtitle: "Next.js, React Native (iOS & Android), TypeScript, Python/SQL · Lahore, Pakistan",
     badge: "Open to Remote & Freelance",
   },
   about: {
     eyebrow: "ABOUT · @zestymec",
     title: "Muhammad Umer Aziz",
-    subtitle: "Associate Front-End Developer at Alkhidmat Foundation Pakistan · Lahore",
+    subtitle: "Frontend Developer (Contract) at Alkhidmat Foundation Pakistan · Lahore",
     badge: "Next.js · React Native · Python",
   },
   experience: {
     eyebrow: "EXPERIENCE · SEP 2026 – PRESENT",
     title: "Alkhidmat Foundation Pakistan",
-    subtitle: "Associate Front-End Developer (Contract) — Next.js Web & React Native Mobile",
+    subtitle: "Frontend Developer (Contract) — Next.js Web & React Native Mobile",
     badge: "Production Engineering",
   },
   projects: {
     eyebrow: "PORTFOLIO CASE STUDIES",
     title: "Web, Mobile & Python Projects",
-    subtitle: "Gaza Appeals, Procurement Portal, React Native Apps, Bazaara.pk & Pandas Tools",
+    subtitle: "Gaza Appeals, Procurement Portal, React Native Apps, Bazaura.pk & Pandas Tools",
     badge: "7 Case Studies",
   },
   skills: {
@@ -54,6 +54,12 @@ const STATIC_OG_MAP: Record<string, OgPayload> = {
     title: "BS Computer Science & ML Track",
     subtitle: "Virtual University of Pakistan · DeepLearning.AI ML & MLOps · Kaggle",
     badge: "Continuous Learning",
+  },
+  python: {
+    eyebrow: "PYTHON PRACTICE",
+    title: "Python Projects & Learning",
+    subtitle: "Pandas, CSV, APIs, Selenium, Tkinter & Web Scraping",
+    badge: "Practice / learning",
   },
   notes: {
     eyebrow: "ENGINEERING NOTES",

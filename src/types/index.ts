@@ -86,7 +86,7 @@ export interface FlagshipProject {
   category: Exclude<ProjectCategory, "all">;
   role: string;
   period: string;
-  status: "Shipped & Live" | "In Development" | "Shipped / Active";
+  status: "Live" | "Submitted" | "In progress" | "Practice / learning";
   stack: string[];
   repos?: { label: string; url: string; role?: string }[];
   githubUrl?: string;

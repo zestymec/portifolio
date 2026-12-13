@@ -31,7 +31,7 @@ const CATEGORY_SECTIONS: {
     anchorId: "web-projects",
     title: "Web & Full-Stack Projects",
     description:
-      "Production Next.js pages on alkhidmat.org, Bazaara.pk's commerce rebuild, and client WordPress/WooCommerce builds.",
+      "Production Next.js pages on alkhidmat.org, Bazaura.pk's commerce rebuild, and client WordPress/WooCommerce builds.",
   },
   {
     id: "mobile",

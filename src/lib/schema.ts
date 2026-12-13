@@ -47,11 +47,11 @@ export function buildPersonNode(options?: { includeOccupationStartDate?: boolean
       ? {
           hasOccupation: {
             "@type": "EmployeeRole",
-            roleName: "Associate Front-End Developer (Contract)",
+            roleName: "Frontend Developer (Contract)",
             startDate: "2026-09",
             hasOccupation: {
               "@type": "Occupation",
-              name: "Full-Stack Web and Mobile App Developer",
+              name: "Full-Stack Developer",
               occupationLocation: {
                 "@type": "City",
                 name: "Lahore",
@@ -162,8 +162,8 @@ export function buildNoteArticleNode(note: NoteArticle) {
     description: note.metaDescription,
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    datePublished: note.datePublished,
-    dateModified: note.dateModified,
+    ...(note.datePublished ? { datePublished: note.datePublished } : {}),
+    ...(note.dateModified ? { dateModified: note.dateModified } : {}),
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
     image: absoluteUrl(`/og/${note.slug}`),

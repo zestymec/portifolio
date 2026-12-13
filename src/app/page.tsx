@@ -21,7 +21,7 @@ export const metadata: Metadata = createPageMetadata({
   description: HOME_DESCRIPTION,
   path: "/",
   ogType: "home",
-  ogAlt: "Muhammad Umer Aziz (@zestymec) — Full-Stack Web & Mobile App Developer",
+  ogAlt: "Muhammad Umer Aziz (@zestymec) — Full-Stack Developer",
   type: "profile",
   keywords: [
     "Muhammad Umer Aziz",
@@ -55,6 +55,25 @@ export default function HomePage() {
       >
         <div className="section-container">
           <QuickFactsCard title="Quick facts" />
+        </div>
+      </section>
+
+      <section aria-labelledby="python-preview-heading" className="section-shell section-alt">
+        <div className="section-container flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <p className="eyebrow">Python learning portfolio</p>
+            <h2 id="python-preview-heading" className="text-2xl font-semibold text-foreground">
+              Python practice, with Pandas and automation
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              Explore verified practice projects using CSV/Pandas, REST APIs,
+              Selenium, Beautiful Soup and Tkinter. Production Python work is
+              kept separate and marked honestly.
+            </p>
+          </div>
+          <Link href="/python" className="button-secondary shrink-0">
+            View Python work <ArrowRight aria-hidden="true" size={16} />
+          </Link>
         </div>
       </section>
 
@@ -138,7 +157,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center gap-2 text-xs text-muted">
                   <BookOpen aria-hidden="true" size={14} className="text-accent" />
-                  <time dateTime={note.dateModified}>{note.dateModified}</time>
+                  {note.dateModified ? <time dateTime={note.dateModified}>{note.dateModified}</time> : <span>Publish date: TODO(confirm)</span>}
                   <span>·</span>
                   <span>{note.readingTime}</span>
                 </div>

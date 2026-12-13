@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Muhammad Umer Aziz | Full-Stack & Mobile Developer",
+  title: "Muhammad Umer Aziz | Full-Stack Developer",
   description: PROFILE.tagline,
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
         url: absoluteUrl("/og/home"),
         width: 1200,
         height: 630,
-        alt: "Muhammad Umer Aziz — Full-Stack Web & Mobile App Developer",
+        alt: "Muhammad Umer Aziz — Full-Stack Developer",
       },
     ],
   },

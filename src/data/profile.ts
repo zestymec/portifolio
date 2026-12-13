@@ -87,11 +87,11 @@ export const PROFILE = {
   name: "Muhammad Umer Aziz",
   username: "zestymec",
   signature: "@zestymec",
-  role: "Full-Stack Web and Mobile App Developer",
+  role: "Full-Stack Developer",
   tagline:
-    "Muhammad Umer Aziz (@zestymec) — Full-Stack Web & React Native Developer in Lahore, Pakistan building Next.js, mobile, WordPress & Python apps.",
+    "Muhammad Umer Aziz (@zestymec) — Full-Stack Developer in Lahore, Pakistan working with Next.js, React Native, Python/SQL and WordPress.",
   summary:
-    "I engineer scalable web platforms (Next.js, React, TypeScript) and cross-platform iOS and Android apps (React Native) for large-scale welfare organizations and growing businesses, with Python/SQL backends, and I am advancing into Machine Learning.",
+    "I build web and mobile applications with Next.js, React, TypeScript, React Native, Python/SQL and WordPress. I am developing production features at Alkhidmat Foundation Pakistan and practising Python and Machine Learning through learning projects.",
   availability:
     "Open to remote software development roles, freelance projects, and international collaboration.",
   availabilityBadge:
@@ -104,7 +104,6 @@ export const PROFILE = {
     countryCode: "PK",
   },
   email: "m.umer394aziz@gmail.com",
-  phone: "+92 329 883 5620",
   whatsappUrl: "https://wa.me/923298835620",
   resumePdfUrl: "/Muhammad_Umer_Aziz_CV.pdf",
   siteUrl: SITE_URL,
@@ -167,8 +166,10 @@ export const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
+  { href: "/python", label: "Python" },
   { href: "/services", label: "Services" },
   { href: "/skills", label: "Skills" },
+  { href: "/education", label: "Education & Learning" },
   { href: "/notes", label: "Notes" },
   { href: "/faq", label: "FAQ" },
 ] as const;
@@ -200,26 +201,26 @@ export const FOOTER_SITEMAP = {
 export const QUICK_FACTS = [
   { label: "Full name", value: `${PROFILE.name} (${PROFILE.signature})` },
   { label: "Role", value: PROFILE.role },
-  { label: "Current contract", value: "Associate Front-End Developer, Alkhidmat Foundation Pakistan (Sep 2026 – Present)" },
+  { label: "Current contract", value: "Frontend Developer (Contract), Alkhidmat Foundation Pakistan (Sep 2026 – Present)" },
   { label: "Location", value: PROFILE.location },
   {
     label: "Core stack",
     value: "Next.js, React, TypeScript, React Native (iOS & Android), Python, SQL, WordPress",
   },
   { label: "Availability", value: PROFILE.availability },
-  { label: "Contact", value: `${PROFILE.email} · ${PROFILE.phone}` },
+  { label: "Contact", value: PROFILE.email },
 ] as const;
 
 export const EXPERIENCE_ROLE = {
   id: "alkhidmat-contract",
   company: "Alkhidmat Foundation Pakistan",
   companyUrl: "https://alkhidmat.org",
-  role: "Associate Front-End Developer (Contract)",
+  role: "Frontend Developer (Contract)",
   period: "September 2026 — Present",
   startDate: "2026-09",
   location: "Lahore, Punjab, Pakistan",
   summary:
-    "Shipping production web pages on alkhidmat.org (Next.js) and maintaining/building cross-platform iOS and Android applications (React Native, TypeScript).",
+    "Building Next.js pages on alkhidmat.org and React Native features for iOS and Android.",
   achievements: [
     {
       id: "gaza-orphan-care",
@@ -229,6 +230,7 @@ export const EXPERIENCE_ROLE = {
       liveUrl: "https://alkhidmat.org/donations/appeals/gaza-emergency/orphan-care",
       projectSlug: "alkhidmat-gaza-orphan-care",
       tags: ["Next.js", "CSS Modules", "Backend APIs", "Responsive UI", "SEO Slugs"],
+      status: "Live",
     },
     {
       id: "gaza-winter-appeal",
@@ -237,6 +239,7 @@ export const EXPERIENCE_ROLE = {
         "Built and launched the Gaza Winter Emergency 2026 appeal page with a donation box, impact and need sections, image gallery, FAQ, and API integration connected directly to the general donation flow.",
       projectSlug: "alkhidmat-gaza-winter-appeal",
       tags: ["Next.js", "API Integration", "Donation Flow", "Gallery & FAQ"],
+      status: "Live",
     },
     {
       id: "procurement-tenders",
@@ -245,6 +248,7 @@ export const EXPERIENCE_ROLE = {
         "Built the Procurement and Tenders section with a tabbed layout, type filters, dynamic tender detail pages with downloadable documents, and an Award Winners tab featuring a paginated data table and API integration, fully responsive across devices.",
       projectSlug: "alkhidmat-procurement-and-tenders",
       tags: ["Next.js", "Dynamic Routes", "Data Table", "Pagination", "REST APIs"],
+      status: "Live",
     },
     {
       id: "html-sitemap-seo",
@@ -260,6 +264,7 @@ export const EXPERIENCE_ROLE = {
         "Delivered deep linking and universal links, notification-to-screen redirection with images, a backend-controlled force-update popup shown once a day, pledge section redesign with swipe-to-delete, urgent appeals redesign, edit profile fixes, and TestFlight and App Store submissions.",
       projectSlug: "alkhidmat-mobile-apps",
       tags: ["React Native", "Deep Linking", "Universal Links", "TestFlight", "App Store"],
+      status: "Submitted",
     },
     {
       id: "new-alkhidmat-app",
@@ -268,13 +273,88 @@ export const EXPERIENCE_ROLE = {
         "Built the new Alkhidmat mobile application in React Native and TypeScript from Figma designs: splash, home, side menu, bottom navigation, profile, password reset with validation, campaigns list with sticky search, campaign detail with WhatsApp/Facebook/X sharing, saved campaigns, cart, checkout with country and dial-code selection, payment method screens, thank-you page, Jest setup, typed navigation, and a full project restructure.",
       projectSlug: "alkhidmat-mobile-apps",
       tags: ["React Native", "TypeScript", "Figma-to-Code", "Jest", "Typed Navigation"],
+      status: "In progress",
     },
     {
-      id: "fundraiser-and-banners",
-      title: "Earlier Next.js fundraiser platform & website updates",
+      id: "html-sitemap-seo",
+      title: "HTML sitemap and slug restructuring",
       detail:
-        "Earlier work included a fundraiser platform built with Next.js, Tailwind CSS, 15+ components, and an AI-assisted story enhancement workflow, alongside website banner and image updates.",
-      tags: ["Next.js", "Tailwind CSS", "AI/LLM Integration"],
+        "In progress: expanding the HTML sitemap and reviewing SEO slug structures across the Next.js website.",
+      tags: ["Technical SEO", "Next.js", "Information Architecture"],
+      status: "In progress",
+    },
+  ],
+} as const;
+
+export const INTERNSHIP_ROLE = {
+  id: "alkhidmat-intern",
+  company: "Alkhidmat Foundation Pakistan",
+  companyUrl: "https://alkhidmat.org",
+  role: "Web Development Intern",
+  period: "9 January – 8 September 2026",
+  startDate: "2026-01-09",
+  endDate: "2026-09-08",
+  location: "Media & Marketing Department, Lahore Head Office",
+  achievements: [
+    {
+      id: "fundraiser-platform",
+      title: "Next.js fundraiser platform",
+      detail:
+        "Built a Next.js and Tailwind CSS fundraiser platform with authentication, campaigns and fundraiser profiles. The work covered 15+ components and an AI-assisted writing workflow for campaign descriptions.",
+      tags: ["Next.js", "Tailwind CSS", "Authentication", "Campaign UI"],
+      status: "Live",
+    },
+    {
+      id: "code-refactoring",
+      title: "Inherited code refactoring",
+      detail:
+        "Refactored inherited React code under senior-developer review and used Git/GitHub for project updates.",
+      tags: ["React", "TypeScript", "Git", "Code Review"],
+      status: "Submitted",
+    },
+    {
+      id: "figma-react-native",
+      title: "React Native starter screens from Figma",
+      detail:
+        "Started early React Native work from Figma designs and converted interface requirements into mobile screens.",
+      tags: ["React Native", "Figma", "TypeScript"],
+      status: "Practice / learning",
+    },
+  ],
+} as const;
+
+export const FREELANCE_ROLE = {
+  id: "freelance",
+  company: "Independent Freelance",
+  role: "Full-Stack and WordPress Developer",
+  period: "2024 — Present",
+  location: "Lahore, Pakistan · Remote",
+  clients: [
+    {
+      name: "Bazaura.pk",
+      detail:
+        "Building the in-progress Next.js web store, React Native app and Python/SQL backend while handling day-to-day operations and PostEx shipping.",
+      status: "In progress",
+    },
+    {
+      name: "WerInvestments",
+      detail: "WordPress and WooCommerce development and maintenance.",
+      status: "Submitted",
+    },
+    {
+      name: "Bella",
+      detail: "White-label brand website and e-commerce work.",
+      status: "Submitted",
+    },
+    {
+      name: "NoorVerse Academy",
+      detail: "WordPress website and e-commerce support.",
+      status: "Submitted",
+    },
+    {
+      name: "Hijazi Collections",
+      detail: "WordPress and WooCommerce store work.",
+      status: "Submitted",
     },
   ],
 } as const;
@@ -286,9 +366,9 @@ export const PROJECTS: ProjectRecord[] = [
     shortTitle: "Gaza Orphan Care Page",
     category: "web",
     categoryLabel: "Web & Full-Stack",
-    status: "Shipped & Live",
+    status: "Live",
     period: "2026",
-    role: "Associate Front-End Developer (Contract), Alkhidmat Foundation Pakistan",
+    role: "Frontend Developer (Contract), Alkhidmat Foundation Pakistan",
     featured: true,
     summary:
       "Production sponsorship appeal page on the Next.js alkhidmat.org website featuring banner, impact stats, success stories, image cards, blog section, and FAQ powered by backend dashboard APIs.",
@@ -324,9 +404,9 @@ export const PROJECTS: ProjectRecord[] = [
     shortTitle: "Gaza Winter 2026 Appeal",
     category: "web",
     categoryLabel: "Web & Full-Stack",
-    status: "Shipped & Live",
+    status: "Live",
     period: "2026",
-    role: "Associate Front-End Developer (Contract), Alkhidmat Foundation Pakistan",
+    role: "Frontend Developer (Contract), Alkhidmat Foundation Pakistan",
     featured: false,
     summary:
       "Launched emergency appeal page on alkhidmat.org with an interactive donation box, impact and need sections, image gallery, FAQ, and API integration connected to the general donation flow.",
@@ -348,7 +428,7 @@ export const PROJECTS: ProjectRecord[] = [
     relatedProjectSlugs: [
       "alkhidmat-gaza-orphan-care",
       "alkhidmat-procurement-and-tenders",
-      "bazaara-pk-commerce-rebuild",
+      "bazaura-pk-commerce-rebuild",
     ],
     lastUpdated: "2026-12-04",
   },
@@ -358,9 +438,9 @@ export const PROJECTS: ProjectRecord[] = [
     shortTitle: "Procurement & Tenders Portal",
     category: "web",
     categoryLabel: "Web & Full-Stack",
-    status: "Shipped & Live",
+    status: "Live",
     period: "2026",
-    role: "Associate Front-End Developer (Contract), Alkhidmat Foundation Pakistan",
+    role: "Frontend Developer (Contract), Alkhidmat Foundation Pakistan",
     featured: false,
     summary:
       "Responsive Next.js Procurement and Tenders section featuring tabbed navigation, type filters, dynamic tender detail pages with downloadable documents, and a paginated Award Winners data table.",
@@ -386,7 +466,7 @@ export const PROJECTS: ProjectRecord[] = [
     relatedProjectSlugs: [
       "alkhidmat-gaza-orphan-care",
       "alkhidmat-gaza-winter-appeal",
-      "bazaara-pk-commerce-rebuild",
+      "bazaura-pk-commerce-rebuild",
     ],
     lastUpdated: "2026-12-04",
   },
@@ -396,9 +476,9 @@ export const PROJECTS: ProjectRecord[] = [
     shortTitle: "Alkhidmat Mobile Apps",
     category: "mobile",
     categoryLabel: "Mobile Apps",
-    status: "Production & Active Build",
+    status: "Submitted",
     period: "2026 — Present",
-    role: "Associate Front-End Developer (Contract), Alkhidmat Foundation Pakistan",
+    role: "Frontend Developer (Contract), Alkhidmat Foundation Pakistan",
     featured: true,
     summary:
       "Cross-platform iOS and Android engineering across Alkhidmat's production React Native app and a newly restructured TypeScript React Native application built from Figma.",
@@ -420,7 +500,7 @@ export const PROJECTS: ProjectRecord[] = [
       "Figma-to-Code",
     ],
     outcome:
-      "Shipped production iOS and Android updates through TestFlight and App Store submission workflows while building out the restructured TypeScript mobile app from Figma.",
+      "Submitted production iOS and Android updates through TestFlight and store submission workflows while building out the restructured TypeScript mobile app from Figma.",
     links: [
       {
         label: "Deep Linking Note",
@@ -436,19 +516,19 @@ export const PROJECTS: ProjectRecord[] = [
     relatedServiceSlug: "react-native-mobile-app-development",
     relatedSkillGroupIds: ["frontend-mobile", "data-ai-tooling"],
     relatedProjectSlugs: [
-      "bazaara-pk-commerce-rebuild",
+      "bazaura-pk-commerce-rebuild",
       "alkhidmat-gaza-orphan-care",
       "alkhidmat-procurement-and-tenders",
     ],
     lastUpdated: "2026-12-04",
   },
   {
-    slug: "bazaara-pk-commerce-rebuild",
-    title: "Bazaara.pk Full-Stack Commerce Rebuild",
-    shortTitle: "Bazaara.pk Commerce Rebuild",
+    slug: "bazaura-pk-commerce-rebuild",
+    title: "Bazaura.pk Full-Stack Commerce Rebuild",
+    shortTitle: "Bazaura.pk Commerce Rebuild",
     category: "web",
     categoryLabel: "Web & Full-Stack",
-    status: "In Progress",
+    status: "In progress",
     period: "In Progress",
     role: "Full-Stack Web & Mobile Developer",
     featured: true,
@@ -467,24 +547,24 @@ export const PROJECTS: ProjectRecord[] = [
     links: [
       {
         label: "Next.js Web Repo",
-        url: "https://github.com/zestymec/bazaara.pk-next-js-web",
+        url: "https://github.com/zestymec/bazaura.pk-next-js-web",
         external: true,
       },
       {
         label: "Python Backend Repo",
-        url: "https://github.com/zestymec/python-bazaara-app-backend",
+        url: "https://github.com/zestymec/python-bazaura-app-backend",
         external: true,
       },
       {
         label: "React Native App Repo",
-        url: "https://github.com/zestymec/bazaara.pk-app",
+        url: "https://github.com/zestymec/bazaura.pk-app",
         external: true,
       },
     ],
     codeRepositories: [
-      "https://github.com/zestymec/bazaara.pk-next-js-web",
-      "https://github.com/zestymec/python-bazaara-app-backend",
-      "https://github.com/zestymec/bazaara.pk-app",
+      "https://github.com/zestymec/bazaura.pk-next-js-web",
+      "https://github.com/zestymec/python-bazaura-app-backend",
+      "https://github.com/zestymec/bazaura.pk-app",
     ],
     relatedServiceSlug: "full-stack-web-development",
     relatedSkillGroupIds: ["frontend-mobile", "backend-databases", "cms-commerce"],
@@ -501,7 +581,7 @@ export const PROJECTS: ProjectRecord[] = [
     shortTitle: "Python & API Portfolio",
     category: "python",
     categoryLabel: "Python & Data",
-    status: "Open Source",
+    status: "Practice / learning",
     period: "Ongoing",
     role: "Python Developer",
     featured: false,
@@ -533,7 +613,7 @@ export const PROJECTS: ProjectRecord[] = [
     relatedServiceSlug: "python-automation-and-apis",
     relatedSkillGroupIds: ["backend-databases", "data-ai-tooling"],
     relatedProjectSlugs: [
-      "bazaara-pk-commerce-rebuild",
+      "bazaura-pk-commerce-rebuild",
       "alkhidmat-procurement-and-tenders",
       "client-wordpress-and-ecommerce-builds",
     ],
@@ -578,7 +658,7 @@ export const PROJECTS: ProjectRecord[] = [
     relatedServiceSlug: "wordpress-and-ecommerce-development",
     relatedSkillGroupIds: ["cms-commerce", "growth-creative"],
     relatedProjectSlugs: [
-      "bazaara-pk-commerce-rebuild",
+      "bazaura-pk-commerce-rebuild",
       "alkhidmat-gaza-orphan-care",
       "python-automation-and-api-portfolio",
     ],
@@ -639,11 +719,11 @@ export const SKILL_GROUPS: SkillGroupRecord[] = [
       },
       {
         name: "React",
-        context: "Component architecture across alkhidmat.org, Bazaara.pk, and portfolio interfaces.",
+        context: "Component architecture across alkhidmat.org, Bazaura.pk, and portfolio interfaces.",
       },
       {
         name: "Next.js",
-        context: "App Router and pages for Gaza appeals, Procurement & Tenders, fundraiser platform, and Bazaara.pk web.",
+        context: "App Router and pages for Gaza appeals, Procurement & Tenders, fundraiser platform, and Bazaura.pk web.",
       },
       {
         name: "React Native (iOS and Android)",
@@ -679,11 +759,11 @@ export const SKILL_GROUPS: SkillGroupRecord[] = [
       },
       {
         name: "Python",
-        context: "Bazaara.pk shared backend, Pandas/CSV automation, SMTP utilities, and ML coursework.",
+        context: "Bazaura.pk shared backend, Pandas/CSV automation, SMTP utilities, and ML coursework.",
       },
       {
         name: "SQL",
-        context: "Relational data modeling for the shared Bazaara.pk backend.",
+        context: "Relational data modeling for the shared Bazaura.pk backend.",
       },
       {
         name: "MongoDB",
@@ -703,7 +783,7 @@ export const SKILL_GROUPS: SkillGroupRecord[] = [
     id: "cms-commerce",
     title: "CMS and Commerce",
     summary:
-      "Used in client WordPress/WooCommerce builds and Bazaara.pk e-commerce operations.",
+      "Used in client WordPress/WooCommerce builds and Bazaura.pk e-commerce operations.",
     skills: [
       {
         name: "WordPress",
@@ -723,7 +803,7 @@ export const SKILL_GROUPS: SkillGroupRecord[] = [
       },
       {
         name: "E-commerce operations",
-        context: "Day-to-day commerce workflow coordination alongside the Bazaara.pk rebuild.",
+        context: "Day-to-day commerce workflow coordination alongside the Bazaura.pk rebuild.",
       },
     ],
   },
@@ -831,7 +911,7 @@ export const SERVICES: ServiceRecord[] = [
       "alkhidmat-gaza-orphan-care",
       "alkhidmat-gaza-winter-appeal",
       "alkhidmat-procurement-and-tenders",
-      "bazaara-pk-commerce-rebuild",
+      "bazaura-pk-commerce-rebuild",
     ],
     faqs: [
       {
@@ -884,7 +964,7 @@ export const SERVICES: ServiceRecord[] = [
       },
     ],
     stack: ["React Native", "TypeScript", "iOS", "Android", "Jest", "Xcode", "TestFlight"],
-    relatedProjectSlugs: ["alkhidmat-mobile-apps", "bazaara-pk-commerce-rebuild"],
+    relatedProjectSlugs: ["alkhidmat-mobile-apps", "bazaura-pk-commerce-rebuild"],
     faqs: [
       {
         question: "Have you shipped React Native features to production iOS and Android apps?",
@@ -936,7 +1016,7 @@ export const SERVICES: ServiceRecord[] = [
       },
     ],
     stack: ["WordPress", "PHP", "Advanced Custom Fields (ACF)", "WooCommerce", "Meta Pixel", "Technical SEO"],
-    relatedProjectSlugs: ["client-wordpress-and-ecommerce-builds", "bazaara-pk-commerce-rebuild"],
+    relatedProjectSlugs: ["client-wordpress-and-ecommerce-builds", "bazaura-pk-commerce-rebuild"],
     faqs: [
       {
         question: "Do you use Advanced Custom Fields (ACF) with WordPress?",
@@ -987,7 +1067,7 @@ export const SERVICES: ServiceRecord[] = [
       },
     ],
     stack: ["Python", "Pandas", "NumPy", "SQL", "REST APIs", "JSON/CSV", "SMTP", "FastAPI (learning)"],
-    relatedProjectSlugs: ["python-automation-and-api-portfolio", "bazaara-pk-commerce-rebuild"],
+    relatedProjectSlugs: ["python-automation-and-api-portfolio", "bazaura-pk-commerce-rebuild"],
     faqs: [
       {
         question: "What kinds of Python automation work do you build?",
@@ -1002,7 +1082,7 @@ export const SERVICES: ServiceRecord[] = [
       {
         question: "Can I view your Python code publicly?",
         answer:
-          "Yes. My open-source Python data and automation repository is available at github.com/zestymec/pandas-python-csv and Bazaara's Python backend is at github.com/zestymec/python-bazaara-app-backend.",
+          "Yes. My open-source Python data and automation repository is available at github.com/zestymec/pandas-python-csv and Bazaura's Python backend is at github.com/zestymec/python-bazaura-app-backend.",
       },
     ],
   },
@@ -1072,7 +1152,7 @@ export const GENERAL_FAQS: FAQItem[] = [
     id: "who",
     question: "Who is Muhammad Umer Aziz (zestymec)?",
     answer:
-      "Muhammad Umer Aziz, also known online as zestymec, is a Full-Stack Web and Mobile App Developer based in Lahore, Punjab, Pakistan. He currently works as an Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan while building full-stack web, mobile, and Python projects.",
+      "Muhammad Umer Aziz, also known online as zestymec, is a Full-Stack Developer based in Lahore, Punjab, Pakistan. He currently works as a Frontend Developer (Contract) at Alkhidmat Foundation Pakistan while building full-stack web, mobile, and Python projects.",
   },
   {
     id: "where",
@@ -1096,7 +1176,7 @@ export const GENERAL_FAQS: FAQItem[] = [
     id: "alkhidmat",
     question: "What has he built at Alkhidmat Foundation Pakistan?",
     answer:
-      "Since September 2026 as Associate Front-End Developer (Contract), he built the live Gaza Orphan Care sponsorship page, Gaza Winter Emergency 2026 appeal page, Procurement and Tenders portal with dynamic detail pages and Award Winners table, and HTML sitemap/SEO slug updates on the Next.js site. On mobile, he maintains the production React Native app and is building the new TypeScript React Native app from Figma.",
+      "Since September 2026 as Frontend Developer (Contract), he built the Gaza Orphan Care sponsorship page, Gaza Winter Emergency 2026 appeal page, Procurement and Tenders portal with dynamic detail pages and Award Winners table, and HTML sitemap/SEO slug updates on the Next.js site. On mobile, he maintains the production React Native app and is building the new TypeScript React Native app from Figma.",
   },
   {
     id: "react-native",
@@ -1117,10 +1197,10 @@ export const GENERAL_FAQS: FAQItem[] = [
       "His production credentials are in Next.js, React, TypeScript, React Native (iOS/Android), WordPress/ACF, and Python/SQL projects. FastAPI, Machine Learning (DeepLearning.AI), and MLOps are clearly marked as active learning tracks.",
   },
   {
-    id: "bazaara",
-    question: "What is the Bazaara.pk full-stack commerce rebuild?",
+    id: "bazaura",
+    question: "What is the Bazaura.pk full-stack commerce rebuild?",
     answer:
-      "Bazaara.pk is an in-progress full-stack e-commerce rebuild spanning three connected repositories: a Next.js and TypeScript web storefront, a React Native mobile app, and a shared Python and SQL backend.",
+      "Bazaura.pk is an in-progress full-stack e-commerce rebuild spanning three connected repositories: a Next.js and TypeScript web storefront, a React Native mobile app, and a shared Python and SQL backend.",
   },
   {
     id: "hiring-process",
@@ -1138,6 +1218,6 @@ export const GENERAL_FAQS: FAQItem[] = [
     id: "contact",
     question: "How can recruiters or clients contact Muhammad Umer Aziz?",
     answer:
-      "You can email m.umer394aziz@gmail.com, call or message via WhatsApp at +92 329 883 5620, connect on LinkedIn at linkedin.com/in/zestymec, or submit an inquiry on the Contact page.",
+      "You can email m.umer394aziz@gmail.com, open WhatsApp, connect on LinkedIn at linkedin.com/in/zestymec, or submit an inquiry on the Contact page.",
   },
 ];

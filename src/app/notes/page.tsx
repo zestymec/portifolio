@@ -75,7 +75,7 @@ export default function NotesIndexPage() {
             >
               <div className="flex items-center gap-2 text-xs text-muted">
                 <BookOpen aria-hidden="true" size={14} className="text-accent" />
-                <time dateTime={note.dateModified}>{note.dateModified}</time>
+                {note.dateModified ? <time dateTime={note.dateModified}>{note.dateModified}</time> : <span>Publish date: TODO(confirm)</span>}
                 <span>·</span>
                 <span>{note.readingTime}</span>
               </div>

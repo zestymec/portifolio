@@ -18,8 +18,8 @@ export interface NoteArticle {
   metaDescription: string;
   summary: string;
   readingTime: string;
-  datePublished: string;
-  dateModified: string;
+  datePublished?: string;
+  dateModified?: string;
   tags: string[];
   relatedProjectSlugs: string[];
   relatedServiceSlug: ServiceSlug;
@@ -37,8 +37,8 @@ export const NOTES: NoteArticle[] = [
     summary:
       "Deep linking and universal links let users jump straight from a web URL or push notification into a specific screen inside a React Native app instead of landing on a generic home screen. Getting this reliable across iOS and Android requires synchronized domain verification, typed navigation mapping, and cold-start URL handling.",
     readingTime: "5 min read",
-    datePublished: "2026-11-18",
-    dateModified: "2026-12-04",
+    datePublished: "",
+    dateModified: "",
     tags: ["React Native", "TypeScript", "iOS", "Android", "Deep Linking"],
     relatedProjectSlugs: ["alkhidmat-mobile-apps"],
     relatedServiceSlug: "react-native-mobile-app-development",
@@ -163,8 +163,8 @@ export const linking: LinkingOptions<RootStackParamList> = {
     summary:
       "A procurement and tenders portal needs more than a static list of links: vendors expect instant type filtering, dedicated detail pages with downloadable documents, and a paginated award winners table. Structuring this in Next.js around clean backend API contracts keeps both user navigation and search engine indexing fast and predictable.",
     readingTime: "5 min read",
-    datePublished: "2026-11-24",
-    dateModified: "2026-12-04",
+    datePublished: "",
+    dateModified: "",
     tags: ["Next.js", "TypeScript", "REST APIs", "CSS Modules", "Technical SEO"],
     relatedProjectSlugs: ["alkhidmat-procurement-and-tenders", "alkhidmat-gaza-orphan-care"],
     relatedServiceSlug: "full-stack-web-development",
@@ -293,8 +293,8 @@ export function AwardWinnersTable({
     summary:
       "Shipping mobile fixes does not guarantee users update right away. A backend-controlled force-update popup lets your team require critical upgrades for outdated builds while throttling optional update prompts to once per day using local storage.",
     readingTime: "5 min read",
-    datePublished: "2026-11-30",
-    dateModified: "2026-12-04",
+    datePublished: "",
+    dateModified: "",
     tags: ["React Native", "TypeScript", "iOS", "Android", "Mobile UX"],
     relatedProjectSlugs: ["alkhidmat-mobile-apps"],
     relatedServiceSlug: "react-native-mobile-app-development",

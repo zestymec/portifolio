@@ -17,7 +17,7 @@ export async function GET() {
   const feedUrl = absoluteUrl("/rss.xml");
   const notesUrl = absoluteUrl("/notes");
 
-  const itemsXml = NOTES.map((note) => {
+  const itemsXml = NOTES.filter((note) => note.datePublished).map((note) => {
     const itemUrl = absoluteUrl(`/notes/${note.slug}`);
     const pubDate = new Date(`${note.datePublished}T00:00:00Z`).toUTCString();
     return `    <item>

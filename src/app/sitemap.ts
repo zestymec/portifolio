@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", changeFrequency: "monthly", priority: 0.9 },
     { path: "/experience", changeFrequency: "weekly", priority: 0.95 },
     { path: "/projects", changeFrequency: "weekly", priority: 0.95 },
+    { path: "/python", changeFrequency: "monthly", priority: 0.85 },
     { path: "/skills", changeFrequency: "monthly", priority: 0.85 },
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
     { path: "/education", changeFrequency: "monthly", priority: 0.75 },
@@ -45,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const noteEntries: MetadataRoute.Sitemap = NOTES.map((note) => ({
     url: absoluteUrl(`/notes/${note.slug}`),
-    lastModified: note.dateModified,
+    lastModified: note.dateModified || LAST_UPDATED_ISO,
     changeFrequency: "monthly",
     priority: 0.85,
   }));

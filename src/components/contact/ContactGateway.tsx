@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Copy, FileDown, Mail, Phone, Smartphone } from "lucide-react";
+import { Copy, FileDown, Mail, Smartphone } from "lucide-react";
 import { FaGithub, FaInstagram, FaKaggle, FaLinkedin } from "react-icons/fa6";
 import { CollaborationForm } from "@/components/contact/CollaborationForm";
 import { PROFILE } from "@/data/profile";
@@ -103,23 +103,16 @@ export function ContactGateway({
 
             <article className="glass-card rounded-2xl p-4">
               <div className="flex items-start gap-3">
-                <Phone className="mt-1 shrink-0 text-accent" aria-hidden="true" size={18} />
+                <Smartphone className="mt-1 shrink-0 text-accent" aria-hidden="true" size={18} />
                 <div>
-                  <h2 className="text-base font-semibold text-foreground">Phone &amp; WhatsApp</h2>
-                  <a
-                    href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}
-                    className="mt-1 block text-sm text-muted hover:text-accent"
-                  >
-                    {PROFILE.phone}
-                  </a>
+                  <h2 className="text-base font-semibold text-foreground">WhatsApp</h2>
                   <a
                     href={PROFILE.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                   >
-                    <Smartphone aria-hidden="true" size={14} />
-                    Message on WhatsApp
+                    Open WhatsApp
                   </a>
                 </div>
               </div>

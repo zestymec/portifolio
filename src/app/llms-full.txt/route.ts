@@ -4,7 +4,9 @@ import {
   EARLY_AND_ADDITIONAL_PROJECTS,
   EDUCATION_RECORDS,
   EXPERIENCE_ROLE,
+  FREELANCE_ROLE,
   GENERAL_FAQS,
+  INTERNSHIP_ROLE,
   LANGUAGES,
   PROFILE,
   PROJECTS,
@@ -32,7 +34,6 @@ export async function GET() {
     "## Direct Links",
     `- Website: ${SITE_URL}/`,
     `- Email: ${PROFILE.email}`,
-    `- Phone: ${PROFILE.phone}`,
     `- WhatsApp: ${PROFILE.whatsappUrl}`,
     `- GitHub: ${PROFILE.links.github}`,
     `- LinkedIn: ${PROFILE.links.linkedin}`,
@@ -50,6 +51,19 @@ export async function GET() {
         `### ${index + 1}. ${item.title}\n${item.detail}\nStack: ${item.tags.join(", ")}${
           "liveUrl" in item && item.liveUrl ? `\nLive URL: ${item.liveUrl}` : ""
         }`
+    ),
+    "",
+    `## Internship — ${INTERNSHIP_ROLE.company} (${absoluteUrl("/experience")})`,
+    `Role: ${INTERNSHIP_ROLE.role}`,
+    `Period: ${INTERNSHIP_ROLE.period}`,
+    `Location: ${INTERNSHIP_ROLE.location}`,
+    ...INTERNSHIP_ROLE.achievements.map(
+      (item) => `- **${item.title}** (${item.status}): ${item.detail}`
+    ),
+    "",
+    `## Freelance — ${FREELANCE_ROLE.period} (${absoluteUrl("/experience")})`,
+    ...FREELANCE_ROLE.clients.map(
+      (client) => `- **${client.name}** (${client.status}): ${client.detail}`
     ),
     "",
     `## Project Case Studies (${absoluteUrl("/projects")})`,
@@ -79,6 +93,19 @@ export async function GET() {
           item.url ? ` — ${item.url}` : ""
         }`
     ),
+    "",
+    `## Python Practice Portfolio (${absoluteUrl("/python")})`,
+    "This is a learning portfolio: Pandas/CSV data work, REST APIs, SMTP, Selenium, Beautiful Soup and Tkinter practice. It is not presented as production Python work.",
+    "- Stock News Monitor: REST APIs, SMTP and environment variables.",
+    "- Flight Deal Finder: APIs, Google Sheets and email notifications.",
+    "- Password Manager: Tkinter, JSON storage and secrets.",
+    "- Japanese Flash Cards: Tkinter, Pandas and CSV progress tracking.",
+    "- U.S. States Quiz: Turtle, Pandas and CSV.",
+    "- Amazon Price Tracker: Beautiful Soup and automation.",
+    "- 100 Movies Scraper: Beautiful Soup and file I/O.",
+    "- Selenium Browser Exercises: browser interaction and automation.",
+    "- Production Python: Bazaura.pk Python/SQL backend (in progress) and a full-stack Mailchimp email app.",
+    "- Learning roadmap: Python bootcamp TODO(confirm), ML Specialization TODO(confirm), MLOps TODO(confirm).",
     "",
     `## Technical Skills (${absoluteUrl("/skills")})`,
     ...SKILL_GROUPS.flatMap((group) => [
@@ -129,7 +156,7 @@ export async function GET() {
     `## Engineering Notes (${absoluteUrl("/notes")})`,
     ...NOTES.flatMap((note) => [
       `### ${note.title} (${absoluteUrl(`/notes/${note.slug}`)})`,
-      `Published: ${note.datePublished} | Updated: ${note.dateModified} | Tags: ${note.tags.join(", ")}`,
+      `Publish date: ${note.datePublished || "TODO(confirm)"} | Updated: ${note.dateModified || "TODO(confirm)"} | Tags: ${note.tags.join(", ")}`,
       "",
       note.summary,
       "",

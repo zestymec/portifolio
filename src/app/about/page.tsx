@@ -9,6 +9,7 @@ import {
   ACTIVE_LEARNING,
   EDUCATION_RECORDS,
   EXPERIENCE_ROLE,
+  INTERNSHIP_ROLE,
   LANGUAGES,
   PROFILE,
 } from "@/data/profile";
@@ -18,7 +19,7 @@ import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/li
 
 const ABOUT_TITLE = "About Muhammad Umer Aziz (@zestymec) | Developer";
 const ABOUT_DESCRIPTION =
-  "Learn about Muhammad Umer Aziz (@zestymec), Associate Front-End Developer at Alkhidmat Foundation Pakistan in Lahore. View background and skills.";
+  "Learn about Muhammad Umer Aziz (@zestymec), Frontend Developer (Contract) at Alkhidmat Foundation Pakistan in Lahore. View background and skills.";
 
 export const metadata: Metadata = createPageMetadata({
   title: ABOUT_TITLE,
@@ -77,11 +78,9 @@ export default function AboutPage() {
                 <strong className="text-foreground">{EXPERIENCE_ROLE.role}</strong>{" "}
                 at{" "}
                 <strong className="text-foreground">{EXPERIENCE_ROLE.company}</strong>.
-                On the Next.js web platform, I shipped the live Gaza Orphan Care
+                On the Next.js web platform, I built the Gaza Orphan Care
                 sponsorship page, Gaza Winter Emergency 2026 appeal page, Procurement
-                and Tenders portal, HTML sitemap and SEO slug restructuring, and an
-                earlier 15+ component fundraiser platform with an AI-assisted story
-                enhancement workflow.
+                and Tenders portal, and am working on HTML sitemap and SEO slug restructuring.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 On mobile, I maintain Alkhidmat&apos;s production React Native iOS and
@@ -89,6 +88,13 @@ export default function AboutPage() {
                 backend force-update popups, pledge swipe-to-delete, and TestFlight/App
                 Store submissions) while building a restructured TypeScript React Native
                 app from Figma.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                From 9 January to 8 September 2026, I worked as a{" "}
+                {INTERNSHIP_ROLE.role} at {INTERNSHIP_ROLE.company}. There I built
+                a Next.js and Tailwind fundraiser platform with multiple components,
+                an AI-assisted campaign-writing workflow, inherited-code
+                refactoring, and early React Native screens from Figma.
               </p>
             </article>
 
@@ -100,8 +106,8 @@ export default function AboutPage() {
                 I prioritize server-rendered clarity, clean backend API contracts,
                 accessible responsive layouts, and maintainable TypeScript architecture.
                 Alongside my contract work, I am building the{" "}
-                <Link href="/projects/bazaara-pk-commerce-rebuild" className="text-accent hover:underline">
-                  Bazaara.pk full-stack commerce rebuild
+                <Link href="/projects/bazaura-pk-commerce-rebuild" className="text-accent hover:underline">
+                  Bazaura.pk full-stack commerce rebuild
                 </Link>{" "}
                 across Next.js, React Native, and Python/SQL, delivering{" "}
                 <Link href="/projects/client-wordpress-and-ecommerce-builds" className="text-accent hover:underline">

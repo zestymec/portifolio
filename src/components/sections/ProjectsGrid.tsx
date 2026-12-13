@@ -20,7 +20,7 @@ export function ProjectsGrid() {
         </h2>
         <p className="section-copy">
           Production web and mobile work at Alkhidmat Foundation Pakistan alongside
-          full-stack commerce architecture on Bazaara.pk.
+          full-stack commerce architecture on Bazaura.pk.
         </p>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

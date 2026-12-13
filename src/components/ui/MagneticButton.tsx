@@ -2,16 +2,20 @@
 
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import Link from "next/link";
-import { useRef, type ReactNode, type MouseEvent } from "react";
+import {
+  useRef,
+  type ReactNode,
+  type MouseEvent,
+  type MouseEventHandler,
+} from "react";
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 
-export interface MagneticButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface MagneticButtonProps {
   children: ReactNode;
   className?: string;
-  onClick?: (e?: any) => void;
+  onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   href?: string;
   strength?: number;
   type?: "button" | "submit" | "reset";
@@ -43,7 +47,6 @@ export function MagneticButton({
   download,
   target,
   rel,
-  ...rest
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const x = useMotionValue(0);
@@ -89,8 +92,7 @@ export function MagneticButton({
           target={target}
           rel={target === "_blank" ? "noopener noreferrer" : rel}
           className={classes}
-          onClick={onClick}
-          {...(rest as any)}
+          onClick={onClick as MouseEventHandler<HTMLAnchorElement>}
         >
           {children}
         </a>
@@ -103,8 +105,7 @@ export function MagneticButton({
         target={target}
         rel={rel}
         className={classes}
-        onClick={onClick}
-        {...(rest as any)}
+        onClick={onClick as MouseEventHandler<HTMLAnchorElement>}
       >
         {children}
       </Link>
@@ -116,13 +117,12 @@ export function MagneticButton({
       ref={ref}
       type={type}
       disabled={disabled}
-      onClick={onClick}
+      onClick={onClick as MouseEventHandler<HTMLButtonElement>}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
       whileTap={{ scale: 0.97 }}
       className={classes}
-      {...(rest as any)}
     >
       {children}
     </motion.button>

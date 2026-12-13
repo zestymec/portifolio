@@ -18,7 +18,7 @@ const FAQ_DATABASE = [
   {
     keywords: ["working", "currently", "now", "doing", "active", "latest"],
     answer:
-      "Umer is an Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan and works on freelance client projects. He is rebuilding and operating Bazaura.pk's web, mobile, and shared backend architecture; the rebuild is in progress.",
+      "Umer is a Frontend Developer (Contract) at Alkhidmat Foundation Pakistan and works on freelance client projects. He is rebuilding and operating Bazaura.pk's web, mobile, and shared backend architecture; the rebuild is in progress.",
   },
   {
     keywords: ["stack", "tech", "technologies", "languages", "skills", "tools", "frameworks"],
@@ -28,7 +28,7 @@ const FAQ_DATABASE = [
   {
     keywords: ["alkhidmat", "intern", "contract", "foundation", "charity", "philanthropy"],
     answer:
-      "At Alkhidmat Foundation, Umer was promoted from Web Development Intern to Associate Front-End Developer (Contract) in September 2026. He delivered a production Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-story refinement workflow. He also contributes to production Android/iOS applications, a 29-screen React Native app in active development, and API-driven web pages. The existing alkhidmat.org site is Next.js; its new redesign is React.",
+      "At Alkhidmat Foundation, Umer moved from Web Development Intern to Frontend Developer (Contract) in September 2026. During the internship he worked on a Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-description workflow. He also contributes to production Android/iOS applications, a React Native app in active development, and API-driven web pages. The alkhidmat.org site runs on Next.js.",
   },
   {
     keywords: ["bazaura", "ecommerce", "e-commerce", "store", "client", "freelance"],

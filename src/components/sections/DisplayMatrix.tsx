@@ -9,7 +9,7 @@ import { ALT, IMAGES } from "@/lib/images";
 import { SPRING_ORGANIC } from "@/lib/motion";
 
 const PROFILE_DESCRIPTION =
-  "Muhammad Umer Aziz (zestymec) is a Full-Stack Web and Mobile App Developer in Lahore, Pakistan and Associate Front-End Developer (Contract) at Alkhidmat Foundation Pakistan.";
+  "Muhammad Umer Aziz (zestymec) is a Full-Stack Developer in Lahore, Pakistan and Frontend Developer (Contract) at Alkhidmat Foundation Pakistan.";
 
 export function DisplayMatrix() {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -69,7 +69,7 @@ export function DisplayMatrix() {
               {PROFILE.role}
             </span>
             <span className="mt-5 block text-sm leading-relaxed text-muted">
-              Associate Front-End Developer (Contract) at Alkhidmat Foundation
+              Frontend Developer (Contract) at Alkhidmat Foundation
               Pakistan since September 2026, shipping Next.js web platforms and
               React Native iOS and Android apps.
             </span>

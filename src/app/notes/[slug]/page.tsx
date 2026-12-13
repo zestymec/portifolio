@@ -94,12 +94,18 @@ export default async function NoteDetailPage({ params }: PageProps) {
             <span>
               By <strong className="text-foreground">{PROFILE.name}</strong> ({PROFILE.signature})
             </span>
-            <span>
-              Published: <time dateTime={note.datePublished}>{note.datePublished}</time>
-            </span>
-            <span>
-              Last updated: <time dateTime={note.dateModified}>{note.dateModified}</time>
-            </span>
+            {note.datePublished ? (
+              <span>
+                Published: <time dateTime={note.datePublished}>{note.datePublished}</time>
+              </span>
+            ) : (
+              <span>Publish date: TODO(confirm)</span>
+            )}
+            {note.dateModified && (
+              <span>
+                Last updated: <time dateTime={note.dateModified}>{note.dateModified}</time>
+              </span>
+            )}
           </div>
         </header>
 
@@ -158,7 +164,7 @@ export default async function NoteDetailPage({ params }: PageProps) {
             {PROFILE.name} ({PROFILE.signature})
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            {PROFILE.role} in {PROFILE.location} and Associate Front-End Developer
+            {PROFILE.role} in {PROFILE.location} and Frontend Developer (Contract)
             (Contract) at Alkhidmat Foundation Pakistan. {PROFILE.availability}
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">

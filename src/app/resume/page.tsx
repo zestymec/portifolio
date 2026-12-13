@@ -8,6 +8,8 @@ import {
   EARLY_AND_ADDITIONAL_PROJECTS,
   EDUCATION_RECORDS,
   EXPERIENCE_ROLE,
+  INTERNSHIP_ROLE,
+  FREELANCE_ROLE,
   LANGUAGES,
   PROFILE,
   PROJECTS,
@@ -89,9 +91,6 @@ export default function ResumePage() {
               </a>
             </li>
             <li>
-              <strong className="text-foreground">Phone:</strong> {PROFILE.phone}
-            </li>
-            <li>
               <strong className="text-foreground">GitHub:</strong>{" "}
               <a
                 href={PROFILE.links.github}
@@ -153,6 +152,32 @@ export default function ResumePage() {
               ))}
             </ul>
           </article>
+          <article className="glass-card mt-4 rounded-2xl p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-semibold text-foreground">
+                {INTERNSHIP_ROLE.role} — {INTERNSHIP_ROLE.company}
+              </h3>
+              <span className="text-xs font-medium text-accent">{INTERNSHIP_ROLE.period}</span>
+            </div>
+            <p className="mt-1 text-xs text-muted">{INTERNSHIP_ROLE.location}</p>
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+              {INTERNSHIP_ROLE.achievements.map((item) => (
+                <li key={item.id} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span><strong className="text-foreground">{item.title}:</strong> {item.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="glass-card mt-4 rounded-2xl p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-semibold text-foreground">{FREELANCE_ROLE.role}</h3>
+              <span className="text-xs font-medium text-accent">{FREELANCE_ROLE.period}</span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {FREELANCE_ROLE.clients.map((client) => `${client.name}: ${client.detail}`).join(" · ")}
+            </p>
+          </article>
         </section>
 
         <section className="mt-10" aria-labelledby="resume-projects-heading">
@@ -162,7 +187,7 @@ export default function ResumePage() {
           <div className="mt-4 space-y-3">
             {PROJECTS.filter(
               (p) =>
-                p.slug === "bazaara-pk-commerce-rebuild" ||
+                p.slug === "bazaura-pk-commerce-rebuild" ||
                 p.slug === "python-automation-and-api-portfolio" ||
                 p.slug === "client-wordpress-and-ecommerce-builds"
             ).map((project) => (

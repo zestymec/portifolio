@@ -41,7 +41,7 @@ export function HeroSection() {
               id="hero-heading"
               className="mt-2 max-w-4xl text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]"
             >
-              Muhammad Umer Aziz, Full-Stack Web and Mobile App Developer in Lahore, Pakistan
+              Muhammad Umer Aziz, Full-Stack Developer in Lahore, Pakistan
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
               {PROFILE.summary}
