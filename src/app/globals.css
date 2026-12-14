@@ -488,53 +488,6 @@ section[id] {
     scroll-behavior: auto;
   }
 
-  @media print {
-    @page {
-      size: A4;
-      margin: 14mm;
-    }
-
-    html,
-    body {
-      background: #fff !important;
-      color: #111 !important;
-    }
-
-    header,
-    footer,
-    .skip-link,
-    .bg-blueprint {
-      display: none !important;
-    }
-
-    .resume-page {
-      padding: 0 !important;
-      background: #fff !important;
-    }
-
-    .resume-page .section-container {
-      max-width: none !important;
-    }
-
-    .resume-page .glass-card {
-      break-inside: avoid;
-      border: 0 !important;
-      background: transparent !important;
-      padding: 8px 0 !important;
-      box-shadow: none !important;
-    }
-
-    .resume-page h1,
-    .resume-page h2,
-    .resume-page h3,
-    .resume-page strong,
-    .resume-page p,
-    .resume-page li,
-    .resume-page a {
-      color: #111 !important;
-    }
-  }
-
   *,
   *::before,
   *::after {
@@ -542,6 +495,91 @@ section[id] {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+
+  body:has(.resume-page) > div {
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body:has(.resume-page) header,
+  body:has(.resume-page) footer,
+  body:has(.resume-page) .skip-link,
+  body:has(.resume-page) .bg-blueprint,
+  body:has(.resume-page) .resume-pdf-download,
+  body:has(.resume-page) .resume-contact-actions {
+    display: none !important;
+  }
+
+  .resume-page {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .resume-page .section-container {
+    max-width: none !important;
+  }
+
+  .resume-page nav {
+    display: none !important;
+  }
+
+  .resume-page .mt-10 {
+    margin-top: 0.8rem !important;
+  }
+
+  .resume-page .mt-8 {
+    margin-top: 0.7rem !important;
+  }
+
+  .resume-page .mt-6 {
+    margin-top: 0.6rem !important;
+  }
+
+  .resume-page .mt-4 {
+    margin-top: 0.45rem !important;
+  }
+
+  .resume-page .mt-3 {
+    margin-top: 0.3rem !important;
+  }
+
+  .resume-page .glass-card {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 4px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .resume-page h1,
+  .resume-page h2,
+  .resume-page h3,
+  .resume-page strong,
+  .resume-page p,
+  .resume-page li,
+  .resume-page a {
+    color: #111 !important;
+  }
+
+  .resume-page li {
+    break-inside: avoid;
   }
 }
 

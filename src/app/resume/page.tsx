@@ -12,6 +12,7 @@ import {
   FREELANCE_ROLE,
   LANGUAGES,
   PROFILE,
+  PROFILE_HEADLINE,
   PROJECTS,
   SKILL_GROUPS,
 } from "@/data/profile";
@@ -59,13 +60,13 @@ export default function ResumePage() {
               {PROFILE.name} ({PROFILE.signature})
             </h1>
             <p className="mt-2 text-base font-medium text-accent">
-              {PROFILE.role} · {PROFILE.location}
+              {PROFILE_HEADLINE} · {PROFILE.location}
             </p>
           </div>
           <a
             href={PROFILE.resumePdfUrl}
             download="Muhammad_Umer_Aziz_CV.pdf"
-            className="button-primary shrink-0 print:hidden"
+            className="button-primary resume-pdf-download shrink-0"
           >
             <FileDown aria-hidden="true" size={16} />
             Download PDF Resume
@@ -262,7 +263,7 @@ export default function ResumePage() {
           </section>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-6 print:hidden">
+        <div className="resume-contact-actions mt-10 flex flex-wrap gap-3 border-t border-border pt-6">
           <Link href="/contact" className="button-primary">
             Hire or Contact Umer <ArrowUpRight aria-hidden="true" size={16} />
           </Link>

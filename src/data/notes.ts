@@ -46,7 +46,7 @@ export const NOTES: NoteArticle[] = [
         paragraphs: [
           "Custom URL schemes such as myapp://campaigns/42 work well when a link is opened strictly from another installed app, but they fail gracefully nowhere on the open web. If a user taps a custom-scheme link inside a mobile browser or messaging app without the application installed, the operating system shows an error or leaves the user stuck on a dead link.",
           "Universal Links on iOS and App Links on Android solve this by tying standard HTTPS URLs to your mobile application. When the app is installed, the OS intercepts matching HTTPS paths and launches the native screen directly. When the app is not installed, the exact same link opens the corresponding web page in the browser.",
-          "While maintaining production iOS and Android apps and structuring a new TypeScript React Native build, treating HTTPS URLs as the primary routing contract kept web sharing, push notifications, and in-app navigation aligned.",
+          "While working on Alkhidmat's iOS and Android React Native apps and structuring a new TypeScript build, treating HTTPS URLs as the primary routing contract kept web sharing, push notifications, and in-app navigation aligned.",
         ],
       },
       {
@@ -326,7 +326,7 @@ export function AwardWinnersTable({
       {
         heading: "Throttling optional prompts to once a day",
         paragraphs: [
-          "Showing an update modal on every single app launch frustrates users when the update is optional. In production React Native work, storing the last-shown calendar date (or 24-hour timestamp) in AsyncStorage limits soft update prompts to once per day while still enforcing blocking updates immediately whenever the installed build falls below the minimum supported version.",
+          "Showing an update modal on every single app launch frustrates users when the update is optional. In React Native projects, storing the last-shown calendar date (or 24-hour timestamp) in AsyncStorage limits soft update prompts to once per day while still enforcing blocking updates immediately whenever the installed build falls below the minimum supported version.",
           "Notice the distinction in user control: for a mandatory update, the modal disables hardware back dismissal on Android and offers only the store redirect button. For a soft daily reminder, the user gets a clear 'Later' button that records today's date in AsyncStorage and closes cleanly.",
         ],
         code: {

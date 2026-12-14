@@ -38,7 +38,7 @@ const CATEGORY_SECTIONS: {
     anchorId: "mobile-projects",
     title: "Mobile Applications (React Native)",
     description:
-      "Production iOS and Android engineering and the new TypeScript React Native build from Figma.",
+      "React Native feature work for iOS and Android alongside a new TypeScript app built from Figma.",
   },
   {
     id: "python",

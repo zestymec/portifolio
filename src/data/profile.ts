@@ -276,13 +276,13 @@ export const EXPERIENCE_ROLE = {
       status: "Live",
     },
     {
-      id: "production-mobile-app",
-      title: "Production iOS and Android app (React Native)",
+      id: "react-native-app-work",
+      title: "React Native app feature work",
       detail:
-        "Delivered deep linking and universal links, notification-to-screen redirection with images, a backend-controlled force-update popup shown once a day, pledge section redesign with swipe-to-delete, urgent appeals redesign, edit profile fixes, and TestFlight and App Store submissions.",
+        "Implemented deep linking and universal links, notification-to-screen redirection with images, a backend-controlled force-update popup shown once a day, pledge section redesign with swipe-to-delete, urgent appeals redesign, and edit profile fixes.",
       projectSlug: "alkhidmat-mobile-apps",
-      tags: ["React Native", "Deep Linking", "Universal Links", "TestFlight", "App Store"],
-      status: "Submitted",
+      tags: ["React Native", "Deep Linking", "Universal Links"],
+      status: "In progress",
     },
     {
       id: "new-alkhidmat-app",
@@ -457,19 +457,19 @@ export const PROJECTS: ProjectRecord[] = [
   },
   {
     slug: "alkhidmat-mobile-apps",
-    title: "Alkhidmat Production & New React Native Mobile Apps",
+    title: "Alkhidmat React Native App Feature Work and New Build",
     shortTitle: "Alkhidmat Mobile Apps",
     category: "mobile",
     categoryLabel: "Mobile Apps",
-    status: "Submitted",
+    status: "In progress",
     role: `${CONTRACT_TITLE}, Alkhidmat Foundation Pakistan`,
     featured: true,
     summary:
-      "Cross-platform iOS and Android engineering across Alkhidmat's production React Native app and a newly restructured TypeScript React Native application built from Figma.",
+      "React Native feature work for iOS and Android alongside a restructured TypeScript application built from Figma.",
     problem:
-      "Production mobile users needed reliable deep/universal link routing, image-rich notification redirects, daily-throttled force-update controls, and improved pledge/appeal flows alongside a full new-generation Figma redesign.",
+      "The existing app needed reliable deep/universal link routing, image-rich notification redirects, daily-throttled force-update controls, and improved pledge/appeal flows alongside a Figma-led redesign.",
     whatIBuilt: [
-      "Production app: deep linking and universal links, notification-to-screen redirection with images, backend-controlled force-update popup (shown once a day), pledge section redesign with swipe-to-delete, urgent appeals redesign, edit profile fixes, and TestFlight/App Store submissions.",
+      "Existing React Native app: deep linking and universal links, notification-to-screen redirection with images, backend-controlled force-update popup (shown once a day), pledge section redesign with swipe-to-delete, urgent appeals redesign, and edit profile fixes.",
       "New React Native & TypeScript app from Figma: splash, home, side menu, bottom navigation, profile, password reset with validation, campaigns list with sticky search, campaign detail with WhatsApp/Facebook/X sharing, saved campaigns, cart, checkout with country and dial-code selection, payment method screens, and thank-you page.",
       "Jest test setup, typed navigation, and a full project restructure for long-term maintainability.",
     ],
@@ -480,11 +480,10 @@ export const PROJECTS: ProjectRecord[] = [
       "Deep Linking",
       "Jest",
       "Xcode",
-      "TestFlight",
       "Figma-to-Code",
     ],
     outcome:
-      "Submitted production iOS and Android updates through TestFlight and store submission workflows while building out the restructured TypeScript mobile app from Figma.",
+      "Implemented navigation, notification, and interface features in an existing React Native app while building a restructured TypeScript app from Figma.",
     links: [
       {
         label: "Deep Linking Note",
@@ -704,7 +703,7 @@ export const SKILL_GROUPS: SkillGroupRecord[] = [
       },
       {
         name: "React Native (iOS and Android)",
-        context: "Production app features, deep linking, TestFlight releases, and new Figma-led app build.",
+        context: "React Native app features, deep linking, app QA, and a new Figma-led build.",
       },
       {
         name: "Tailwind CSS",
@@ -812,7 +811,7 @@ export const SKILL_GROUPS: SkillGroupRecord[] = [
       },
       {
         name: "Xcode & TestFlight",
-        context: "iOS builds, device QA, TestFlight distribution, and App Store submissions.",
+        context: "iOS builds, device QA, and preparing builds for TestFlight and App Store review.",
       },
     ],
   },
@@ -940,9 +939,9 @@ export const SERVICES: ServiceRecord[] = [
     relatedProjectSlugs: ["alkhidmat-mobile-apps", "bazaura-pk-commerce-rebuild"],
     faqs: [
       {
-        question: "What React Native features have you built for production iOS and Android apps?",
+        question: "What React Native work have you done for iOS and Android?",
         answer:
-          "Yes. I work on Alkhidmat Foundation Pakistan's production iOS and Android React Native app, including deep linking, notification redirection, force-update popups, and TestFlight/App Store submissions.",
+          "At Alkhidmat Foundation Pakistan, I implemented deep linking, notification redirection, force-update popups, and interface updates in React Native apps, and built a new TypeScript app from Figma.",
       },
       {
         question: "Can you build a React Native app directly from Figma designs?",
@@ -1150,13 +1149,13 @@ export const GENERAL_FAQS: FAQItem[] = [
     id: "alkhidmat",
     question: "What has he built at Alkhidmat Foundation Pakistan?",
     answer:
-      `Since September 2026 as ${CONTRACT_TITLE}, he built the Gaza Orphan Care sponsorship page, Gaza Winter Emergency 2026 appeal page, Procurement and Tenders portal with dynamic detail pages and Award Winners table, and HTML sitemap/SEO slug updates on the Next.js site. On mobile, he maintains the production React Native app and is building the new TypeScript React Native app from Figma.`,
+      `Since September 2026 as ${CONTRACT_TITLE}, he built the Gaza Orphan Care sponsorship page, Gaza Winter Emergency 2026 appeal page, Procurement and Tenders portal with dynamic detail pages and Award Winners table, and HTML sitemap/SEO slug updates on the Next.js site. On mobile, he implemented features in React Native apps and is building a new TypeScript React Native app from Figma.`,
   },
   {
     id: "react-native",
     question: "What React Native production experience does he have?",
     answer:
-      "He implemented deep linking and universal links, image-supported notification-to-screen redirection, a daily-throttled backend force-update popup, swipe-to-delete pledges, urgent appeals redesigns, profile fixes, and TestFlight/App Store submissions. He also built the new Alkhidmat TypeScript React Native app from Figma with Jest, typed navigation, search, social sharing, cart, and checkout.",
+      "He implemented deep linking and universal links, image-supported notification-to-screen redirection, a daily-throttled backend force-update popup, swipe-to-delete pledges, urgent appeals redesigns, and profile fixes. He also built the new Alkhidmat TypeScript React Native app from Figma with Jest, typed navigation, search, social sharing, cart, and checkout.",
   },
   {
     id: "services",

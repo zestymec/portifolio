@@ -65,7 +65,7 @@ export default function AboutPage() {
           <div className="space-y-6">
             <article className="glass-card rounded-2xl p-6">
               <h2 className="text-xl font-semibold text-foreground">
-                What is my production engineering background?
+                What professional engineering work have I done?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 Since September 2026, I have worked as an{" "}
@@ -77,11 +77,10 @@ export default function AboutPage() {
                 and Tenders portal, and am working on HTML sitemap and SEO slug restructuring.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                On mobile, I maintain Alkhidmat&apos;s production React Native iOS and
-                Android app (deep linking, universal links, notification redirection,
-                backend force-update popups, pledge swipe-to-delete, and TestFlight/App
-                Store submissions) while building a restructured TypeScript React Native
-                app from Figma.
+                On mobile, I implemented deep linking, universal links, notification
+                redirection, backend force-update popups, and pledge swipe-to-delete in
+                Alkhidmat&apos;s React Native apps, while building a restructured
+                TypeScript app from Figma.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 From 9 January to 8 September 2026, I worked as a{" "}

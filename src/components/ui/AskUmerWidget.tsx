@@ -29,7 +29,7 @@ const FAQ_DATABASE = [
   {
     keywords: ["alkhidmat", "intern", "contract", "foundation", "charity", "philanthropy"],
     answer:
-      `At Alkhidmat Foundation, Umer moved from a Web Development Intern role to ${PROFILE.contractTitle} in September 2026. During the internship he built a Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-description workflow. He also contributes to production iOS/Android applications, a React Native app in active development, and API-driven web pages.`,
+      `At Alkhidmat Foundation, Umer moved from a Web Development Intern role to ${PROFILE.contractTitle} in September 2026. During the internship he built a Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-description workflow. He also implemented features in React Native apps, is building a new app from Figma, and works on API-driven web pages.`,
   },
   {
     keywords: ["bazaura", "ecommerce", "e-commerce", "store", "client", "freelance"],
