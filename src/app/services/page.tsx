@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/site";
 
 const SERVICES_TITLE = "Web, Mobile & E-Commerce Services | Muhammad Umer Aziz (@zestymec)";
 const SERVICES_DESCRIPTION =
-  "Hire Muhammad Umer Aziz for Next.js web apps, React Native mobile apps, WordPress/WooCommerce, and Python APIs from Lahore. Request a quote.";
+  "Development services by Muhammad Umer Aziz (@zestymec): Next.js web apps, React Native, WordPress/WooCommerce, technical SEO, and Python automation.";
 
 export const metadata: Metadata = createPageMetadata({
   title: SERVICES_TITLE,

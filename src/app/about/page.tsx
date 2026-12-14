@@ -54,9 +54,8 @@ export default function AboutPage() {
         <h1 className="section-title">
           About {PROFILE.name} ({PROFILE.signature})
         </h1>
-        <p className="section-copy">
-          I am {PROFILE.name} ({PROFILE.signature}), a {PROFILE.role} based in{" "}
-          {PROFILE.location}. {PROFILE.summary}
+        <p className="section-copy max-w-3xl whitespace-pre-line">
+          {PROFILE.about}
         </p>
         <div className="mt-8">
           <QuickFactsCard title="Key facts" />

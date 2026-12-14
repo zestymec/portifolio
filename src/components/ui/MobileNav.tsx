@@ -108,7 +108,7 @@ export function MobileNav({
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-center justify-between px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
-                <span className="font-pixel text-[10px] text-[#C4F042]">
+                <span className="font-display text-xs font-semibold tracking-wide text-accent">
                   menu.exe
                 </span>
                 <button

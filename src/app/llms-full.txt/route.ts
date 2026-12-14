@@ -73,6 +73,12 @@ export async function GET() {
       `- Problem: ${project.problem}`,
       "- What I built:",
       ...project.whatIBuilt.map((bullet) => `  - ${bullet}`),
+      ...(project.teamContribution
+        ? [`- Team/backend contribution: ${project.teamContribution}`]
+        : []),
+      ...(project.keyDecisions
+        ? ["- Key decisions:", ...project.keyDecisions.map((decision) => `  - ${decision}`)]
+        : []),
       `- Stack: ${project.stack.join(", ")}`,
       `- Outcome: ${project.outcome}`,
       ...project.links.map(

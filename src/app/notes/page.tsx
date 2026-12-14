@@ -10,7 +10,7 @@ import { createPageMetadata } from "@/lib/site";
 
 const NOTES_TITLE = "Engineering Notes | Muhammad Umer Aziz (@zestymec)";
 const NOTES_DESCRIPTION =
-  "Technical engineering notes by Muhammad Umer Aziz on React Native deep linking, Next.js tender portals, and mobile updates. Read articles now.";
+  "Technical notes by Muhammad Umer Aziz (@zestymec) on React Native deep linking, Next.js tender portals, and mobile updates.";
 
 export const metadata: Metadata = createPageMetadata({
   title: NOTES_TITLE,

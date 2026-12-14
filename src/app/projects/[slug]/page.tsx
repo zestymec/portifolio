@@ -139,6 +139,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </ul>
         </section>
 
+        {(project.keyDecisions?.length || project.teamContribution) && (
+          <section className="mt-6 glass-card rounded-2xl p-6" aria-labelledby="decisions-heading">
+            <h2 id="decisions-heading" className="text-xl font-semibold text-foreground">
+              Implementation decisions and team roles
+            </h2>
+            {project.teamContribution && (
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                <strong className="text-foreground">Team/backend:</strong>{" "}
+                {project.teamContribution}
+              </p>
+            )}
+            {project.keyDecisions && (
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+                {project.keyDecisions.map((decision) => (
+                  <li key={decision}>{decision}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <section className="glass-card rounded-2xl p-6" aria-labelledby="stack-heading">
             <h2 id="stack-heading" className="text-xl font-semibold text-foreground">

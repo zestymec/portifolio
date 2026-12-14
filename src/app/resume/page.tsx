@@ -20,7 +20,7 @@ import { createPageMetadata } from "@/lib/site";
 
 const RESUME_TITLE = "Resume & CV | Muhammad Umer Aziz (@zestymec)";
 const RESUME_DESCRIPTION =
-  "HTML resume and PDF CV of Muhammad Umer Aziz (@zestymec), Full-Stack & React Native Developer at Alkhidmat Foundation Pakistan. Download CV now.";
+  `HTML resume and PDF CV for Muhammad Umer Aziz (@zestymec), ${PROFILE.contractTitle} at Alkhidmat Foundation Pakistan.`;
 
 export const metadata: Metadata = createPageMetadata({
   title: RESUME_TITLE,
@@ -46,7 +46,7 @@ export default function ResumePage() {
   });
 
   return (
-    <section className="section-shell pt-28 md:pt-32">
+    <section className="section-shell resume-page pt-28 md:pt-32">
       <JsonLd data={jsonLd} />
 
       <div className="section-container max-w-4xl">
@@ -65,7 +65,7 @@ export default function ResumePage() {
           <a
             href={PROFILE.resumePdfUrl}
             download="Muhammad_Umer_Aziz_CV.pdf"
-            className="button-primary shrink-0"
+            className="button-primary shrink-0 print:hidden"
           >
             <FileDown aria-hidden="true" size={16} />
             Download PDF Resume
@@ -262,7 +262,7 @@ export default function ResumePage() {
           </section>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-6">
+        <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-6 print:hidden">
           <Link href="/contact" className="button-primary">
             Hire or Contact Umer <ArrowUpRight aria-hidden="true" size={16} />
           </Link>

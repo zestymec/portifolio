@@ -17,14 +17,16 @@ export async function GET() {
   const feedUrl = absoluteUrl("/rss.xml");
   const notesUrl = absoluteUrl("/notes");
 
-  const itemsXml = NOTES.filter((note) => note.datePublished).map((note) => {
+  const itemsXml = NOTES.map((note) => {
     const itemUrl = absoluteUrl(`/notes/${note.slug}`);
-    const pubDate = new Date(`${note.datePublished}T00:00:00Z`).toUTCString();
+    const pubDate = note.datePublished
+      ? `<pubDate>${escapeXml(new Date(`${note.datePublished}T00:00:00Z`).toUTCString())}</pubDate>`
+      : "";
     return `    <item>
       <title>${escapeXml(note.title)}</title>
       <link>${escapeXml(itemUrl)}</link>
       <guid isPermaLink="true">${escapeXml(itemUrl)}</guid>
-      <pubDate>${escapeXml(pubDate)}</pubDate>
+      ${pubDate}
       <description>${escapeXml(note.summary)}</description>
       <author>${escapeXml(PROFILE.email)} (${escapeXml(PROFILE.name)})</author>
     </item>`;

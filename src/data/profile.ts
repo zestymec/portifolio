@@ -23,6 +23,8 @@ export interface ProjectRecord {
   summary: string;
   problem: string;
   whatIBuilt: string[];
+  keyDecisions?: string[];
+  teamContribution?: string;
   stack: string[];
   outcome: string;
   links: ProjectLink[];
@@ -105,6 +107,7 @@ export const PROFILE = {
     "Muhammad Umer Aziz (@zestymec) — Full-stack web and mobile developer in Lahore, Pakistan, working with Next.js, React Native, and WordPress.",
   summary:
     "I build Next.js web platforms and React Native apps for Alkhidmat Foundation Pakistan and e-commerce clients, using TypeScript, REST APIs, and responsive UI.",
+  about: `I’m Muhammad Umer Aziz (@zestymec), a BS Computer Science student at Virtual University of Pakistan in Lahore and a full-stack web and mobile developer. I work as a ${CONTRACT_TITLE} at Alkhidmat Foundation Pakistan, where I build Next.js pages and React Native features. Before that, I worked there as a Web Development Intern from 9 January to 8 September 2026, building a fundraiser platform and helping with code refactoring and early mobile screens.\n\nMy work centers on user-facing web and mobile interfaces, API integration, responsive layouts, and accessible navigation. I make the boundary between frontend work and backend data explicit: Alkhidmat’s page content is connected to its dashboard APIs, while the backend supplies the data.\n\nOutside that role, I am building Bazaura.pk’s web, mobile, and Python/SQL project and take on WordPress and WooCommerce work. Python practice projects stay labelled as learning, separate from in-progress client work. I use clear scope, small components, and browser/device checks to make changes easy to review.\n\nIf you need a Next.js, React Native, WordPress, or WooCommerce developer, contact me to discuss the work.`,
   availability:
     "Open to remote software development roles, freelance projects, and international collaboration.",
   availabilityBadge:
@@ -359,6 +362,13 @@ export const PROJECTS: ProjectRecord[] = [
       "Full data binding to backend dashboard APIs so campaign updates reflect dynamically.",
       "Scoped CSS Modules, responsive layouts across mobile and desktop breakpoints, and SEO-friendly URL slugs.",
     ],
+    keyDecisions: [
+      "Connected campaign sections to dashboard APIs rather than hard-coding their content.",
+      "Used CSS Modules to scope page styles and responsive layouts for mobile and desktop.",
+      "Kept the page URL structure search-friendly.",
+    ],
+    teamContribution:
+      "The backend dashboard APIs provided campaign data; I built the Next.js page and connected its sections to those APIs.",
     stack: ["Next.js", "React", "TypeScript", "CSS Modules", "REST APIs", "Technical SEO"],
     outcome:
       "The sponsorship page is live on Alkhidmat Foundation Pakistan's public donation platform; donation and conversion figures are not public.",

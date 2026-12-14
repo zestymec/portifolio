@@ -14,7 +14,7 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((item) => (
             <figure key={`${item.name}-${item.organization}`} className="glass-card rounded-2xl p-6">
               <blockquote className="text-sm leading-relaxed text-muted">
-                “{item.quote}”
+                &quot;{item.quote}&quot;
               </blockquote>
               <figcaption className="mt-4 text-sm font-semibold text-foreground">
                 {item.name}
