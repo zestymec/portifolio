@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { NOTES } from "@/data/notes";
 import { PROJECTS, SERVICES } from "@/data/profile";
-import { LAST_UPDATED_ISO, absoluteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: {
@@ -25,28 +25,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: absoluteUrl(route.path),
-    lastModified: LAST_UPDATED_ISO,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
   const projectEntries: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
     url: absoluteUrl(`/projects/${project.slug}`),
-    lastModified: project.lastUpdated,
+    ...(project.lastUpdated ? { lastModified: project.lastUpdated } : {}),
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
   const serviceEntries: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: absoluteUrl(`/services/${service.slug}`),
-    lastModified: LAST_UPDATED_ISO,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
   const noteEntries: MetadataRoute.Sitemap = NOTES.map((note) => ({
     url: absoluteUrl(`/notes/${note.slug}`),
-    lastModified: note.dateModified || LAST_UPDATED_ISO,
+    ...(note.dateModified ? { lastModified: note.dateModified } : {}),
     changeFrequency: "monthly",
     priority: 0.85,
   }));

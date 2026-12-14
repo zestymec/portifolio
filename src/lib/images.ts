@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 
 import avatarIcon from "@/pics/small icon image.jpeg";
-import heroWorking from "@/pics/siting on table and deep in imgination.jpg";
+import heroWorking from "@/pics/working-at-desk.jpg";
 import professionalPortrait from "@/pics/professional but very old looking into the camera.jpg";
 import headphoneCreative from "@/pics/headphone n shoulder image.webp";
 import mirrorSelfie from "@/pics/mobile mirror selfie.jpg";

@@ -10,11 +10,11 @@ import {
   PROFILE,
 } from "@/data/profile";
 import { buildPageGraph } from "@/lib/schema";
-import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
-const EXPERIENCE_TITLE = "Experience | Muhammad Umer Aziz";
+const EXPERIENCE_TITLE = "Experience | Muhammad Umer Aziz (@zestymec)";
 const EXPERIENCE_DESCRIPTION =
-  "Full-Stack Developer experience in contract, internship and freelance work. Review Alkhidmat Foundation Pakistan and Bazaura.pk projects.";
+  "Work history for Muhammad Umer Aziz (@zestymec): a contract role and internship at Alkhidmat Foundation Pakistan, plus freelance work.";
 
 export const metadata: Metadata = createPageMetadata({
   title: EXPERIENCE_TITLE,
@@ -51,10 +51,6 @@ export default function ExperiencePage() {
           contract role, learned through an 8-month Alkhidmat internship, and
           runs independent freelance and e-commerce work.
         </p>
-        <p className="mt-3 text-xs text-muted">
-          Last updated: <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_DISPLAY}</time>
-        </p>
-
         <div className="mt-10 space-y-8">
           <article className="glass-card rounded-2xl p-6 sm:p-8">
             <RoleHeader role={EXPERIENCE_ROLE} />
@@ -113,17 +109,9 @@ export default function ExperiencePage() {
 
           <article className="glass-card rounded-2xl p-6 sm:p-8">
             <RoleHeader role={{ ...FREELANCE_ROLE, companyUrl: undefined }} />
-            <ul className="mt-6 grid gap-4 md:grid-cols-2">
-              {FREELANCE_ROLE.clients.map((client) => (
-                <li key={client.name} className="rounded-2xl border border-border p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-semibold text-foreground">{client.name}</h3>
-                    <span className="text-[11px] font-semibold text-accent">{client.status}</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{client.detail}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 text-sm leading-relaxed text-muted">
+              {FREELANCE_ROLE.summary}
+            </p>
           </article>
         </div>
 

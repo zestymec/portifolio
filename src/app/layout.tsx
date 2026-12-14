@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Muhammad Umer Aziz | Full-Stack Developer",
+  title: `${PROFILE.name} (${PROFILE.signature}) | ${PROFILE.headline}`,
   description: PROFILE.tagline,
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Muhammad Umer Aziz | Full-Stack & Mobile Developer",
+    title: `${PROFILE.name} (${PROFILE.signature}) | ${PROFILE.headline}`,
     description: PROFILE.tagline,
     type: "website",
     siteName: SITE_NAME,
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
         url: absoluteUrl("/og/home"),
         width: 1200,
         height: 630,
-        alt: "Muhammad Umer Aziz — Full-Stack Developer",
+        alt: `${PROFILE.name} (${PROFILE.signature}) — ${PROFILE.headline}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Umer Aziz | Full-Stack & Mobile Developer",
+    title: `${PROFILE.name} (${PROFILE.signature}) | ${PROFILE.headline}`,
     description: PROFILE.tagline,
     images: [absoluteUrl("/og/home")],
   },

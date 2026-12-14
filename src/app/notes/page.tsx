@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { NOTES } from "@/data/notes";
 import { PROFILE } from "@/data/profile";
 import { buildNoteArticleNode, buildPageGraph } from "@/lib/schema";
-import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 const NOTES_TITLE = "Engineering Notes | Muhammad Umer Aziz (@zestymec)";
 const NOTES_DESCRIPTION =
@@ -62,11 +62,6 @@ export default function NotesIndexPage() {
           {PROFILE.location}, grounded directly in production Next.js and React
           Native engineering work.
         </p>
-        <p className="mt-3 text-xs text-muted">
-          Last updated:{" "}
-          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_DISPLAY}</time>
-        </p>
-
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {NOTES.map((note) => (
             <article
@@ -75,8 +70,12 @@ export default function NotesIndexPage() {
             >
               <div className="flex items-center gap-2 text-xs text-muted">
                 <BookOpen aria-hidden="true" size={14} className="text-accent" />
-                {note.dateModified ? <time dateTime={note.dateModified}>{note.dateModified}</time> : <span>Publish date: TODO(confirm)</span>}
-                <span>·</span>
+                {note.datePublished && (
+                  <>
+                    <time dateTime={note.datePublished}>{note.datePublished}</time>
+                    <span>·</span>
+                  </>
+                )}
                 <span>{note.readingTime}</span>
               </div>
               <h2 className="mt-3 text-xl font-semibold leading-snug text-foreground">

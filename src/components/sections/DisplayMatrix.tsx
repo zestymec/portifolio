@@ -8,8 +8,7 @@ import { PROFILE } from "@/data/profile";
 import { ALT, IMAGES } from "@/lib/images";
 import { SPRING_ORGANIC } from "@/lib/motion";
 
-const PROFILE_DESCRIPTION =
-  "Muhammad Umer Aziz (zestymec) is a Full-Stack Developer in Lahore, Pakistan and Frontend Developer (Contract) at Alkhidmat Foundation Pakistan.";
+const PROFILE_DESCRIPTION = `${PROFILE.name} (${PROFILE.signature}) is a ${PROFILE.headline} in Lahore, Pakistan and a ${PROFILE.contractTitle} at Alkhidmat Foundation Pakistan.`;
 
 export function DisplayMatrix() {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -54,9 +53,6 @@ export function DisplayMatrix() {
               <span className="block text-xs text-white/75 sm:text-sm">
                 {PROFILE.role}
               </span>
-              <span className="mt-3 block text-[11px] font-medium text-white/80">
-                Hover or tap for quick bio
-              </span>
             </span>
           </span>
 
@@ -69,9 +65,9 @@ export function DisplayMatrix() {
               {PROFILE.role}
             </span>
             <span className="mt-5 block text-sm leading-relaxed text-muted">
-              Frontend Developer (Contract) at Alkhidmat Foundation
-              Pakistan since September 2026, shipping Next.js web platforms and
-              React Native iOS and Android apps.
+              {PROFILE.contractTitle} at Alkhidmat Foundation Pakistan since
+              September 2026, working on Next.js web platforms and React Native
+              iOS and Android apps.
             </span>
             <span className="mt-4 block text-sm leading-relaxed text-muted">
               Also rebuilding Bazaura.pk across Next.js, React Native, and Python/SQL
@@ -80,9 +76,6 @@ export function DisplayMatrix() {
             <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-accent">
               <MapPin aria-hidden="true" size={15} />
               {PROFILE.location} · Open to remote &amp; freelance work
-            </span>
-            <span className="mt-auto pt-5 text-xs text-muted">
-              Tap to return to the photo
             </span>
           </span>
         </span>

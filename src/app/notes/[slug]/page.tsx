@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const note = getNoteBySlug(slug);
   if (!note) {
-    return { title: "Note Not Found | Muhammad Umer Aziz" };
+    return { title: "Note Not Found | Muhammad Umer Aziz (@zestymec)" };
   }
 
   return createPageMetadata({
@@ -98,9 +98,7 @@ export default async function NoteDetailPage({ params }: PageProps) {
               <span>
                 Published: <time dateTime={note.datePublished}>{note.datePublished}</time>
               </span>
-            ) : (
-              <span>Publish date: TODO(confirm)</span>
-            )}
+            ) : null}
             {note.dateModified && (
               <span>
                 Last updated: <time dateTime={note.dateModified}>{note.dateModified}</time>
@@ -164,8 +162,8 @@ export default async function NoteDetailPage({ params }: PageProps) {
             {PROFILE.name} ({PROFILE.signature})
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            {PROFILE.role} in {PROFILE.location} and Frontend Developer (Contract)
-            (Contract) at Alkhidmat Foundation Pakistan. {PROFILE.availability}
+            {PROFILE.role} in {PROFILE.location} and {PROFILE.contractTitle} at
+            {" "}Alkhidmat Foundation Pakistan. {PROFILE.availability}
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
             <Link href="/about" className="text-accent hover:underline">

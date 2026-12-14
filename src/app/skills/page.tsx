@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/site";
 
 const SKILLS_TITLE = "Technical Skills | Muhammad Umer Aziz (@zestymec)";
 const SKILLS_DESCRIPTION =
-  "Explore Muhammad Umer Aziz's stack across Next.js, React Native, Python, SQL, WordPress, and SEO, with production usage context. Hire or learn more.";
+  "Skills used by Muhammad Umer Aziz (@zestymec) across Next.js, React Native, Python, SQL, WordPress, and technical SEO.";
 
 export const metadata: Metadata = createPageMetadata({
   title: SKILLS_TITLE,
@@ -46,8 +46,8 @@ export default function SkillsPage() {
         <p className="section-copy">
           {PROFILE.name} ({PROFILE.signature}) works across full-stack web
           development, React Native mobile apps, WordPress/WooCommerce, Python
-          automation, and technical SEO from {PROFILE.location}. Active learning
-          tracks such as FastAPI, Machine Learning, and MLOps are labeled clearly.
+          automation, and technical SEO from {PROFILE.location}. Python learning
+          projects are labelled Practice / learning.
         </p>
 
         <div className="glass-card mt-8 overflow-x-auto rounded-2xl p-5">

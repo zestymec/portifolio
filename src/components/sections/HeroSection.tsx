@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FaGithub, FaInstagram, FaKaggle, FaLinkedin } from "react-icons/fa6";
 import { DisplayMatrix } from "@/components/sections/DisplayMatrix";
 import { LivePulseBanner } from "@/components/sections/LivePulseBanner";
@@ -41,24 +41,23 @@ export function HeroSection() {
               id="hero-heading"
               className="mt-2 max-w-4xl text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]"
             >
-              Muhammad Umer Aziz, Full-Stack Developer in Lahore, Pakistan
+              {PROFILE.headline}
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
               {PROFILE.summary}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/projects" className="button-primary">
-                Explore Case Studies <ArrowRight aria-hidden="true" size={16} />
+              <Link href="/contact" className="button-primary">
+                Hire me <ArrowRight aria-hidden="true" size={16} />
               </Link>
-              <Link href="/contact" className="button-secondary">
-                Hire / Collaborate <ArrowUpRight aria-hidden="true" size={16} />
-              </Link>
-              <Link href="/resume" className="button-secondary">
-                <FileDown aria-hidden="true" size={16} />
-                View Resume
+              <Link href="/projects" className="button-secondary">
+                View projects
               </Link>
             </div>
+            <p className="mt-4 text-sm text-muted">
+              {PROFILE.availabilityBadge} · {PROFILE.timezone}
+            </p>
 
             <nav aria-label="Social profiles" className="mt-7 flex flex-wrap items-center gap-4">
               {SOCIALS.map(({ label, href, icon: Icon }) => (

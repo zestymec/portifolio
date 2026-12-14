@@ -2,13 +2,15 @@ import {
   KNOWS_ABOUT_LIST,
   LANGUAGES,
   PROFILE,
+  CONTRACT_TITLE,
+  EXPERIENCE_ROLE,
   SAME_AS_URLS,
   type FAQItem,
   type ProjectRecord,
   type ServiceRecord,
 } from "@/data/profile";
 import type { NoteArticle } from "@/data/notes";
-import { LAST_UPDATED_ISO, SITE_URL, absoluteUrl } from "@/lib/site";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -23,9 +25,9 @@ export function buildPersonNode(options?: { includeOccupationStartDate?: boolean
     "@type": "Person",
     "@id": PERSON_ID,
     name: PROFILE.name,
-    alternateName: PROFILE.username,
-    jobTitle: PROFILE.role,
-    description: PROFILE.summary,
+    alternateName: PROFILE.alternateNames,
+    jobTitle: PROFILE.headline,
+    description: `Full-stack web and mobile developer, ${EXPERIENCE_ROLE.company}.`,
     url: `${SITE_URL}/`,
     image: absoluteUrl("/og/home"),
     email: `mailto:${PROFILE.email}`,
@@ -47,11 +49,11 @@ export function buildPersonNode(options?: { includeOccupationStartDate?: boolean
       ? {
           hasOccupation: {
             "@type": "EmployeeRole",
-            roleName: "Frontend Developer (Contract)",
-            startDate: "2026-09",
+            roleName: CONTRACT_TITLE,
+            startDate: EXPERIENCE_ROLE.startDate,
             hasOccupation: {
               "@type": "Occupation",
-              name: "Full-Stack Developer",
+              name: PROFILE.headline,
               occupationLocation: {
                 "@type": "City",
                 name: "Lahore",
@@ -125,7 +127,7 @@ export function buildProjectNode(project: ProjectRecord) {
     url,
     author: { "@id": PERSON_ID },
     creator: { "@id": PERSON_ID },
-    dateModified: project.lastUpdated,
+    ...(project.lastUpdated ? { dateModified: project.lastUpdated } : {}),
     keywords: project.stack.join(", "),
     ...(hasRepos
       ? {
@@ -194,7 +196,7 @@ export function buildPageGraph(options: {
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
     inLanguage: "en",
-    dateModified: options.dateModified ?? LAST_UPDATED_ISO,
+    ...(options.dateModified ? { dateModified: options.dateModified } : {}),
     ...(pageType === "ProfilePage" ? { mainEntity: { "@id": PERSON_ID } } : {}),
     ...(options.breadcrumbs
       ? { breadcrumb: { "@id": `${pageUrl}#breadcrumb` } }

@@ -18,13 +18,6 @@ function getService(slug: string) {
   return SERVICES.find((service) => service.slug === slug);
 }
 
-function clampDescription(text: string): string {
-  const cta = " Request a quote.";
-  const maxBase = 154 - cta.length;
-  if (text.length <= maxBase) return `${text}${cta}`;
-  return `${text.slice(0, maxBase - 1).trimEnd()}…${cta}`;
-}
-
 export async function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
 }
@@ -33,13 +26,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const service = getService(slug);
   if (!service) {
-    return { title: "Service Not Found | Muhammad Umer Aziz" };
+    return { title: "Service Not Found | Muhammad Umer Aziz (@zestymec)" };
   }
 
-  const title = `${service.shortTitle} | Muhammad Umer Aziz`;
+  const title = `${service.title} | Muhammad Umer Aziz (@zestymec)`;
   return createPageMetadata({
     title,
-    description: clampDescription(service.summary),
+    description: service.summary,
     path: `/services/${service.slug}`,
     ogType: service.slug,
     ogAlt: `${service.title} by Muhammad Umer Aziz (@zestymec)`,
@@ -63,8 +56,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   const jsonLd = buildPageGraph({
     path: `/services/${service.slug}`,
-    title: `${service.shortTitle} | Muhammad Umer Aziz`,
-    description: clampDescription(service.summary),
+    title: `${service.title} | Muhammad Umer Aziz (@zestymec)`,
+    description: service.summary,
     pageType: "ItemPage",
     breadcrumbs,
     extraNodes: [

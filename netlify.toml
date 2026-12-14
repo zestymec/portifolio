@@ -90,12 +90,12 @@
 
 [[redirects]]
   from = "/experience/bazaura"
-  to = "/projects/bazaara-pk-commerce-rebuild"
+  to = "/projects/bazaura-pk-commerce-rebuild"
   status = 301
 
 [[redirects]]
   from = "/experience/mern-ecommerce"
-  to = "/projects/bazaara-pk-commerce-rebuild"
+  to = "/projects/bazaura-pk-commerce-rebuild"
   status = 301
 
 [[redirects]]
@@ -115,5 +115,5 @@
 
 [[redirects]]
   from = "/projects/bazaara-platform"
-  to = "/projects/bazaara-pk-commerce-rebuild"
+  to = "/projects/bazaura-pk-commerce-rebuild"
   status = 301

@@ -11,7 +11,7 @@ import {
   SKILL_GROUPS,
 } from "@/data/profile";
 import { buildPageGraph, buildProjectNode } from "@/lib/schema";
-import { LAST_UPDATED_DISPLAY, createPageMetadata } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -23,13 +23,6 @@ function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
-function clampMetaDescription(text: string): string {
-  const cta = " Read the case study.";
-  const maxBase = 154 - cta.length;
-  if (text.length <= maxBase) return `${text}${cta}`;
-  return `${text.slice(0, maxBase - 1).trimEnd()}…${cta}`;
-}
-
 export async function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
 }
@@ -38,15 +31,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) {
-    return { title: "Project Not Found | Muhammad Umer Aziz" };
+    return { title: "Project Not Found | Muhammad Umer Aziz (@zestymec)" };
   }
 
-  const title = `${project.shortTitle} | Muhammad Umer Aziz`;
-  const description = clampMetaDescription(project.summary);
+  const title = `${project.title}: case study | Muhammad Umer Aziz (@zestymec)`;
 
   return createPageMetadata({
     title,
-    description,
+    description: project.summary,
     path: `/projects/${project.slug}`,
     ogType: project.slug,
     ogAlt: `${project.title} — Case study by Muhammad Umer Aziz`,
@@ -62,7 +54,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Projects", path: "/projects" },
-    { name: project.shortTitle, path: `/projects/${project.slug}` },
+    { name: project.title, path: `/projects/${project.slug}` },
   ];
 
   const relatedService = SERVICES.find(
@@ -77,8 +69,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   const jsonLd = buildPageGraph({
     path: `/projects/${project.slug}`,
-    title: `${project.shortTitle} | Muhammad Umer Aziz`,
-    description: clampMetaDescription(project.summary),
+    title: `${project.title}: case study | Muhammad Umer Aziz (@zestymec)`,
+    description: project.summary,
     pageType: "ItemPage",
     breadcrumbs,
     dateModified: project.lastUpdated,
@@ -110,13 +102,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span>
               <strong className="text-foreground">Role:</strong> {project.role}
             </span>
-            <span>
-              <strong className="text-foreground">Timeline:</strong> {project.period}
-            </span>
-            <span>
-              <strong className="text-foreground">Last updated:</strong>{" "}
-              <time dateTime={project.lastUpdated}>{LAST_UPDATED_DISPLAY}</time>
-            </span>
+            {project.period && (
+              <span>
+                <strong className="text-foreground">Timeline:</strong> {project.period}
+              </span>
+            )}
+            {project.lastUpdated && (
+              <span>
+                <strong className="text-foreground">Last updated:</strong>{" "}
+                <time dateTime={project.lastUpdated}>{project.lastUpdated}</time>
+              </span>
+            )}
           </div>
         </header>
 

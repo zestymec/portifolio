@@ -130,6 +130,44 @@ function FormField({
 
 }
 
+function FormSelect({
+  label,
+  name,
+  errors,
+}: {
+  label: string;
+  name: string;
+  errors: SubmissionError | null;
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className="mb-2 block text-sm font-semibold text-foreground">
+        {label}
+      </label>
+      <select
+        id={name}
+        name={name}
+        required
+        defaultValue=""
+        className="box-border min-h-11 w-full rounded-2xl border-2 border-white/10 bg-surface px-4 py-3 text-sm text-foreground focus:border-accent/30 focus:outline-none focus:ring-2 focus:ring-accent/30"
+      >
+        <option value="" disabled>
+          Choose a topic
+        </option>
+        <option value="Job opportunity">Job opportunity</option>
+        <option value="Freelance project">Freelance project</option>
+        <option value="Question">Question</option>
+        <option value="Other">Other</option>
+      </select>
+      <ValidationError
+        prefix={label}
+        field={name}
+        errors={errors}
+        className="mt-1.5 text-xs text-red-400"
+      />
+    </div>
+  );
+}
 
 
 export function CollaborationForm() {
@@ -217,7 +255,7 @@ export function CollaborationForm() {
 
         <h3 className="text-xl font-bold text-foreground">
 
-          Let&apos;s Build Together
+          Send me a message
 
         </h3>
 
@@ -246,6 +284,14 @@ export function CollaborationForm() {
       >
 
         <input type="hidden" name="_subject" value="Collaboration Inquiry" />
+        <input
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[10000px] h-px w-px overflow-hidden"
+        />
 
 
 
@@ -279,16 +325,10 @@ export function CollaborationForm() {
 
         </div>
 
-        <FormField
-
-          label="Subject"
-
+        <FormSelect
+          label="What is this about?"
           name="subject"
-
           errors={state.errors}
-
-          placeholder="What's this about?"
-
         />
 
         <FormField
@@ -326,6 +366,10 @@ export function CollaborationForm() {
           <Send className="h-4 w-4" />
 
         </MagneticButton>
+        <p className="text-xs leading-relaxed text-muted">
+          Your contact details are used to reply to this inquiry. Form
+          submissions are processed by Formspree.
+        </p>
 
       </motion.form>
 

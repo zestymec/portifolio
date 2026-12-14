@@ -6,6 +6,7 @@ import { X, Send, Sparkles, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { IMAGES, ALT } from "@/lib/images";
 import { SPRING_ORGANIC } from "@/lib/motion";
+import { PROFILE } from "@/data/profile";
 
 interface Message {
   id: string;
@@ -18,17 +19,17 @@ const FAQ_DATABASE = [
   {
     keywords: ["working", "currently", "now", "doing", "active", "latest"],
     answer:
-      "Umer is a Frontend Developer (Contract) at Alkhidmat Foundation Pakistan and works on freelance client projects. He is rebuilding and operating Bazaura.pk's web, mobile, and shared backend architecture; the rebuild is in progress.",
+      `Umer is a ${PROFILE.contractTitle} at Alkhidmat Foundation Pakistan. Bazaura.pk is an in-progress project across web, mobile, and Python/SQL.`,
   },
   {
     keywords: ["stack", "tech", "technologies", "languages", "skills", "tools", "frameworks"],
     answer:
-      "Umer works with JavaScript, TypeScript, React, Next.js, React Native, Tailwind CSS, Node.js, Express, MongoDB, Python, SQL, REST APIs, WordPress, and Git/GitHub. FastAPI, machine learning, and MLOps are learning tracks.",
+      "Umer works with JavaScript, TypeScript, React, Next.js, React Native, Tailwind CSS, Node.js, Express, MongoDB, REST APIs, WordPress, and Git/GitHub. Python portfolio projects are practice; machine learning and MLOps are learning areas.",
   },
   {
     keywords: ["alkhidmat", "intern", "contract", "foundation", "charity", "philanthropy"],
     answer:
-      "At Alkhidmat Foundation, Umer moved from Web Development Intern to Frontend Developer (Contract) in September 2026. During the internship he worked on a Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-description workflow. He also contributes to production Android/iOS applications, a React Native app in active development, and API-driven web pages. The alkhidmat.org site runs on Next.js.",
+      `At Alkhidmat Foundation, Umer moved from a Web Development Intern role to ${PROFILE.contractTitle} in September 2026. During the internship he built a Next.js and Tailwind CSS fundraiser platform with an AI-assisted campaign-description workflow. He also contributes to production iOS/Android applications, a React Native app in active development, and API-driven web pages.`,
   },
   {
     keywords: ["bazaura", "ecommerce", "e-commerce", "store", "client", "freelance"],

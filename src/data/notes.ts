@@ -31,14 +31,12 @@ export const NOTES: NoteArticle[] = [
   {
     slug: "deep-linking-and-universal-links-in-react-native",
     title: "Deep linking and universal links in a React Native app",
-    metaTitle: "Deep Linking & Universal Links in React Native | zestymec",
+    metaTitle: "Deep Linking & Universal Links in React Native | @zestymec",
     metaDescription:
-      "How to wire universal links, custom URL schemes, and notification-to-screen routing in React Native for iOS and Android. Read the guide.",
+      "Configure universal links, custom URL schemes, and notification routing in React Native for iOS and Android.",
     summary:
       "Deep linking and universal links let users jump straight from a web URL or push notification into a specific screen inside a React Native app instead of landing on a generic home screen. Getting this reliable across iOS and Android requires synchronized domain verification, typed navigation mapping, and cold-start URL handling.",
     readingTime: "5 min read",
-    datePublished: "",
-    dateModified: "",
     tags: ["React Native", "TypeScript", "iOS", "Android", "Deep Linking"],
     relatedProjectSlugs: ["alkhidmat-mobile-apps"],
     relatedServiceSlug: "react-native-mobile-app-development",
@@ -157,14 +155,12 @@ export const linking: LinkingOptions<RootStackParamList> = {
   {
     slug: "dynamic-tender-and-document-pages-in-nextjs",
     title: "Building dynamic tender and document pages in Next.js with backend APIs",
-    metaTitle: "Dynamic Tender & Document Pages in Next.js | zestymec",
+    metaTitle: "Dynamic Tender & Document Pages in Next.js | @zestymec",
     metaDescription:
       "Architecture notes on building tabbed procurement portals, type filters, paginated award tables, and dynamic tender detail pages in Next.js.",
     summary:
       "A procurement and tenders portal needs more than a static list of links: vendors expect instant type filtering, dedicated detail pages with downloadable documents, and a paginated award winners table. Structuring this in Next.js around clean backend API contracts keeps both user navigation and search engine indexing fast and predictable.",
     readingTime: "5 min read",
-    datePublished: "",
-    dateModified: "",
     tags: ["Next.js", "TypeScript", "REST APIs", "CSS Modules", "Technical SEO"],
     relatedProjectSlugs: ["alkhidmat-procurement-and-tenders", "alkhidmat-gaza-orphan-care"],
     relatedServiceSlug: "full-stack-web-development",
@@ -287,14 +283,12 @@ export function AwardWinnersTable({
   {
     slug: "backend-controlled-force-update-popups-in-react-native",
     title: "Backend-controlled force-update popups in a React Native app",
-    metaTitle: "Force-Update Popups in React Native | zestymec",
+    metaTitle: "Force-Update Popups in React Native | @zestymec",
     metaDescription:
       "How to build a backend-controlled version check and daily-throttled force-update modal in React Native without annoying returning users.",
     summary:
-      "Shipping mobile fixes does not guarantee users update right away. A backend-controlled force-update popup lets your team require critical upgrades for outdated builds while throttling optional update prompts to once per day using local storage.",
+      "Releasing mobile fixes does not guarantee users update right away. A backend-controlled force-update popup lets your team require critical upgrades for outdated builds while throttling optional update prompts to once per day using local storage.",
     readingTime: "5 min read",
-    datePublished: "",
-    dateModified: "",
     tags: ["React Native", "TypeScript", "iOS", "Android", "Mobile UX"],
     relatedProjectSlugs: ["alkhidmat-mobile-apps"],
     relatedServiceSlug: "react-native-mobile-app-development",

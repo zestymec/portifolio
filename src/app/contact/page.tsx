@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/site";
 
 const CONTACT_TITLE = "Contact & Hire | Muhammad Umer Aziz (@zestymec)";
 const CONTACT_DESCRIPTION =
-  "Contact Muhammad Umer Aziz (@zestymec) in Lahore via email, LinkedIn, WhatsApp, or the inquiry form for remote roles and freelance builds.";
+  "Contact Muhammad Umer Aziz (@zestymec) in Lahore by email, LinkedIn, or the inquiry form about remote roles and freelance projects.";
 
 export const metadata: Metadata = createPageMetadata({
   title: CONTACT_TITLE,

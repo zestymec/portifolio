@@ -7,8 +7,6 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://zestymec.netlify.app";
 
 export const SITE_NAME = "Muhammad Umer Aziz (@zestymec)";
-export const LAST_UPDATED_ISO = "2026-12-04";
-export const LAST_UPDATED_DISPLAY = "December 4, 2026";
 
 /**
  * Normalizes a site path under a consistent no-trailing-slash policy

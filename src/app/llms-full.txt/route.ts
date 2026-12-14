@@ -9,12 +9,13 @@ import {
   INTERNSHIP_ROLE,
   LANGUAGES,
   PROFILE,
+  CONTRACT_TITLE,
   PROJECTS,
   QUICK_FACTS,
   SERVICES,
   SKILL_GROUPS,
 } from "@/data/profile";
-import { LAST_UPDATED_ISO, SITE_URL, absoluteUrl } from "@/lib/site";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -23,7 +24,6 @@ export async function GET() {
     `# ${PROFILE.name} (${PROFILE.signature}) — Complete Portfolio & Technical Reference`,
     "",
     `Canonical URL: ${SITE_URL}/`,
-    `Last updated: ${LAST_UPDATED_ISO}`,
     "",
     "## Summary & Quick Facts",
     PROFILE.summary,
@@ -34,7 +34,6 @@ export async function GET() {
     "## Direct Links",
     `- Website: ${SITE_URL}/`,
     `- Email: ${PROFILE.email}`,
-    `- WhatsApp: ${PROFILE.whatsappUrl}`,
     `- GitHub: ${PROFILE.links.github}`,
     `- LinkedIn: ${PROFILE.links.linkedin}`,
     `- Kaggle: ${PROFILE.links.kaggle}`,
@@ -42,7 +41,7 @@ export async function GET() {
     `- Resume PDF: ${absoluteUrl(PROFILE.resumePdfUrl)}`,
     "",
     `## Work Experience — ${EXPERIENCE_ROLE.company} (${absoluteUrl("/experience")})`,
-    `Role: ${EXPERIENCE_ROLE.role}`,
+    `Role: ${CONTRACT_TITLE}`,
     `Period: ${EXPERIENCE_ROLE.period}`,
     `Location: ${EXPERIENCE_ROLE.location}`,
     "",
@@ -62,9 +61,7 @@ export async function GET() {
     ),
     "",
     `## Freelance — ${FREELANCE_ROLE.period} (${absoluteUrl("/experience")})`,
-    ...FREELANCE_ROLE.clients.map(
-      (client) => `- **${client.name}** (${client.status}): ${client.detail}`
-    ),
+    FREELANCE_ROLE.summary,
     "",
     `## Project Case Studies (${absoluteUrl("/projects")})`,
     ...PROJECTS.flatMap((project) => [
@@ -95,7 +92,7 @@ export async function GET() {
     ),
     "",
     `## Python Practice Portfolio (${absoluteUrl("/python")})`,
-    "This is a learning portfolio: Pandas/CSV data work, REST APIs, SMTP, Selenium, Beautiful Soup and Tkinter practice. It is not presented as production Python work.",
+    "This is a learning portfolio: Pandas/CSV data work, REST APIs, SMTP, Selenium, Beautiful Soup and Tkinter practice. Practice projects are separate from Python client work.",
     "- Stock News Monitor: REST APIs, SMTP and environment variables.",
     "- Flight Deal Finder: APIs, Google Sheets and email notifications.",
     "- Password Manager: Tkinter, JSON storage and secrets.",
@@ -104,8 +101,8 @@ export async function GET() {
     "- Amazon Price Tracker: Beautiful Soup and automation.",
     "- 100 Movies Scraper: Beautiful Soup and file I/O.",
     "- Selenium Browser Exercises: browser interaction and automation.",
-    "- Production Python: Bazaura.pk Python/SQL backend (in progress) and a full-stack Mailchimp email app.",
-    "- Learning roadmap: Python bootcamp TODO(confirm), ML Specialization TODO(confirm), MLOps TODO(confirm).",
+    "- Python client work: Bazaura.pk Python/SQL backend (in progress).",
+    "- Learning focus: Python, machine learning, and MLOps coursework.",
     "",
     `## Technical Skills (${absoluteUrl("/skills")})`,
     ...SKILL_GROUPS.flatMap((group) => [
@@ -156,7 +153,7 @@ export async function GET() {
     `## Engineering Notes (${absoluteUrl("/notes")})`,
     ...NOTES.flatMap((note) => [
       `### ${note.title} (${absoluteUrl(`/notes/${note.slug}`)})`,
-      `Publish date: ${note.datePublished || "TODO(confirm)"} | Updated: ${note.dateModified || "TODO(confirm)"} | Tags: ${note.tags.join(", ")}`,
+      `${note.datePublished ? `Published: ${note.datePublished} | ` : ""}${note.dateModified ? `Updated: ${note.dateModified} | ` : ""}Tags: ${note.tags.join(", ")}`,
       "",
       note.summary,
       "",

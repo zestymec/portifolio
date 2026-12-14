@@ -6,27 +6,28 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { LegacyHashRedirect } from "@/components/seo/LegacyHashRedirect";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { QuickFactsCard } from "@/components/ui/QuickFactsCard";
 import { NOTES } from "@/data/notes";
-import { PROFILE, SERVICES } from "@/data/profile";
-import { buildPageGraph } from "@/lib/schema";
+import { HOME_FAQS, PROFILE, SERVICES } from "@/data/profile";
+import { buildFaqNode, buildPageGraph } from "@/lib/schema";
 import { createPageMetadata } from "@/lib/site";
 
-const HOME_TITLE = "Muhammad Umer Aziz | Full-Stack & Mobile Dev, Lahore";
+const HOME_TITLE = `${PROFILE.name} (${PROFILE.signature}) | ${PROFILE.headline}`;
 const HOME_DESCRIPTION =
-  "Muhammad Umer Aziz (@zestymec), Full-Stack Web & React Native Developer in Lahore, Pakistan. Explore projects, services, and hire for remote roles.";
+  "Muhammad Umer Aziz (@zestymec) builds Next.js web platforms and React Native apps for Alkhidmat Foundation Pakistan and e-commerce clients.";
 
 export const metadata: Metadata = createPageMetadata({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   path: "/",
   ogType: "home",
-  ogAlt: "Muhammad Umer Aziz (@zestymec) — Full-Stack Developer",
+  ogAlt: `Muhammad Umer Aziz (@zestymec) — ${PROFILE.headline}`,
   type: "profile",
   keywords: [
     "Muhammad Umer Aziz",
     "zestymec",
-    "Full-Stack Developer Lahore",
+    PROFILE.headline,
     "React Native Developer Pakistan",
     "Next.js Developer",
     "Alkhidmat Foundation Pakistan",
@@ -40,6 +41,7 @@ export default function HomePage() {
     description: HOME_DESCRIPTION,
     pageType: "ProfilePage",
     includeOccupationStartDate: true,
+    extraNodes: [buildFaqNode("/", HOME_FAQS)],
   });
 
   return (
@@ -48,6 +50,20 @@ export default function HomePage() {
       <LegacyHashRedirect />
 
       <HeroSection />
+
+      <section aria-label="Quick answer" className="px-4 pb-12 sm:px-6">
+        <div className="section-container rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+            Quick answer
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+            {PROFILE.name} (@zestymec) is a web and mobile developer based in{" "}
+            {PROFILE.location}. He works with Next.js, React, TypeScript, and
+            React Native at Alkhidmat Foundation Pakistan and is available for
+            remote roles and freelance projects. {PROFILE.timezone}.
+          </p>
+        </div>
+      </section>
 
       <section
         aria-label="Quick facts about Muhammad Umer Aziz"
@@ -66,9 +82,9 @@ export default function HomePage() {
               Python practice, with Pandas and automation
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              Explore verified practice projects using CSV/Pandas, REST APIs,
-              Selenium, Beautiful Soup and Tkinter. Production Python work is
-              kept separate and marked honestly.
+              Explore practice projects using CSV/Pandas, REST APIs, Selenium,
+              Beautiful Soup and Tkinter. In-progress Python client work is
+              listed separately.
             </p>
           </div>
           <Link href="/python" className="button-secondary shrink-0">
@@ -78,6 +94,7 @@ export default function HomePage() {
       </section>
 
       <ProjectsGrid />
+      <TestimonialsSection />
 
       <section
         id="services"
@@ -87,7 +104,7 @@ export default function HomePage() {
         <div className="section-container">
           <p className="eyebrow">Services</p>
           <h2 id="services-preview-heading" className="section-title">
-            How I help teams and businesses ship
+          Web, mobile and e-commerce services
           </h2>
           <p className="section-copy">
             Available from {PROFILE.location} for remote engineering roles,
@@ -157,8 +174,12 @@ export default function HomePage() {
               >
                 <div className="flex items-center gap-2 text-xs text-muted">
                   <BookOpen aria-hidden="true" size={14} className="text-accent" />
-                  {note.dateModified ? <time dateTime={note.dateModified}>{note.dateModified}</time> : <span>Publish date: TODO(confirm)</span>}
-                  <span>·</span>
+                  {note.datePublished && (
+                    <>
+                      <time dateTime={note.datePublished}>{note.datePublished}</time>
+                      <span>·</span>
+                    </>
+                  )}
                   <span>{note.readingTime}</span>
                 </div>
                 <h3 className="mt-3 text-lg font-semibold leading-snug text-foreground">
@@ -198,6 +219,27 @@ export default function HomePage() {
               <HelpCircle aria-hidden="true" size={15} />
               Read recruiter &amp; client FAQ
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-faq-heading" className="section-shell">
+        <div className="section-container">
+          <p className="eyebrow">Recruiter and client FAQ</p>
+          <h2 id="home-faq-heading" className="section-title">
+            Common questions
+          </h2>
+          <div className="mt-6 space-y-3">
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.id} className="glass-card rounded-xl p-4">
+                <summary className="cursor-pointer font-semibold text-foreground">
+                  {faq.question}
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

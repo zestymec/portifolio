@@ -15,20 +15,20 @@ interface OgPayload {
 const STATIC_OG_MAP: Record<string, OgPayload> = {
   home: {
     eyebrow: "MUHAMMAD UMER AZIZ (@zestymec)",
-    title: "Full-Stack Developer",
+    title: PROFILE.headline,
     subtitle: "Next.js, React Native (iOS & Android), TypeScript, Python/SQL · Lahore, Pakistan",
     badge: "Open to Remote & Freelance",
   },
   about: {
     eyebrow: "ABOUT · @zestymec",
     title: "Muhammad Umer Aziz",
-    subtitle: "Frontend Developer (Contract) at Alkhidmat Foundation Pakistan · Lahore",
+    subtitle: `${PROFILE.contractTitle} at Alkhidmat Foundation Pakistan · Lahore`,
     badge: "Next.js · React Native · Python",
   },
   experience: {
     eyebrow: "EXPERIENCE · SEP 2026 – PRESENT",
     title: "Alkhidmat Foundation Pakistan",
-    subtitle: "Frontend Developer (Contract) — Next.js Web & React Native Mobile",
+    subtitle: `${PROFILE.contractTitle} — Next.js web and React Native mobile`,
     badge: "Production Engineering",
   },
   projects: {
@@ -45,7 +45,7 @@ const STATIC_OG_MAP: Record<string, OgPayload> = {
   },
   services: {
     eyebrow: "SERVICES · WORLDWIDE REMOTE",
-    title: "Hire a Full-Stack & Mobile Developer",
+    title: `Hire ${PROFILE.headline}`,
     subtitle: "Custom Next.js Apps, React Native iOS/Android, WordPress/WooCommerce & Python APIs",
     badge: "Available for Projects",
   },
@@ -71,7 +71,7 @@ const STATIC_OG_MAP: Record<string, OgPayload> = {
     eyebrow: "DEVELOPER FAQ",
     title: "Questions & Direct Answers",
     subtitle: "Stack, Availability, Alkhidmat Experience, React Native & Hiring Process",
-    badge: "12 Answers",
+    badge: "Direct answers",
   },
   contact: {
     eyebrow: "CONTACT & HIRING",
@@ -82,8 +82,8 @@ const STATIC_OG_MAP: Record<string, OgPayload> = {
   resume: {
     eyebrow: "CURRICULUM VITAE",
     title: "Muhammad Umer Aziz — Resume",
-    subtitle: "HTML Resume & PDF CV · Full-Stack Web & React Native Developer",
-    badge: "Updated Dec 2026",
+    subtitle: `HTML resume and PDF CV · ${PROFILE.headline}`,
+    badge: "HTML and PDF",
   },
 };
 

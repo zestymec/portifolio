@@ -15,11 +15,11 @@ import {
 } from "@/data/profile";
 import { ALT, IMAGES } from "@/lib/images";
 import { buildPageGraph } from "@/lib/schema";
-import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 const ABOUT_TITLE = "About Muhammad Umer Aziz (@zestymec) | Developer";
 const ABOUT_DESCRIPTION =
-  "Learn about Muhammad Umer Aziz (@zestymec), Frontend Developer (Contract) at Alkhidmat Foundation Pakistan in Lahore. View background and skills.";
+  `About Muhammad Umer Aziz (@zestymec), ${PROFILE.contractTitle} at Alkhidmat Foundation Pakistan in Lahore.`;
 
 export const metadata: Metadata = createPageMetadata({
   title: ABOUT_TITLE,
@@ -58,11 +58,6 @@ export default function AboutPage() {
           I am {PROFILE.name} ({PROFILE.signature}), a {PROFILE.role} based in{" "}
           {PROFILE.location}. {PROFILE.summary}
         </p>
-        <p className="mt-3 text-xs text-muted">
-          Last updated:{" "}
-          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_DISPLAY}</time>
-        </p>
-
         <div className="mt-8">
           <QuickFactsCard title="Key facts" />
         </div>

@@ -37,7 +37,6 @@ export async function GET() {
     <link>${escapeXml(notesUrl)}</link>
     <description>${escapeXml(`Technical notes on React Native, Next.js, and production web engineering by ${PROFILE.name}.`)}</description>
     <language>en-us</language>
-    <lastBuildDate>${escapeXml(new Date("2026-12-04T00:00:00Z").toUTCString())}</lastBuildDate>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
     <docs>${escapeXml(SITE_URL)}</docs>
 ${itemsXml}

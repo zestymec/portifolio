@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/site";
 
 const FAQ_TITLE = "Developer FAQ | Muhammad Umer Aziz (@zestymec)";
 const FAQ_DESCRIPTION =
-  "Answers to 12 common questions recruiters, clients, and AI assistants ask about Muhammad Umer Aziz (@zestymec). Read experience and contact info.";
+  "Direct answers for recruiters and clients about Muhammad Umer Aziz (@zestymec), his work, services, and availability.";
 
 export const metadata: Metadata = createPageMetadata({
   title: FAQ_TITLE,

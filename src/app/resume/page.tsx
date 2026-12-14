@@ -16,7 +16,7 @@ import {
   SKILL_GROUPS,
 } from "@/data/profile";
 import { buildPageGraph } from "@/lib/schema";
-import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 const RESUME_TITLE = "Resume & CV | Muhammad Umer Aziz (@zestymec)";
 const RESUME_DESCRIPTION =
@@ -60,10 +60,6 @@ export default function ResumePage() {
             </h1>
             <p className="mt-2 text-base font-medium text-accent">
               {PROFILE.role} · {PROFILE.location}
-            </p>
-            <p className="mt-2 text-xs text-muted">
-              Last updated:{" "}
-              <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_DISPLAY}</time>
             </p>
           </div>
           <a
@@ -175,7 +171,7 @@ export default function ResumePage() {
               <span className="text-xs font-medium text-accent">{FREELANCE_ROLE.period}</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {FREELANCE_ROLE.clients.map((client) => `${client.name}: ${client.detail}`).join(" · ")}
+              {FREELANCE_ROLE.summary}
             </p>
           </article>
         </section>

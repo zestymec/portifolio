@@ -108,7 +108,7 @@ export const PHOTO_GALLERY: PhotoItem[] = [
   {
     id: "photo-6",
     title: "Builder Mode",
-    caption: "Workspace energy — shipping real products",
+    caption: "Workspace energy — building real products",
     imageUrl: IMAGES.experience.alkhidmat,
   },
 ];

@@ -7,7 +7,7 @@ import { PROFILE, SERVICES } from "@/data/profile";
 import { buildPageGraph, buildServiceNode } from "@/lib/schema";
 import { createPageMetadata } from "@/lib/site";
 
-const SERVICES_TITLE = "Hire Full-Stack Developer Pakistan | Muhammad Umer";
+const SERVICES_TITLE = "Web, Mobile & E-Commerce Services | Muhammad Umer Aziz (@zestymec)";
 const SERVICES_DESCRIPTION =
   "Hire Muhammad Umer Aziz for Next.js web apps, React Native mobile apps, WordPress/WooCommerce, and Python APIs from Lahore. Request a quote.";
 

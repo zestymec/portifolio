@@ -4,11 +4,11 @@ import { ProjectsDirectory } from "@/components/sections/ProjectsDirectory";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PROFILE } from "@/data/profile";
 import { buildPageGraph } from "@/lib/schema";
-import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, createPageMetadata } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 const PROJECTS_TITLE = "Projects | Muhammad Umer Aziz (@zestymec)";
 const PROJECTS_DESCRIPTION =
-  "Explore Next.js, React Native, WordPress, and Python projects shipped by Muhammad Umer Aziz (@zestymec). Read technical case studies and code.";
+  "Next.js, React Native, WordPress, and Python projects by Muhammad Umer Aziz (@zestymec), with project details and public code.";
 
 export const metadata: Metadata = createPageMetadata({
   title: PROJECTS_TITLE,
@@ -48,11 +48,6 @@ export default function ProjectsPage() {
           and Python/SQL tools from {PROFILE.location}. Production, in-progress,
           open-source, and early learning builds are clearly labeled.
         </p>
-        <p className="mt-3 text-xs text-muted">
-          Last updated:{" "}
-          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_DISPLAY}</time>
-        </p>
-
         <ProjectsDirectory />
       </div>
     </section>

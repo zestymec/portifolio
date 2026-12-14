@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { buildPageGraph } from "@/lib/schema";
 import { createPageMetadata } from "@/lib/site";
 
-const PYTHON_TITLE = "Python Projects & Learning | Muhammad Umer Aziz";
+const PYTHON_TITLE = "Python Projects & Learning | Muhammad Umer Aziz (@zestymec)";
 const PYTHON_DESCRIPTION =
-  "Python practice projects using Pandas, CSV, APIs, Selenium, Tkinter and web scraping, plus in-progress Bazaura.pk Python/SQL work.";
+  "Python practice projects using Pandas, CSV, APIs, Selenium, Tkinter, and web scraping, plus in-progress Python and SQL client work.";
 
 export const metadata: Metadata = createPageMetadata({
   title: PYTHON_TITLE,
@@ -94,16 +94,6 @@ export default function PythonPage() {
           web scraping, API automation, Selenium and Tkinter applications.
           This is a learning portfolio, not a claim of production Python experience.
         </p>
-        {/* TODO(confirm): Replace placeholders with the user's current Python bootcamp day and ML course week. */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">
-            Python bootcamp: TODO(confirm)
-          </span>
-          <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">
-            ML course: TODO(confirm)
-          </span>
-        </div>
-
         <section className="mt-10" aria-labelledby="practice-projects-heading">
           <h2 id="practice-projects-heading" className="text-2xl font-semibold text-foreground">
             Featured practice projects
@@ -140,7 +130,7 @@ export default function PythonPage() {
 
         <section className="mt-12" aria-labelledby="production-python-heading">
           <h2 id="production-python-heading" className="text-2xl font-semibold text-foreground">
-            Production Python work
+            Python in client work
           </h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             <article className="glass-card rounded-2xl p-6">
@@ -149,7 +139,7 @@ export default function PythonPage() {
                 <span className="text-xs font-semibold text-accent">In progress</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Shared Python and SQL backend connected to the Bazaura.pk web and mobile projects.
+                In-progress Python and SQL backend work connected to the Bazaura.pk web and mobile projects.
               </p>
               <a
                 href="https://github.com/zestymec/python-bazaura-app-backend"
@@ -159,15 +149,6 @@ export default function PythonPage() {
               >
                 View public backend repository <ArrowUpRight aria-hidden="true" size={14} />
               </a>
-            </article>
-            <article className="glass-card rounded-2xl p-6">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-lg font-semibold text-foreground">Mailchimp email application</h3>
-                <span className="text-xs font-semibold text-accent">Submitted</span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Full-stack email application integrated with Mailchimp. Public repository status is TODO(confirm).
-              </p>
             </article>
           </div>
         </section>
@@ -184,12 +165,11 @@ export default function PythonPage() {
             <p className="mt-2 text-sm text-muted">NumPy, Scikit-learn, Machine Learning and MLOps coursework.</p>
           </article>
           <article className="glass-card rounded-2xl p-6">
-            <h2 className="text-xl font-semibold text-foreground">Learning roadmap</h2>
-            <ol className="mt-4 space-y-3 text-sm text-muted">
-              <li><strong className="text-foreground">Python bootcamp:</strong> TODO(confirm)</li>
-              <li><strong className="text-foreground">ML Specialization:</strong> TODO(confirm)</li>
-              <li><strong className="text-foreground">MLOps:</strong> TODO(confirm)</li>
-            </ol>
+            <h2 className="text-xl font-semibold text-foreground">Learning focus</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              Python, machine learning, and MLOps coursework. This page lists
+              practice projects separately from client work.
+            </p>
           </article>
         </section>
 

@@ -1,26 +1,35 @@
-<!-- first Password generator project hosting link : https://password-generator-react-by-zestymec.netlify.app/ repo : https://github.com/zestymec/Password-generator-React
+# Muhammad Umer Aziz — Portfolio
 
-Second auto deals web clone link https://autodeals-pk-app-clone-by-zestymec.netlify.app/ repo https://github.com/zestymec/autodeals-pk-clone-full-pure-css-bootstrap
+Portfolio website for Muhammad Umer Aziz (@zestymec), built with Next.js, TypeScript, and Tailwind CSS. It presents work experience, project case studies, services, technical notes, a Python practice portfolio, and contact options.
 
-third jm bulion link https://jmbulion-webclone-by-zestymec.netlify.app/ repo https://github.com/zestymec/Day-7-jmbullion-bootstrap-clone-complete
+## Run locally
 
-fourth rock paper scissor game link https://rock-paper-scissors-javascript-game-omega.vercel.app/ repo https://github.com/zestymec/rock-paper-scissors-javascript-game
+```bash
+npm ci
+npm run dev
+```
 
-5th tic tac toe game link https://tic-tac-toe-javascript-game.vercel.app/ repo https://github.com/zestymec/tic-tac-toe-javascript-game
+Open `http://localhost:3000`.
 
-6th currency converete repo https://github.com/zestymec/currency-converter-React.git link https://currency-converter-react-blond.vercel.app/
+## Checks
 
-7th weather app repo https://github.com/zestymec/weatherapp link https://zestymec.github.io/weatherapp/
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-8th to do app repo https://github.com/zestymec/to-do-list-app link https://zestymec.github.io/to-do-list-app/
+The production build runs `scripts/content-lint.mjs` against source data and generated HTML. To run that check separately after building, use `npm run content:lint`.
 
-9th react router repo https://github.com/zestymec/react-router-web link https://react-router-web-beta.vercel.app/
+## Project structure
 
+- `src/app/` — App Router pages, metadata, sitemap, robots, RSS, and text endpoints.
+- `src/components/` — Shared layout, page sections, forms, and UI.
+- `src/data/` — Profile, project, service, skill, education, and article content.
+- `src/lib/` — Metadata, structured data, image, form, and utility helpers.
+- `public/` — Static assets, including the PDF résumé.
+- `scripts/` — Build-time content validation.
 
-idea : a complex project of todo project where are communities and every one can create acc and a boss and his under employee chating are global chating area and boss task asigning employe done and further boss approved and it feed back daily tasks list time taken and privacy like very complex project !!
+## Deployment
 
-idea : a place where some people can share there idea with developers !
-
-
-idea : a global pakistani brand like amazon and like food panda better then them and customer serving more reliable and ideas from blinkit ...
-instant delivery ! -->
+Netlify uses the build command in `netlify.toml`. Update content in `src/data/` and keep dates and public claims limited to information that can be verified.

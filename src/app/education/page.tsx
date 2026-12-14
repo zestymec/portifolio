@@ -9,9 +9,9 @@ import { ALT, IMAGES } from "@/lib/images";
 import { buildPageGraph } from "@/lib/schema";
 import { createPageMetadata } from "@/lib/site";
 
-const EDUCATION_TITLE = "Education & Learning | Muhammad Umer Aziz";
+const EDUCATION_TITLE = "Education & Learning | Muhammad Umer Aziz (@zestymec)";
 const EDUCATION_DESCRIPTION =
-  "BS Computer Science at Virtual University of Pakistan, FSc at Government College of Science Lahore, and active Python/ML/MLOps learning. Explore now.";
+  "Education and current learning for Muhammad Umer Aziz (@zestymec), including BS Computer Science at Virtual University of Pakistan.";
 
 export const metadata: Metadata = createPageMetadata({
   title: EDUCATION_TITLE,
@@ -47,9 +47,9 @@ export default function EducationPage() {
         </h1>
         <p className="section-copy">
           {PROFILE.name} ({PROFILE.signature}) is pursuing a BS in Computer Science
-          at Virtual University of Pakistan (Fall 2026 to present) after completing
-          FSc Pre-Engineering at Government College of Science, Lahore (2024 to
-          2026), alongside structured Python, Machine Learning, and MLOps learning.
+          at Virtual University of Pakistan after completing FSc Pre-Engineering
+          at Government College of Science, Lahore. He also studies Python,
+          Machine Learning, and MLOps.
         </p>
 
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.2fr_0.8fr]">

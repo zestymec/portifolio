@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Copy, FileDown, Mail, Smartphone } from "lucide-react";
+import { Copy, FileDown, Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaKaggle, FaLinkedin } from "react-icons/fa6";
 import { CollaborationForm } from "@/components/contact/CollaborationForm";
 import { PROFILE } from "@/data/profile";
@@ -12,6 +12,12 @@ const CONTACT_LINKS = [
     name: "LinkedIn",
     detail: "linkedin.com/in/zestymec",
     href: PROFILE.links.linkedin,
+    icon: FaLinkedin,
+  },
+  {
+    name: "LinkedIn recommendations",
+    detail: "linkedin.com/in/zestymec/details/recommendations",
+    href: PROFILE.links.linkedinRecommendations,
     icon: FaLinkedin,
   },
   {
@@ -97,23 +103,6 @@ export function ContactGateway({
                       {copyMessage}
                     </p>
                   )}
-                </div>
-              </div>
-            </article>
-
-            <article className="glass-card rounded-2xl p-4">
-              <div className="flex items-start gap-3">
-                <Smartphone className="mt-1 shrink-0 text-accent" aria-hidden="true" size={18} />
-                <div>
-                  <h2 className="text-base font-semibold text-foreground">WhatsApp</h2>
-                  <a
-                    href={PROFILE.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                  >
-                    Open WhatsApp
-                  </a>
                 </div>
               </div>
             </article>

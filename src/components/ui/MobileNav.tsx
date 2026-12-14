@@ -58,7 +58,7 @@ export function MobileNav({
       <button
         type="button"
         onClick={onToggle}
-        className="relative z-50 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-foreground transition-colors hover:bg-white/10 hover:opacity-80"
+        className="relative z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-foreground transition-colors hover:bg-white/10 hover:opacity-80"
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
         aria-controls="mobile-nav-panel"
@@ -114,7 +114,7 @@ export function MobileNav({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/10 text-foreground transition-colors hover:bg-white/15 hover:opacity-80"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/10 text-foreground transition-colors hover:bg-white/15 hover:opacity-80"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5" />
@@ -180,7 +180,7 @@ export function MobileNav({
                     onClick={onClose}
                     className="block w-full rounded-full bg-[#C4F042] px-4 py-3.5 text-center text-sm font-bold text-[#0B0B1A] shadow-glow transition-opacity hover:opacity-90"
                   >
-                    Contact &amp; Hire
+                    Hire me
                   </Link>
                 </motion.div>
               </nav>

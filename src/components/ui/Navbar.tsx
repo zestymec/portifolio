@@ -69,9 +69,9 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             href="/contact"
-            className="button-primary hidden !px-4 !py-2 text-sm md:inline-flex"
+            className="button-primary !min-h-11 !px-3 !py-2 text-xs sm:!px-4 sm:text-sm"
           >
-            Contact
+            Hire me
           </Link>
           <MobileNav
             isOpen={mobileOpen}
