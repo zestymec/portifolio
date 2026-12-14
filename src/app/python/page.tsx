@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { buildPageGraph } from "@/lib/schema";
 import { createPageMetadata } from "@/lib/site";
 
-const PYTHON_TITLE = "Python Projects & Learning | Muhammad Umer Aziz (@zestymec)";
+const PYTHON_TITLE = "Advancing Python | Muhammad Umer Aziz (@zestymec)";
 const PYTHON_DESCRIPTION =
-  "Python practice projects using Pandas, CSV, APIs, Selenium, Tkinter, and web scraping, plus in-progress Python and SQL client work.";
+  "Python projects with Pandas, CSV data, APIs, Selenium, Tkinter, and web scraping, plus in-progress Python and SQL client work.";
 
 export const metadata: Metadata = createPageMetadata({
   title: PYTHON_TITLE,
@@ -87,12 +87,11 @@ export default function PythonPage() {
       <JsonLd data={jsonLd} />
       <div className="section-container">
         <Breadcrumbs items={BREADCRUMBS} />
-        <p className="eyebrow">Python &amp; data</p>
-        <h1 className="section-title">Python Practice Portfolio</h1>
+        <p className="eyebrow">Advancing Python</p>
+        <h1 className="section-title">Advancing Python Through Projects</h1>
         <p className="section-copy">
-          I practise Python through real exercises involving Pandas and CSV data,
-          web scraping, API automation, Selenium and Tkinter applications.
-          This is a learning portfolio, not a claim of production Python experience.
+          I’m developing my Python skills through projects involving Pandas and CSV
+          data, web scraping, API automation, Selenium, and Tkinter applications.
         </p>
         <section className="mt-10" aria-labelledby="practice-projects-heading">
           <h2 id="practice-projects-heading" className="text-2xl font-semibold text-foreground">

@@ -77,14 +77,14 @@ export default function HomePage() {
       <section aria-labelledby="python-preview-heading" className="section-shell section-alt">
         <div className="section-container flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
           <div>
-            <p className="eyebrow">Python learning portfolio</p>
+            <p className="eyebrow">Advancing Python</p>
             <h2 id="python-preview-heading" className="text-2xl font-semibold text-foreground">
-              Python practice, with Pandas and automation
+              Python projects in data, APIs and automation
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              Explore practice projects using CSV/Pandas, REST APIs, Selenium,
-              Beautiful Soup and Tkinter. In-progress Python client work is
-              listed separately.
+              I’m advancing my Python skills with projects using Pandas, CSV data,
+              REST APIs, Selenium, Beautiful Soup, and Tkinter. In-progress client
+              work is listed separately.
             </p>
           </div>
           <Link href="/python" className="button-secondary shrink-0">
